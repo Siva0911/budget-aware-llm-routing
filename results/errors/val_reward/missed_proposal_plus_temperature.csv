@@ -1,0 +1,821 @@
+id,question,gold,small_pred,large_pred,p_small_correct,escalation_freq,large_correct,q_len,resp_len,mean_logprob,sum_logprob,lp_min,lp_q10,lp_q25,lp_q50,mean_entropy,ent_max,ent_q90,margin_mean,margin_min,margin_q10,ans_logprob,ans_margin,ans_found,tail_logprob,n_steps,q_numbers,resp_numbers,p_true,agree_rate,n_distinct,temp_kl_mean,temp_kl_max,temp_logratio_mean,small_cut_off,small_response
+gsm8k-train-5101,"Johnny is buying planks of wood to build some tables. Each table needs a plank of wood for each of the legs and 5 planks of wood for the surface. If Johnny wants to build 5 tables, how many planks of wood does he need?",45.0,30.0,45.0,0.964459895091724,0.0,1,4.574710978503383,5.0369526024136295,-0.05145450980392157,-7.87254,-0.82998,-0.16300199999999998,-0.00248,0.0,0.10009143790849674,1.30832,0.46371800000000035,0.9238213071895425,0.12169,0.7086520000000001,0.0,1.0,1.0,-0.005549375,2.0,2.0,2.5649493574615367,1.0,1.0,1,0.005568436812609434,0.07189089059829712,0.013944962061941624,False,"Let's break down the problem step by step.
+
+### Step 1: Understand the requirements for one table
+- **Legs**: Each table needs **1 plank** for a leg.
+- **Surface**: Each table needs **5 planks** for the surface.
+
+So, for **one table**, Johnny needs:
+$$
+1 \text{ leg plank} + 5 \text{ surface planks} = 6 \text{ planks}
+$$
+
+### Step 2: Calculate the total for 5 tables
+$$
+5 \text{ tables} \times 6 \text{ planks per table} = 30 \text{ planks}
+$$
+
+### Final Answer:
+$$
+\boxed{30}
+$$"
+gsm8k-train-5092,"Kevin is taking a 600-mile trip, traveling at a rate of 50 miles per hour. How much faster must he travel to decrease his travel time by 4 hours?",25.0,75.0,25.0,0.9433006741482908,0.0,1,4.406719247264253,5.424950017481403,-0.05085513274336283,-11.49326,-1.08392,-0.145335,-0.001105,0.0,0.09934588495575222,1.4714,0.43948,0.9232214601769912,0.0,0.747745,0.0,1.0,1.0,-0.063554375,3.0,3.0,2.995732273553991,0.9999998807907104,0.4,2,0.0062905908562242985,0.05411183089017868,0.014264097437262535,False,"We are given:
+
+- **Total distance of the trip**: 600 miles  
+- **Original speed**: 50 miles per hour  
+- **Desired reduction in travel time**: 4 hours  
+
+---
+
+### Step 1: Calculate the original travel time
+
+$$
+\text{Time} = \frac{\text{Distance}}{\text{Speed}} = \frac{600}{50} = 12 \text{ hours}
+$$
+
+---
+
+### Step 2: Calculate the new travel time
+
+We want to reduce the travel time by 4 hours, so the new travel time is:
+
+$$
+12 - 4 = 8 \text{ hours}
+$$
+
+---
+
+### Step 3: Find the new speed required to travel 600 miles in 8 hours
+
+$$
+\text{Speed} = \frac{\text{Distance}}{\text{Time}} = \frac{600}{8} = 75 \text{ miles per hour}
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{75}
+$$"
+gsm8k-train-3008,"A snake's head is one-tenth its length. If a snake is 10 feet long, calculate the length of the rest of its body minus the head.",9.0,8.0,9.0,0.9411537913141734,0.0,1,4.343805421853684,5.497168225293202,-0.04360650205761317,-10.59638,-1.0234,-0.12693,-0.0038599999999999997,0.0,0.08895539094650207,1.10185,0.36536199999999996,0.9320345679012345,0.0,0.787932,0.0,1.0,1.0,-0.027041875,5.0,1.0,2.8903717578961645,1.0,0.4,2,0.006228198762983084,0.0680726021528244,0.013756581582129002,False,"We are given the following information:
+
+- A snake's **head** is **one-tenth** its **length**.
+- The **total length** of the snake is **10 feet**.
+- We are to find the **length of the rest of its body minus the head**.
+
+---
+
+### Step 1: Find the length of the head
+
+The head is one-tenth of the total length:
+
+$$
+\text{Head length} = \frac{1}{10} \times 10 = 1 \text{ foot}
+$$
+
+---
+
+### Step 2: Find the length of the rest of the body
+
+Total length = 10 feet  
+Head length = 1 foot  
+So, the rest of the body is:
+
+$$
+\text{Rest of the body} = 10 - 1 = 9 \text{ feet}
+$$
+
+---
+
+### Step 3: Subtract the head from the rest of the body
+
+$$
+\text{Rest of the body minus head} = 9 - 1 = 8 \text{ feet}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{8}
+$$"
+gsm8k-train-138,A gallon of whole milk that normally costs $3 is now sold at $2. A box of cereal was sold at a discount of $1. How much will you save via discounts if you buy 3 gallons of whole milk and 5 boxes of cereal?,8.0,11.0,8.0,0.9376828895946918,0.0,1,4.564348191467836,5.298317366548036,-0.05209075376884423,-10.366060000000001,-0.96235,-0.16289399999999998,-0.004255,0.0,0.10082809045226128,1.21429,0.4356520000000008,0.9241930653266331,0.0,0.724074,0.0,1.0,1.0,-0.07882187499999999,4.0,5.0,3.044522437723423,1.0,0.4,2,0.006597722414880991,0.05945326387882233,0.014399821870028973,False,"Let's break down the problem step by step.
+
+---
+
+### **1. Cost of 3 gallons of whole milk**
+
+- **Original price per gallon:** $3  
+- **Discounted price per gallon:** $2  
+- **Cost for 3 gallons:**  
+  $$
+  3 \text{ gallons} \times 2 = 6 \text{ dollars}
+  $$
+
+---
+
+### **2. Cost of 5 boxes of cereal**
+
+- **Discount per box:** $1  
+- **Cost for 5 boxes:**  
+  $$
+  5 \text{ boxes} \times 1 = 5 \text{ dollars}
+  $$
+
+---
+
+### **3. Total savings**
+
+- **Total savings = Savings from milk + Savings from cereal**  
+  $$
+  6 + 5 = 11 \text{ dollars}
+  $$
+
+---
+
+### ✅ **Final Answer:**
+$$
+\boxed{11}
+$$"
+gsm8k-train-1123,David found $12 on the street. He then gave it to his friend Evan who has $1 and needed to buy a watch worth $20. How much does Evan still need?,7.0,19.0,7.0,0.9350078309426635,0.0,1,4.406719247264253,5.099866427824199,-0.05202999999999999,-8.480889999999999,-0.90247,-0.16488,-0.00675,-1e-05,0.11268865030674849,1.40314,0.4761,0.9241911656441717,0.0,0.703886,0.0,1.0,1.0,-0.020479375,1.0,3.0,2.9444389791664403,1.0,0.6,2,0.008450041525065899,0.06544630229473114,0.017127415165305138,False,"Let's break down the problem step by step:
+
+1. **David found $12 on the street.**  
+   So, David has $12.
+
+2. **He gave this $12 to his friend Evan.**  
+   So, Evan now has $12.
+
+3. **Evan has $1 and needs to buy a watch worth $20.**  
+   So, Evan currently has $1, and the watch costs $20.
+
+4. **How much does Evan still need?**  
+   To buy the watch, Evan needs $20. He only has $1, so he needs:
+
+   $$
+   20 - 1 = 19
+   $$
+
+### Final Answer:
+$$
+\boxed{19}
+$$"
+gsm8k-train-2040,"Phil and Andre decide to order some pizza. They get a small cheese and a large pepperoni. The small pizza has 8 slices, The large has 14 slices. They have both eaten 9 slices already. How many pieces are left per person?",2.0,6.5,2.0,0.9336829207243066,0.0,1,4.564348191467836,5.420534999272286,-0.046725244444444446,-10.51318,-1.31256,-0.12914,-0.00182,0.0,0.09470475555555555,1.8444,0.4001779999999997,0.9327012444444444,0.0,0.7789900000000001,0.0,1.0,1.0,-0.07307625,3.0,3.0,2.995732273553991,0.9999997615814209,1.0,1,0.006188258994370699,0.07038097083568573,0.014007317833602428,False,"Let's break down the problem step by step.
+
+---
+
+### **Step 1: Determine the total number of pizza slices**
+
+- **Small pizza:** 8 slices  
+- **Large pizza:** 14 slices  
+- **Total slices:**  
+  $$
+  8 + 14 = 22 \text{ slices}
+  $$
+
+---
+
+### **Step 2: Subtract the number of slices already eaten**
+
+- **Slices eaten by both:** 9 slices  
+- **Slices left:**  
+  $$
+  22 - 9 = 13 \text{ slices}
+  $$
+
+---
+
+### **Step 3: Divide the remaining slices equally between Phil and Andre**
+
+- **Slices left:** 13  
+- **Number of people:** 2  
+- **Slices per person:**  
+  $$
+  \frac{13}{2} = 6.5
+  $$
+
+---
+
+### **Final Answer:**
+
+$$
+\boxed{6.5}
+$$
+
+So, each person has **6.5 slices** left."
+gsm8k-train-6654,John buys 2 packs of index cards for all his students.  He has 6 classes and 30 students in each class.  How many packs did he buy?,360.0,2.0,2.0,0.9323555421557836,0.0,0,4.3694478524670215,5.187385805840755,-0.05870016853932584,-10.44863,-0.75938,-0.20161600000000002,-0.0053775,0.0,0.11888191011235952,1.17099,0.5298450000000002,0.9124141573033707,0.0,0.635018,0.0,1.0,1.0,-0.05361875000000001,1.0,3.0,2.772588722239781,1.0,1.0,1,0.008384659886360168,0.0872780829668045,0.017658056691288948,False,"Let's break down the problem step by step:
+
+1. **John buys 2 packs of index cards for all his students.**
+   - This means he buys **2 packs** in total.
+
+2. **He has 6 classes.**
+   - So, he has **6 classes** in total.
+
+3. **Each class has 30 students.**
+   - So, the total number of students is:
+     $$
+     6 \text{ classes} \times 30 \text{ students per class} = 180 \text{ students}
+     $$
+
+4. **He buys 2 packs for all his students.**
+   - The question is asking: **How many packs did he buy?**
+   - The answer is already given: **2 packs**.
+
+### Final Answer:
+$$
+\boxed{2}
+$$"
+gsm8k-train-4237,Silvio was running a race that had 4 parts. The total length of the race was 74.5 kilometers. The first part of the race is 15.5 kilometers long. The second and third parts are each 21.5 kilometers long. How many kilometers is the last part of the race?,16.0,37.5,16.0,0.9323426092706671,0.0,1,4.700480365792417,5.308267697401205,-0.05133980099502487,-10.3193,-0.83339,-0.20706,-0.00523,0.0,0.10277203980099504,1.13751,0.53082,0.920795671641791,0.0,0.66535,0.0,1.0,1.0,-0.029733125000000003,2.0,4.0,2.70805020110221,1.0,0.0,1,0.006374212447553873,0.06744799762964249,0.015071164816617966,False,"We are given the total length of the race and the lengths of the first two parts, and we are asked to find the length of the **last part**.
+
+---
+
+### Step 1: Write down the given information
+
+- Total length of the race: **74.5 km**
+- First part: **15.5 km**
+- Second and third parts: **21.5 km each**
+
+---
+
+### Step 2: Calculate the total length of the first two parts
+
+$$
+15.5 + 21.5 = 37 \text{ km}
+$$
+
+---
+
+### Step 3: Subtract from the total length to find the last part
+
+$$
+74.5 - 37 = 37.5 \text{ km}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{37.5}
+$$
+
+So, the last part of the race is **37.5 kilometers** long."
+gsm8k-train-1189,"Yolanda scored 345 points over the entire season. There were 15 games over the season. She averaged 4 free throws (worth one point), and 5 two-point baskets per game. How many three-point baskets did she average a game?",3.0,14.0,3.0,0.9288320760975228,0.0,1,4.584967478670572,5.886104031450156,-0.027826657381615598,-9.98977,-0.8115,-0.020911999999999962,-0.00013499999999999997,0.0,0.05511362116991643,1.07002,0.11749399999999967,0.9579988022284122,0.0,0.9610040000000001,0.0,1.0,1.0,-0.0061468749999999996,5.0,4.0,3.332204510175204,0.9999998807907104,0.4,4,0.003692297264933586,0.06597766280174255,0.008187966421246529,False,"We are given the following information:
+
+- **Total points scored in the season**: 345
+- **Number of games**: 15
+- **Free throws per game**: 4 (each worth 1 point)
+- **Two-point baskets per game**: 5 (each worth 2 points)
+- **Question**: How many **three-point baskets** did she average per game?
+
+---
+
+### Step 1: Calculate the points from free throws
+
+$$
+\text{Points from free throws} = 4 \text{ free throws/game} \times 15 \text{ games} = 60 \text{ points}
+$$
+
+---
+
+### Step 2: Calculate the points from two-point baskets
+
+$$
+\text{Points from two-point baskets} = 5 \text{ two-point baskets/game} \times 15 \text{ games} = 75 \text{ points}
+$$
+
+---
+
+### Step 3: Add the points from free throws and two-point baskets
+
+$$
+\text{Total points from free throws and two-point baskets} = 60 + 75 = 135 \text{ points}
+$$
+
+---
+
+### Step 4: Subtract from total points to find points from three-point baskets
+
+$$
+\text{Points from three-point baskets} = 345 - 135 = 210 \text{ points}
+$$
+
+---
+
+### Step 5: Find the average number of three-point baskets per game
+
+$$
+\text{Average three-point baskets per game} = \frac{210}{15} = 14
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{14}
+$$"
+gsm8k-train-588,"John worked 8 hours a day every day from the 3rd to the 8th, including the 3rd and not including the 8th.  How many hours did he work?",40.0,56.0,40.0,0.9211228234952252,0.0,1,4.430816798843313,5.209486152841421,-0.07147241758241758,-13.00798,-1.05703,-0.259685,-0.018217499999999998,0.0,0.14004346153846153,1.43768,0.608716,0.8972117032967033,0.0,0.599194,0.0,1.0,1.0,-0.020630625,1.0,5.0,3.1354942159291497,1.0,0.0,1,0.009081843309104443,0.08091255277395248,0.02122432366013527,False,"We are given that John worked **8 hours a day** from the **3rd to the 8th**, **including the 3rd but not including the 8th**.
+
+---
+
+### Step 1: Determine the number of days
+
+John worked from the **3rd to the 8th**, **excluding the 8th**.
+
+So the days are:  
+**3rd, 4th, 5th, 6th, 7th**
+
+That's a total of:  
+$$
+7 \text{ days}
+$$
+
+---
+
+### Step 2: Calculate total hours
+
+John works **8 hours per day** for **7 days**:
+
+$$
+8 \text{ hours/day} \times 7 \text{ days} = 56 \text{ hours}
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{56}
+$$"
+gsm8k-train-3302,"Gunner has a box of mittens with 20 fewer pairs than a box of plugs. He decides to put 30 more pairs of plugs into the box of plugs. If the box of mittens has 150 pairs of mittens, how many plugs are there?",400.0,200.0,200.0,0.90688858667076,0.0,0,4.624972813284271,5.537334267018537,-0.045252371541501975,-11.44885,-0.74516,-0.16130199999999995,-0.00319,0.0,0.095650395256917,1.16691,0.45526200000000006,0.930514347826087,0.0,0.7112640000000001,0.0,1.0,1.0,-0.018191875,4.0,3.0,2.995732273553991,0.9999988079071045,1.0,1,0.006678976584225893,0.08688438683748245,0.014301911927759647,False,"We are given the following information:
+
+- The **box of mittens** has **150 pairs**.
+- The **box of mittens** has **20 fewer pairs** than the **box of plugs**.
+- Gunner **adds 30 more pairs of plugs** to the box of plugs.
+
+---
+
+### Step 1: Let the number of pairs of plugs be $ x $.
+
+From the problem:
+
+> The box of mittens has 20 fewer pairs than the box of plugs.
+
+So:
+
+$$
+\text{Mittens} = \text{Plugs} - 20
+$$
+
+$$
+150 = x - 20
+$$
+
+---
+
+### Step 2: Solve for $ x $.
+
+$$
+x = 150 + 20 = 170
+$$
+
+So, the **box of plugs** originally has **170 pairs**.
+
+---
+
+### Step 3: Gunner adds 30 more pairs of plugs.
+
+$$
+\text{New number of plugs} = 170 + 30 = 200
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{200}
+$$"
+gsm8k-train-4104,"Annie goes to school. Today is her birthday, so Annie decided to buy some sweets for her colleagues. Every classmate got 2 candies. In the end, Annie got left with 12 candies. If there are 35 people in Annie's class in total, how much did Annie spend on candies, if one candy costs $0.1?",8.0,5.8,8.0,0.8992867518313504,0.0,1,4.7535901911063645,5.5053315359323625,-0.051900244897959184,-12.71556,-0.725,-0.20321199999999998,-0.00245,0.0,0.10329861224489795,1.34429,0.5242719999999998,0.9234318775510204,0.0,0.6586440000000001,0.0,1.0,1.0,-0.026599375,3.0,4.0,3.091042453358316,0.9999998807907104,0.6,2,0.006802557501941919,0.07386140525341034,0.015167036093771458,False,"We are given the following information:
+
+- **Each classmate got 2 candies**.
+- **Annie was left with 12 candies**.
+- **There are 35 people in Annie's class**.
+- **One candy costs $0.1**.
+
+---
+
+### Step 1: Calculate the total number of candies Annie bought
+
+Annie gave 2 candies to each of the 35 classmates:
+
+$$
+35 \text{ people} \times 2 \text{ candies/person} = 70 \text{ candies}
+$$
+
+---
+
+### Step 2: Subtract the candies left with Annie
+
+Annie was left with 12 candies:
+
+$$
+70 \text{ candies} - 12 \text{ candies} = 58 \text{ candies bought}
+$$
+
+---
+
+### Step 3: Calculate the total cost of the candies
+
+Each candy costs $0.1, so:
+
+$$
+58 \text{ candies} \times 0.1 \text{ dollars/candy} = 5.8 \text{ dollars}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{5.8}
+$$"
+gsm8k-train-700,"Two white socks cost 25 cents more than a single brown sock. If two white socks cost 45 cents, how much would you pay for 15 brown socks?",3.0,300.0,300.0,0.897220251613796,0.0,0,4.382026634673881,5.7745515455444085,-0.0415703738317757,-13.34409,-0.9233,-0.10148,-0.00408,0.0,0.09232828660436138,1.35523,0.34585,0.9367576635514019,0.0,0.80927,0.0,1.0,1.0,-0.027031875,5.0,3.0,3.258096538021482,0.9999997615814209,1.0,1,0.006998494267463684,0.07596057653427124,0.014665844850242138,False,"We are given the following information:
+
+- **Two white socks cost 25 cents more than a single brown sock.**
+- **Two white socks cost 45 cents.**
+- **We are to find how much 15 brown socks would cost.**
+
+---
+
+### Step 1: Find the cost of one white sock
+
+We are told that **two white socks cost 45 cents**.
+
+So, the cost of **one white sock** is:
+
+$$
+\frac{45 \text{ cents}}{2} = 22.5 \text{ cents}
+$$
+
+---
+
+### Step 2: Find the cost of one brown sock
+
+We are told that **two white socks cost 25 cents more than a single brown sock**.
+
+Let’s denote the cost of one brown sock as $ x $.
+
+Then, the cost of two white socks is:
+
+$$
+2 \times 22.5 = 45 \text{ cents}
+$$
+
+According to the problem:
+
+$$
+45 = x + 25
+$$
+
+Solving for $ x $:
+
+$$
+x = 45 - 25 = 20 \text{ cents}
+$$
+
+So, **one brown sock costs 20 cents**.
+
+---
+
+### Step 3: Find the cost of 15 brown socks
+
+$$
+15 \times 20 = 300 \text{ cents}
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{300} \text{ cents}
+$$"
+gsm8k-train-4438,"The fall semester lasts 15 weeks.  During the weekdays, Paris studies 3 hours a day for her classes.  On the weekends, she spends 4 hours studying on Saturday and 5 hours studying on Sunday.  How much time does Paris study during the semester?",360.0,495.0,360.0,0.8892018421301605,0.0,1,4.605170185988092,5.733341276897746,-0.056817824675324674,-17.49989,-1.12491,-0.161536,-0.0060575,0.0,0.10495262987012986,1.34077,0.44291800000000053,0.9183628246753245,0.0,0.703627,0.0,1.0,1.0,-0.029787499999999998,5.0,4.0,3.4657359027997265,1.0,1.0,1,0.006667731795459986,0.07755906879901886,0.014316480606794357,False,"We are given the following information:
+
+- The fall semester lasts **15 weeks**.
+- During **weekdays**, Paris studies **3 hours per day**.
+- On **weekends**, she studies **4 hours on Saturday** and **5 hours on Sunday**.
+
+---
+
+### Step 1: Determine how many weekdays and weekends are in 15 weeks.
+
+- In a week, there are **5 weekdays** (Monday to Friday).
+- In a week, there are **2 weekend days** (Saturday and Sunday).
+
+So in 15 weeks:
+
+- Weekdays: $ 15 \times 5 = 75 $ days
+- Weekends: $ 15 \times 2 = 30 $ days
+
+---
+
+### Step 2: Calculate the total study time.
+
+- **Weekdays**: $ 75 \text{ days} \times 3 \text{ hours/day} = 225 \text{ hours} $
+- **Weekends**: $ 30 \text{ days} \times (4 + 5) \text{ hours/day} = 30 \times 9 = 270 \text{ hours} $
+
+---
+
+### Step 3: Add the two amounts together.
+
+$$
+225 + 270 = 495
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{495}
+$$
+
+Paris studies a total of **495 hours** during the semester."
+gsm8k-train-2374,"In a factory, there are 300 employees. 200 of them earn $12 per hour. Of the rest, 40 of them earn $14 per hour. All others earn $17 per hour. What is the cost to employ all these people for one 8-hour long shift?",31840.0,3980.0,31840.0,0.8877214901520404,0.0,1,4.700480365792417,5.860786223465865,-0.036155742857142854,-12.654509999999998,-0.81531,-0.07104200000000001,-0.000925,0.0,0.07636702857142856,1.18016,0.26882400000000006,0.9464132,0.0,0.875817,0.0,1.0,1.0,-0.045530625,10.0,7.0,3.713572066704308,1.0,0.4,3,0.005452986806631088,0.062121786177158356,0.011421834118664265,False,"We are given the following information:
+
+- Total employees = 300  
+- 200 employees earn **$12 per hour**  
+- 40 employees earn **$14 per hour**  
+- The remaining employees earn **$17 per hour**  
+- The shift is **8 hours long**
+
+---
+
+### Step 1: Find the number of employees earning $17 per hour
+
+Total employees = 300  
+Employees earning $12 = 200  
+Employees earning $14 = 40  
+So, the remaining employees =  
+$$
+300 - 200 - 40 = 60
+$$
+
+---
+
+### Step 2: Calculate the total cost for each group
+
+#### Group 1: $12 per hour
+$$
+200 \text{ employees} \times 12 \text{ dollars/hour} = 2400 \text{ dollars}
+$$
+
+#### Group 2: $14 per hour
+$$
+40 \text{ employees} \times 14 \text{ dollars/hour} = 560 \text{ dollars}
+$$
+
+#### Group 3: $17 per hour
+$$
+60 \text{ employees} \times 17 \text{ dollars/hour} = 1020 \text{ dollars}
+$$
+
+---
+
+### Step 3: Add all the costs together
+
+$$
+2400 + 560 + 1020 = 3980 \text{ dollars}
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{3980}
+$$"
+gsm8k-train-6439,"Geli is committed to her 3 times a week workout. On her first day, she started doing 10 push-ups. Her fitness trainer encouraged her to add 5 more push-ups each day. How many push-ups will she do in total throughout her first week?",45.0,175.0,45.0,0.8816639594402434,0.0,1,4.584967478670572,5.976350909297934,-0.03554404580152671,-13.968809999999998,-0.70026,-0.127474,-0.0001,0.0,0.07968173027989822,1.08534,0.371342,0.9433907124681935,0.0,0.7612279999999999,0.0,1.0,1.0,-0.020550625,12.0,3.0,4.110873864173311,1.0,1.0,1,0.005671766120940447,0.08744549751281738,0.013029293157160282,False,"Let's break down the problem step by step.
+
+### Given:
+- Geli does **3 push-ups** each day.
+- On her **first day**, she does **10 push-ups**.
+- Each subsequent day, she adds **5 more push-ups**.
+
+### Step 1: Determine how many days she works out in a week
+She works out **3 times a week**.
+
+### Step 2: Calculate the number of push-ups each day
+- **Day 1**: 10 push-ups
+- **Day 2**: 10 + 5 = 15 push-ups
+- **Day 3**: 15 + 5 = 20 push-ups
+- **Day 4**: 20 + 5 = 25 push-ups
+- **Day 5**: 25 + 5 = 30 push-ups
+- **Day 6**: 30 + 5 = 35 push-ups
+- **Day 7**: 35 + 5 = 40 push-ups
+
+### Step 3: Add up the total number of push-ups for the week
+$$
+10 + 15 + 20 + 25 + 30 + 35 + 40
+$$
+
+Let's add them step by step:
+
+- 10 + 15 = 25
+- 25 + 20 = 45
+- 45 + 25 = 70
+- 70 + 30 = 100
+- 100 + 35 = 135
+- 135 + 40 = 175
+
+### Final Answer:
+$$
+\boxed{175}
+$$
+
+Geli will do **175 push-ups** in total throughout her first week."
+gsm8k-train-7391,"At a laundromat, it costs $4 for a washer and a quarter for every 10 minutes in the dryer. Samantha does 2 loads of laundry in the wash and then divides all the washed clothes equally into 3 separate dryers. If she lets the dryers run for 40 minutes each, how much does she spend altogether?",11.0,5.0,11.0,0.8734976616280492,0.0,1,4.7535901911063645,5.308267697401205,-0.07040059701492538,-14.15052,-0.87383,-0.25203,-0.02113,-0.0001,0.13774646766169155,1.10404,0.53135,0.8918662189054726,0.0,0.55454,0.0,1.0,1.0,-0.076596875,2.0,5.0,2.9444389791664403,1.0,0.0,3,0.009116275236010551,0.0605013482272625,0.019611366093158722,False,"Let's break down the problem step by step.
+
+---
+
+### **Step 1: Cost of the washer**
+
+- The cost for a **washer** is **$4**.
+
+---
+
+### **Step 2: Cost of the dryer**
+
+- The cost for **each 10 minutes** in the dryer is **$0.25** (a quarter).
+- She lets the dryers run for **40 minutes**, which is **4 sets of 10 minutes**.
+
+So, the cost for the dryers is:
+$$
+4 \times 0.25 = 1 \text{ dollar}
+$$
+
+---
+
+### **Step 3: Total cost**
+
+- Cost of the washer: $4
+- Cost of the dryers: $1
+
+$$
+\text{Total cost} = 4 + 1 = \boxed{5} \text{ dollars}
+$$
+
+---
+
+### ✅ Final Answer:
+$$
+\boxed{5}
+$$"
+gsm8k-train-783,"A zoo has 8 parrots. It 3 times the number of snakes than parrots and 2 times the number of monkeys than snakes. The number of elephants is half the number of parrots and snakes added up, and there are 3 fewer zebras than elephants. What is the difference in number between the zebras and the monkeys?",35.0,-35.0,35.0,0.8728800670537208,0.0,1,4.736198448394496,5.8916442118257715,-0.045711800554016614,-16.501959999999997,-0.98678,-0.15105,-0.00043,0.0,0.09090027700831024,1.4302,0.41931,0.9343795844875346,0.0,0.74344,-2.3333333333333332e-05,0.99995,1.0,-0.096035,10.0,4.0,3.58351893845611,0.9999963045120239,0.4,2,0.005748574621975422,0.10685595870018005,0.013171103782951832,False,"We are given a series of relationships between the number of different animals in a zoo. Let's break it down step by step.
+
+---
+
+### Step 1: Define variables
+
+Let:
+- $ P = 8 $ (number of parrots)
+- $ S = $ number of snakes
+- $ M = $ number of monkeys
+- $ E = $ number of elephants
+- $ Z = $ number of zebras
+
+---
+
+### Step 2: Use the given relationships
+
+1. **Number of snakes is 3 times the number of parrots:**
+   $$
+   S = 3P = 3 \times 8 = 24
+   $$
+
+2. **Number of monkeys is 2 times the number of snakes:**
+   $$
+   M = 2S = 2 \times 24 = 48
+   $$
+
+3. **Number of elephants is half the number of parrots and snakes added up:**
+   $$
+   E = \frac{P + S}{2} = \frac{8 + 24}{2} = \frac{32}{2} = 16
+   $$
+
+4. **Number of zebras is 3 fewer than the number of elephants:**
+   $$
+   Z = E - 3 = 16 - 3 = 13
+   $$
+
+---
+
+### Step 3: Find the difference between zebras and monkeys
+
+$$
+Z - M = 13 - 48 = -35
+$$
+
+So, the difference in number between the zebras and the monkeys is:
+
+$$
+\boxed{-35}
+$$
+
+---
+
+### Final Answer:
+$$
+\boxed{-35}
+$$"
+gsm8k-train-3734,Jerry is making cherry syrup. He needs 500 cherries per quart of syrup. It takes him 2 hours to pick 300 cherries and 3 hours to make the syrup. How long will it take him to make 9 quarts of syrup?,33.0,57.0,57.0,0.8722180017269134,0.0,0,4.605170185988092,6.028278520230698,-0.04736830917874397,-19.610480000000003,-1.02205,-0.15791199999999997,-0.0012525000000000001,0.0,0.0931246618357488,1.38837,0.42685499999999993,0.9302549758454105,0.0,0.756148,0.0,1.0,1.0,-0.022688125,6.0,5.0,3.6109179126442243,0.9999998807907104,0.8,2,0.0057900152169167995,0.0878124013543129,0.013643207959830761,False,"We are given the following information:
+
+- **500 cherries per quart of syrup**
+- **2 hours to pick 300 cherries**
+- **3 hours to make 1 quart of syrup**
+- **Goal: Make 9 quarts of syrup**
+
+---
+
+### Step 1: Calculate the number of cherries needed for 9 quarts
+
+$$
+\text{Cherries per quart} = 500
+$$
+$$
+\text{Total cherries needed} = 500 \times 9 = 4500 \text{ cherries}
+$$
+
+---
+
+### Step 2: Calculate how long it takes to pick 4500 cherries
+
+We are told:
+
+- 300 cherries take 2 hours
+
+So, the rate of picking cherries is:
+
+$$
+\text{Rate} = \frac{300 \text{ cherries}}{2 \text{ hours}} = 150 \text{ cherries per hour}
+$$
+
+Now, to pick 4500 cherries:
+
+$$
+\text{Time to pick} = \frac{4500 \text{ cherries}}{150 \text{ cherries per hour}} = 30 \text{ hours}
+$$
+
+---
+
+### Step 3: Calculate the time to make 9 quarts of syrup
+
+We are told:
+
+- 3 hours to make 1 quart of syrup
+
+So for 9 quarts:
+
+$$
+\text{Time to make} = 3 \times 9 = 27 \text{ hours}
+$$
+
+---
+
+### Step 4: Total time
+
+$$
+\text{Total time} = \text{Time to pick} + \text{Time to make} = 30 + 27 = \boxed{57} \text{ hours}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{57}
+$$"
+gsm8k-train-4856,"On the last night that roller skate rink was open, 40 people showed up to roller skate one last time.  When all 40 people skated at one time, how many wheels were on the floor?",320.0,80.0,320.0,0.8679311877660982,0.0,1,4.48863636973214,4.927253685157205,-0.0970380291970803,-13.29421,-1.67286,-0.387978,-0.03114,-0.00013,0.19164817518248176,2.32723,0.8222760000000001,0.8714398540145986,0.0,0.43498400000000004,0.0,1.0,1.0,-0.032395,2.0,2.0,2.302585092994046,1.0,0.6,3,0.012668130919337273,0.11605916172266006,0.027402089908719063,False,"We are given the following information:
+
+- **40 people** showed up to roller skate one last time.
+- Each person has **2 wheels** (from their skate).
+- A **roller skate** typically has **4 wheels** (2 for the skates, 2 for the wheels).
+
+So, the total number of wheels on the floor is:
+
+$$
+\text{Total wheels} = (\text{Number of people}) \times (\text{Wheels per person})
+$$
+
+$$
+\text{Total wheels} = 40 \times 2 = 80
+$$
+
+### Final Answer:
+$$
+\boxed{80}
+$$"

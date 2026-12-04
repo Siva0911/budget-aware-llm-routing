@@ -1,0 +1,5 @@
+a,b,diff_pp,ci_low_pp,ci_high_pp,p_le_0,hypothesis,tflops_a,tflops_b,verdict
+two_stage_k2_75,yue_k5,0.06999999999999981,-0.34200000000000025,0.5220499999999991,0.3897,H4,5.015475704,8.949219648,"SUPPORTED (no detectable loss, lower compute)"
+two_stage_k2_75,threshold_free,2.276,1.032,3.6200499999999995,0.0001,beats threshold by 2 pp,5.015475704,3.412697856,INCONCLUSIVE (CI contains 2 pp)
+two_stage_k2_75,large_everything,-1.43,-2.5220999999999996,-0.40595000000000075,0.997,matches large model,5.015475704,6.1471792,NOT SUPPORTED (less accurate)
+two_stage_temp_k2_75,two_stage_k2_75,-0.0059999999999999715,-0.15599999999999994,0.132,0.5213,temperature in the first stage,5.069710664,5.015475704,INCONCLUSIVE (CI contains 0 pp)

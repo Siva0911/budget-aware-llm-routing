@@ -1,0 +1,555 @@
+id,question,gold,small_pred,large_pred,p_small_correct,escalation_freq,large_correct,q_len,resp_len,mean_logprob,sum_logprob,lp_min,lp_q10,lp_q25,lp_q50,mean_entropy,ent_max,ent_q90,margin_mean,margin_min,margin_q10,ans_logprob,ans_margin,ans_found,tail_logprob,n_steps,q_numbers,resp_numbers,p_true,agree_rate,n_distinct,temp_kl_mean,temp_kl_max,temp_logratio_mean,small_cut_off,small_response
+gsm8k-train-5101,"Johnny is buying planks of wood to build some tables. Each table needs a plank of wood for each of the legs and 5 planks of wood for the surface. If Johnny wants to build 5 tables, how many planks of wood does he need?",45.0,30.0,45.0,0.9718537941792815,0.0,1,4.574710978503383,5.0369526024136295,-0.05145450980392157,-7.87254,-0.82998,-0.16300199999999998,-0.00248,0.0,0.10009143790849674,1.30832,0.46371800000000035,0.9238213071895425,0.12169,0.7086520000000001,0.0,1.0,1.0,-0.005549375,2.0,2.0,2.5649493574615367,1.0,1.0,1,0.005568436812609434,0.07189089059829712,0.013944962061941624,False,"Let's break down the problem step by step.
+
+### Step 1: Understand the requirements for one table
+- **Legs**: Each table needs **1 plank** for a leg.
+- **Surface**: Each table needs **5 planks** for the surface.
+
+So, for **one table**, Johnny needs:
+$$
+1 \text{ leg plank} + 5 \text{ surface planks} = 6 \text{ planks}
+$$
+
+### Step 2: Calculate the total for 5 tables
+$$
+5 \text{ tables} \times 6 \text{ planks per table} = 30 \text{ planks}
+$$
+
+### Final Answer:
+$$
+\boxed{30}
+$$"
+gsm8k-train-4438,"The fall semester lasts 15 weeks.  During the weekdays, Paris studies 3 hours a day for her classes.  On the weekends, she spends 4 hours studying on Saturday and 5 hours studying on Sunday.  How much time does Paris study during the semester?",360.0,495.0,360.0,0.9663733836842302,0.0,1,4.605170185988092,5.733341276897746,-0.056817824675324674,-17.49989,-1.12491,-0.161536,-0.0060575,0.0,0.10495262987012986,1.34077,0.44291800000000053,0.9183628246753245,0.0,0.703627,0.0,1.0,1.0,-0.029787499999999998,5.0,4.0,3.4657359027997265,1.0,1.0,1,0.006667731795459986,0.07755906879901886,0.014316480606794357,False,"We are given the following information:
+
+- The fall semester lasts **15 weeks**.
+- During **weekdays**, Paris studies **3 hours per day**.
+- On **weekends**, she studies **4 hours on Saturday** and **5 hours on Sunday**.
+
+---
+
+### Step 1: Determine how many weekdays and weekends are in 15 weeks.
+
+- In a week, there are **5 weekdays** (Monday to Friday).
+- In a week, there are **2 weekend days** (Saturday and Sunday).
+
+So in 15 weeks:
+
+- Weekdays: $ 15 \times 5 = 75 $ days
+- Weekends: $ 15 \times 2 = 30 $ days
+
+---
+
+### Step 2: Calculate the total study time.
+
+- **Weekdays**: $ 75 \text{ days} \times 3 \text{ hours/day} = 225 \text{ hours} $
+- **Weekends**: $ 30 \text{ days} \times (4 + 5) \text{ hours/day} = 30 \times 9 = 270 \text{ hours} $
+
+---
+
+### Step 3: Add the two amounts together.
+
+$$
+225 + 270 = 495
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{495}
+$$
+
+Paris studies a total of **495 hours** during the semester."
+gsm8k-train-2040,"Phil and Andre decide to order some pizza. They get a small cheese and a large pepperoni. The small pizza has 8 slices, The large has 14 slices. They have both eaten 9 slices already. How many pieces are left per person?",2.0,6.5,2.0,0.9650315617037999,0.0,1,4.564348191467836,5.420534999272286,-0.046725244444444446,-10.51318,-1.31256,-0.12914,-0.00182,0.0,0.09470475555555555,1.8444,0.4001779999999997,0.9327012444444444,0.0,0.7789900000000001,0.0,1.0,1.0,-0.07307625,3.0,3.0,2.995732273553991,0.9999997615814209,1.0,1,0.006188258994370699,0.07038097083568573,0.014007317833602428,False,"Let's break down the problem step by step.
+
+---
+
+### **Step 1: Determine the total number of pizza slices**
+
+- **Small pizza:** 8 slices  
+- **Large pizza:** 14 slices  
+- **Total slices:**  
+  $$
+  8 + 14 = 22 \text{ slices}
+  $$
+
+---
+
+### **Step 2: Subtract the number of slices already eaten**
+
+- **Slices eaten by both:** 9 slices  
+- **Slices left:**  
+  $$
+  22 - 9 = 13 \text{ slices}
+  $$
+
+---
+
+### **Step 3: Divide the remaining slices equally between Phil and Andre**
+
+- **Slices left:** 13  
+- **Number of people:** 2  
+- **Slices per person:**  
+  $$
+  \frac{13}{2} = 6.5
+  $$
+
+---
+
+### **Final Answer:**
+
+$$
+\boxed{6.5}
+$$
+
+So, each person has **6.5 slices** left."
+gsm8k-train-6439,"Geli is committed to her 3 times a week workout. On her first day, she started doing 10 push-ups. Her fitness trainer encouraged her to add 5 more push-ups each day. How many push-ups will she do in total throughout her first week?",45.0,175.0,45.0,0.960558910006835,0.0,1,4.584967478670572,5.976350909297934,-0.03554404580152671,-13.968809999999998,-0.70026,-0.127474,-0.0001,0.0,0.07968173027989822,1.08534,0.371342,0.9433907124681935,0.0,0.7612279999999999,0.0,1.0,1.0,-0.020550625,12.0,3.0,4.110873864173311,1.0,1.0,1,0.005671766120940447,0.08744549751281738,0.013029293157160282,False,"Let's break down the problem step by step.
+
+### Given:
+- Geli does **3 push-ups** each day.
+- On her **first day**, she does **10 push-ups**.
+- Each subsequent day, she adds **5 more push-ups**.
+
+### Step 1: Determine how many days she works out in a week
+She works out **3 times a week**.
+
+### Step 2: Calculate the number of push-ups each day
+- **Day 1**: 10 push-ups
+- **Day 2**: 10 + 5 = 15 push-ups
+- **Day 3**: 15 + 5 = 20 push-ups
+- **Day 4**: 20 + 5 = 25 push-ups
+- **Day 5**: 25 + 5 = 30 push-ups
+- **Day 6**: 30 + 5 = 35 push-ups
+- **Day 7**: 35 + 5 = 40 push-ups
+
+### Step 3: Add up the total number of push-ups for the week
+$$
+10 + 15 + 20 + 25 + 30 + 35 + 40
+$$
+
+Let's add them step by step:
+
+- 10 + 15 = 25
+- 25 + 20 = 45
+- 45 + 25 = 70
+- 70 + 30 = 100
+- 100 + 35 = 135
+- 135 + 40 = 175
+
+### Final Answer:
+$$
+\boxed{175}
+$$
+
+Geli will do **175 push-ups** in total throughout her first week."
+gsm8k-train-700,"Two white socks cost 25 cents more than a single brown sock. If two white socks cost 45 cents, how much would you pay for 15 brown socks?",3.0,300.0,300.0,0.9591475606466529,0.0,0,4.382026634673881,5.7745515455444085,-0.0415703738317757,-13.34409,-0.9233,-0.10148,-0.00408,0.0,0.09232828660436138,1.35523,0.34585,0.9367576635514019,0.0,0.80927,0.0,1.0,1.0,-0.027031875,5.0,3.0,3.258096538021482,0.9999997615814209,1.0,1,0.006998494267463684,0.07596057653427124,0.014665844850242138,False,"We are given the following information:
+
+- **Two white socks cost 25 cents more than a single brown sock.**
+- **Two white socks cost 45 cents.**
+- **We are to find how much 15 brown socks would cost.**
+
+---
+
+### Step 1: Find the cost of one white sock
+
+We are told that **two white socks cost 45 cents**.
+
+So, the cost of **one white sock** is:
+
+$$
+\frac{45 \text{ cents}}{2} = 22.5 \text{ cents}
+$$
+
+---
+
+### Step 2: Find the cost of one brown sock
+
+We are told that **two white socks cost 25 cents more than a single brown sock**.
+
+Let’s denote the cost of one brown sock as $ x $.
+
+Then, the cost of two white socks is:
+
+$$
+2 \times 22.5 = 45 \text{ cents}
+$$
+
+According to the problem:
+
+$$
+45 = x + 25
+$$
+
+Solving for $ x $:
+
+$$
+x = 45 - 25 = 20 \text{ cents}
+$$
+
+So, **one brown sock costs 20 cents**.
+
+---
+
+### Step 3: Find the cost of 15 brown socks
+
+$$
+15 \times 20 = 300 \text{ cents}
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{300} \text{ cents}
+$$"
+gsm8k-train-6654,John buys 2 packs of index cards for all his students.  He has 6 classes and 30 students in each class.  How many packs did he buy?,360.0,2.0,2.0,0.9580581746956124,0.0,0,4.3694478524670215,5.187385805840755,-0.05870016853932584,-10.44863,-0.75938,-0.20161600000000002,-0.0053775,0.0,0.11888191011235952,1.17099,0.5298450000000002,0.9124141573033707,0.0,0.635018,0.0,1.0,1.0,-0.05361875000000001,1.0,3.0,2.772588722239781,1.0,1.0,1,0.008384659886360168,0.0872780829668045,0.017658056691288948,False,"Let's break down the problem step by step:
+
+1. **John buys 2 packs of index cards for all his students.**
+   - This means he buys **2 packs** in total.
+
+2. **He has 6 classes.**
+   - So, he has **6 classes** in total.
+
+3. **Each class has 30 students.**
+   - So, the total number of students is:
+     $$
+     6 \text{ classes} \times 30 \text{ students per class} = 180 \text{ students}
+     $$
+
+4. **He buys 2 packs for all his students.**
+   - The question is asking: **How many packs did he buy?**
+   - The answer is already given: **2 packs**.
+
+### Final Answer:
+$$
+\boxed{2}
+$$"
+gsm8k-train-3302,"Gunner has a box of mittens with 20 fewer pairs than a box of plugs. He decides to put 30 more pairs of plugs into the box of plugs. If the box of mittens has 150 pairs of mittens, how many plugs are there?",400.0,200.0,200.0,0.9570797404243114,0.0,0,4.624972813284271,5.537334267018537,-0.045252371541501975,-11.44885,-0.74516,-0.16130199999999995,-0.00319,0.0,0.095650395256917,1.16691,0.45526200000000006,0.930514347826087,0.0,0.7112640000000001,0.0,1.0,1.0,-0.018191875,4.0,3.0,2.995732273553991,0.9999988079071045,1.0,1,0.006678976584225893,0.08688438683748245,0.014301911927759647,False,"We are given the following information:
+
+- The **box of mittens** has **150 pairs**.
+- The **box of mittens** has **20 fewer pairs** than the **box of plugs**.
+- Gunner **adds 30 more pairs of plugs** to the box of plugs.
+
+---
+
+### Step 1: Let the number of pairs of plugs be $ x $.
+
+From the problem:
+
+> The box of mittens has 20 fewer pairs than the box of plugs.
+
+So:
+
+$$
+\text{Mittens} = \text{Plugs} - 20
+$$
+
+$$
+150 = x - 20
+$$
+
+---
+
+### Step 2: Solve for $ x $.
+
+$$
+x = 150 + 20 = 170
+$$
+
+So, the **box of plugs** originally has **170 pairs**.
+
+---
+
+### Step 3: Gunner adds 30 more pairs of plugs.
+
+$$
+\text{New number of plugs} = 170 + 30 = 200
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{200}
+$$"
+gsm8k-train-5320,"Jack leaves his bathtub's faucet dripping at a rate of 40 ml/minute. Water evaporates from the bathtub at a rate of 200 ml/hour. If he leaves the water running for 9 hours, then dumps out 12 liters, how many milliliters of water are left in the bathtub?",7800.0,11400.0,7800.0,0.9490125074133734,0.0,1,4.709530201312334,6.07993319509559,-0.048850022935779815,-21.29861,-1.1402,-0.160285,-0.00441,0.0,0.10488727064220184,1.82787,0.476765,0.9270959174311927,0.07073,0.720665,-4.000000000000001e-06,0.999994,1.0,-0.015219375,9.0,4.0,3.6109179126442243,0.9999995231628418,1.0,1,0.007417081855237484,0.09833431243896484,0.016150429844856262,False,"We are given the following information:
+
+- **Dripping rate**: 40 ml/minute  
+- **Evaporation rate**: 200 ml/hour  
+- **Time**: 9 hours  
+- **Water dumped out**: 12 liters  
+
+We are to find **how many milliliters of water are left in the bathtub** after 9 hours, **after** Jack dumps out 12 liters.
+
+---
+
+### Step 1: Calculate total water dripping in 9 hours
+
+Dripping rate = 40 ml/minute  
+Total dripping in 9 hours =  
+$$
+40 \, \text{ml/min} \times 9 \, \text{hours} \times 60 \, \text{minutes/hour}
+$$
+
+$$
+= 40 \times 9 \times 60 = 21,600 \, \text{ml}
+$$
+
+---
+
+### Step 2: Calculate total water evaporating in 9 hours
+
+Evaporation rate = 200 ml/hour  
+Total evaporation in 9 hours =  
+$$
+200 \, \text{ml/hour} \times 9 \, \text{hours} = 1,800 \, \text{ml}
+$$
+
+---
+
+### Step 3: Total water in the bathtub after 9 hours
+
+$$
+\text{Total water} = \text{Dripped water} + \text{Evaporated water} = 21,600 + 1,800 = 23,400 \, \text{ml}
+$$
+
+---
+
+### Step 4: Subtract the water dumped out
+
+Jack dumps out 12 liters = 12,000 ml
+
+$$
+\text{Water left} = 23,400 - 12,000 = 11,400 \, \text{ml}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{11400}
+$$"
+gsm8k-train-2620,"Ryan started with 36 tokens at the arcade. Ryan wasted a third of his tokens on Pac-Man, a fourth of his tokens on Candy Crush, and 7 on Ski-ball. Then, his parents bought him seven times as many tokens as he spent on Ski-ball. How many tokens did Ryan end up with?",22.0,57.0,57.0,0.9371560142760074,0.0,0,4.68213122712422,5.814130531825066,-0.061917335329341315,-20.68039,-1.06945,-0.19546699999999992,-0.0237025,-5e-06,0.13052553892215568,1.63817,0.5196519999999997,0.9095604191616766,0.0,0.678947,0.0,1.0,1.0,-0.057398125,6.0,2.0,3.58351893845611,0.9999971389770508,1.0,1,0.009568185545504093,0.08157689869403839,0.019698774442076683,False,"We are given the following information:
+
+- Ryan starts with **36 tokens**.
+- He **wastes**:
+  - A **third** of his tokens on Pac-Man.
+  - A **fourth** of his tokens on Candy Crush.
+  - **7 tokens** on Ski-ball.
+- Then, his **parents buy** him **seven times as many tokens as he spent on Ski-ball**.
+
+---
+
+### Step 1: Calculate the number of tokens wasted on Pac-Man and Candy Crush
+
+- **Pac-Man**: $ \frac{1}{3} \times 36 = 12 $ tokens
+- **Candy Crush**: $ \frac{1}{4} \times 36 = 9 $ tokens
+
+---
+
+### Step 2: Total tokens wasted
+
+- Total wasted = $ 12 + 9 + 7 = 28 $ tokens
+
+---
+
+### Step 3: Tokens remaining after wasting
+
+- Initial tokens: 36
+- Tokens wasted: 28
+- Tokens remaining: $ 36 - 28 = 8 $
+
+---
+
+### Step 4: Tokens bought by parents
+
+- He spent **7 tokens** on Ski-ball.
+- Parents buy **7 times** that: $ 7 \times 7 = 49 $ tokens
+
+---
+
+### Step 5: Final total tokens
+
+- Tokens remaining: 8
+- Tokens bought: 49
+- Final total: $ 8 + 49 = \boxed{57} $
+
+---
+
+### ✅ Final Answer:
+$$
+\boxed{57}
+$$"
+gsm8k-train-3734,Jerry is making cherry syrup. He needs 500 cherries per quart of syrup. It takes him 2 hours to pick 300 cherries and 3 hours to make the syrup. How long will it take him to make 9 quarts of syrup?,33.0,57.0,57.0,0.9195407711571361,0.0,0,4.605170185988092,6.028278520230698,-0.04736830917874397,-19.610480000000003,-1.02205,-0.15791199999999997,-0.0012525000000000001,0.0,0.0931246618357488,1.38837,0.42685499999999993,0.9302549758454105,0.0,0.756148,0.0,1.0,1.0,-0.022688125,6.0,5.0,3.6109179126442243,0.9999998807907104,0.8,2,0.0057900152169167995,0.0878124013543129,0.013643207959830761,False,"We are given the following information:
+
+- **500 cherries per quart of syrup**
+- **2 hours to pick 300 cherries**
+- **3 hours to make 1 quart of syrup**
+- **Goal: Make 9 quarts of syrup**
+
+---
+
+### Step 1: Calculate the number of cherries needed for 9 quarts
+
+$$
+\text{Cherries per quart} = 500
+$$
+$$
+\text{Total cherries needed} = 500 \times 9 = 4500 \text{ cherries}
+$$
+
+---
+
+### Step 2: Calculate how long it takes to pick 4500 cherries
+
+We are told:
+
+- 300 cherries take 2 hours
+
+So, the rate of picking cherries is:
+
+$$
+\text{Rate} = \frac{300 \text{ cherries}}{2 \text{ hours}} = 150 \text{ cherries per hour}
+$$
+
+Now, to pick 4500 cherries:
+
+$$
+\text{Time to pick} = \frac{4500 \text{ cherries}}{150 \text{ cherries per hour}} = 30 \text{ hours}
+$$
+
+---
+
+### Step 3: Calculate the time to make 9 quarts of syrup
+
+We are told:
+
+- 3 hours to make 1 quart of syrup
+
+So for 9 quarts:
+
+$$
+\text{Time to make} = 3 \times 9 = 27 \text{ hours}
+$$
+
+---
+
+### Step 4: Total time
+
+$$
+\text{Total time} = \text{Time to pick} + \text{Time to make} = 30 + 27 = \boxed{57} \text{ hours}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{57}
+$$"
+gsm8k-train-4385,"To make a yellow score mixture, Taylor has to combine white and black scores in the ratio of 7:6. If she got 78 yellow scores, what's 2/3 of the difference between the number of black and white scores she used?",4.0,-4.0,4.0,0.907354664020687,0.0,1,4.564348191467836,5.8522024797744745,-0.06110400576368877,-21.203090000000003,-0.99165,-0.19574,-0.011970000000000001,0.0,0.11878706051873199,1.62247,0.530506,0.9110437463976947,0.0,0.6760700000000001,-5e-06,0.9999899999999999,1.0,-0.017116875,7.0,5.0,3.7376696182833684,0.9999990463256836,0.8,2,0.007476747035980225,0.11366833746433258,0.016516581177711487,False,"We are given the following information:
+
+- The ratio of **white to black scores** is **7:6**.
+- Taylor used a total of **78 yellow scores**.
+- We are to find **2/3 of the difference between the number of black and white scores** she used.
+
+---
+
+### Step 1: Understand the ratio
+
+The ratio of white to black is **7:6**.
+
+Let the number of white scores be $ 7x $ and the number of black scores be $ 6x $, where $ x $ is a common factor.
+
+So:
+$$
+\text{Total scores} = 7x + 6x = 13x
+$$
+
+We are told the total number of scores is **78**:
+$$
+13x = 78
+$$
+
+---
+
+### Step 2: Solve for $ x $
+
+$$
+x = \frac{78}{13} = 6
+$$
+
+---
+
+### Step 3: Find the number of white and black scores
+
+- White scores: $ 7x = 7 \times 6 = 42 $
+- Black scores: $ 6x = 6 \times 6 = 36 $
+
+---
+
+### Step 4: Find the difference between black and white scores
+
+$$
+\text{Difference} = 36 - 42 = -6
+$$
+
+---
+
+### Step 5: Find $ \frac{2}{3} $ of the difference
+
+$$
+\frac{2}{3} \times (-6) = -4
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{-4}
+$$"
+gsm8k-train-1790,"The number of coronavirus cases in a certain country was 300 infections per day during the first wave. However, the number of cases increased by four times more per day as a new coronavirus variant started infecting people in a second wave. What was the total number of infections during the second wave in 2 weeks?",21000.0,16800.0,16800.0,0.9072306200050809,0.0,0,4.68213122712422,5.493061443340548,-0.07556338842975206,-18.28634,-0.88212,-0.314752,-0.046125,-4e-05,0.17000140495867766,1.73471,0.643101,0.889861652892562,0.0,0.47828600000000004,0.0,1.0,1.0,-0.008013125,4.0,2.0,2.8903717578961645,1.0,1.0,1,0.012200476601719856,0.10637140274047852,0.02762695774435997,False,"We are given the following information:
+
+- **First wave**: 300 infections per day.
+- **Second wave**: The number of cases **increased by four times more** per day than the first wave.
+
+---
+
+### Step 1: Understand the phrase ""four times more""
+
+The phrase ""four times more"" can be ambiguous, but in math problems like this, it usually means:
+
+> **Four times the original amount**.
+
+So, if the first wave had 300 infections per day, the second wave had:
+
+$$
+4 \times 300 = 1200 \text{ infections per day}
+$$
+
+---
+
+### Step 2: Calculate the total number of infections in 2 weeks
+
+There are 7 days in a week, so 2 weeks = 14 days.
+
+$$
+\text{Total infections} = 1200 \text{ infections/day} \times 14 \text{ days}
+$$
+
+$$
+1200 \times 14 = 16800
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{16800}
+$$"

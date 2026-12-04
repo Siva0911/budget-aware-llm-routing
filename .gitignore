@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Model answers and samples (large; shared as a GitHub release instead)
+data/cache/
+data_latency/
+data_check/
+
+# Archives
+*.zip

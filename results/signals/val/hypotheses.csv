@@ -1,0 +1,5 @@
+hypothesis,metric,a,b,diff_pp,ci_low_pp,ci_high_pp,p_le_0
+H1,accuracy,combo_free,consistency_yue,-2.6719999999999997,-4.03205,-1.384,1.0
+H1,reward,combo_free,consistency_yue,6.119848546242244,4.9045231983981,7.268410305032816,0.0
+H3,accuracy,all_logistic_helps,combo_free,2.764,1.6319999999999997,3.9979999999999993,0.0
+H3,reward,all_logistic_helps,combo_free,-6.9827686355414444,-8.029022377470122,-5.861124278684272,1.0

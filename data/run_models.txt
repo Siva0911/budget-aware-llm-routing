@@ -1,0 +1,1 @@
+small=Qwen/Qwen3-1.7B large=Qwen/Qwen3-8B

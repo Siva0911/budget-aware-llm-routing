@@ -1,0 +1,693 @@
+== COMP 594 run, Sat Nov 21 15:28:42 2026, stage test
+$ python -m pytest -q tests
+.....................                                                    [100%]
+21 passed in 36.61s
+== 3. Check of each split: train val test
+$ python scripts/inspect_cache.py --split train
+small n= 1500 acc=0.853 no_answer=0 cut_off=8 mean_tokens=284 mean_latency=4.98s
+large n= 1500 acc=0.953 no_answer=0 cut_off=1 mean_tokens=273 mean_latency=12.34s
+
+joined n=1500
+  escalation helps (small wrong, large right): 0.116
+  escalation hurts (small right, large wrong): 0.017
+  oracle ceiling (either right):               0.969
+
+AUROC for a wrong small answer (0.5 = no signal):
+  q_len          0.678
+  resp_len       0.735
+  mean_logprob   0.742
+  sum_logprob    0.783
+  lp_min         0.712
+  lp_q10         0.726
+  lp_q25         0.749
+  lp_q50         0.692
+  mean_entropy   0.756
+  ent_max        0.743
+  ent_q90        0.736
+  margin_mean    0.735
+  margin_min     0.556
+  margin_q10     0.722
+  ans_logprob    0.569
+  ans_margin     0.568
+  ans_found      0.514
+  tail_logprob   0.540
+  n_steps        0.606
+  q_numbers      0.569
+  resp_numbers   0.695
+  p_true         0.703
+  agree_rate     0.876
+  n_distinct     0.819
+  temp_kl_mean   0.773
+  temp_kl_max    0.756
+  temp_logratio_mean 0.760
+$ python scripts/inspect_cache.py --split val
+small n=  500 acc=0.868 no_answer=0 cut_off=1 mean_tokens=279 mean_latency=5.06s
+large n=  500 acc=0.952 no_answer=0 cut_off=4 mean_tokens=275 mean_latency=13.95s
+
+joined n=500
+  escalation helps (small wrong, large right): 0.100
+  escalation hurts (small right, large wrong): 0.016
+  oracle ceiling (either right):               0.968
+
+AUROC for a wrong small answer (0.5 = no signal):
+  q_len          0.658
+  resp_len       0.732
+  mean_logprob   0.774
+  sum_logprob    0.806
+  lp_min         0.777
+  lp_q10         0.762
+  lp_q25         0.776
+  lp_q50         0.701
+  mean_entropy   0.782
+  ent_max        0.779
+  ent_q90        0.761
+  margin_mean    0.765
+  margin_min     0.574
+  margin_q10     0.758
+  ans_logprob    0.592
+  ans_margin     0.592
+  ans_found      0.501
+  tail_logprob   0.557
+  n_steps        0.657
+  q_numbers      0.613
+  resp_numbers   0.690
+  p_true         0.708
+  agree_rate     0.884
+  n_distinct     0.842
+  temp_kl_mean   0.790
+  temp_kl_max    0.713
+  temp_logratio_mean 0.782
+$ python scripts/inspect_cache.py --split test
+small n= 1319 acc=0.825 no_answer=0 cut_off=8 mean_tokens=294 mean_latency=5.12s
+large n= 1319 acc=0.941 no_answer=0 cut_off=3 mean_tokens=281 mean_latency=12.89s
+
+joined n=1319
+  escalation helps (small wrong, large right): 0.135
+  escalation hurts (small right, large wrong): 0.019
+  oracle ceiling (either right):               0.960
+
+AUROC for a wrong small answer (0.5 = no signal):
+  q_len          0.670
+  resp_len       0.726
+  mean_logprob   0.723
+  sum_logprob    0.772
+  lp_min         0.701
+  lp_q10         0.716
+  lp_q25         0.716
+  lp_q50         0.666
+  mean_entropy   0.736
+  ent_max        0.735
+  ent_q90        0.722
+  margin_mean    0.716
+  margin_min     0.584
+  margin_q10     0.712
+  ans_logprob    0.578
+  ans_margin     0.579
+  ans_found      0.511
+  tail_logprob   0.534
+  n_steps        0.595
+  q_numbers      0.585
+  resp_numbers   0.686
+  p_true         0.696
+  agree_rate     0.880
+  n_distinct     0.834
+  temp_kl_mean   0.748
+  temp_kl_max    0.741
+  temp_logratio_mean 0.737
+== 4. Missed-error analysis on test
+$ python scripts/run_error_analysis.py --stage test --signals proposal_v1 combo_free proposal_plus_consistency proposal_plus_temperature proposal_plus_temperature_consistency --objective accuracy
+test: n=1319, small wrong 17.5% (231), fixable (small wrong, large right) 13.5% (178), both wrong 4.0%
+cut-offs tuned for accuracy
+
+== proposal_v1 (4 signals): keeps the small answer when P(small correct) > 74% at 10% budget, 88% at 30% budget, 90% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 1088, 'wrong, escalated (caught)': 180, 'wrong, kept (missed)': 51}; average over 20 orders: 104.4 errors missed
+   51 missed errors in missed_proposal_v1.csv (large model right on 42)
+
+== combo_free (3 signals): keeps the small answer when P(small correct) > 70% at 10% budget, 87% at 30% budget, 91% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 1088, 'wrong, escalated (caught)': 162, 'wrong, kept (missed)': 69}; average over 20 orders: 100.1 errors missed
+   69 missed errors in missed_combo_free.csv (large model right on 60)
+
+== proposal_plus_consistency (6 signals): keeps the small answer when P(small correct) > 58% at 10% budget, 91% at 30% budget, 93% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 1088, 'wrong, escalated (caught)': 192, 'wrong, kept (missed)': 39}; average over 20 orders: 49.6 errors missed
+   39 missed errors in missed_proposal_plus_consistency.csv (large model right on 27)
+
+== proposal_plus_temperature (7 signals): keeps the small answer when P(small correct) > 70% at 10% budget, 89% at 30% budget, 90% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 1088, 'wrong, escalated (caught)': 180, 'wrong, kept (missed)': 51}; average over 20 orders: 105.3 errors missed
+   51 missed errors in missed_proposal_plus_temperature.csv (large model right on 42)
+
+== proposal_plus_temperature_consistency (9 signals): keeps the small answer when P(small correct) > 58% at 10% budget, 92% at 30% budget, 94% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 1088, 'wrong, escalated (caught)': 195, 'wrong, kept (missed)': 36}; average over 20 orders: 50.6 errors missed
+   36 missed errors in missed_proposal_plus_temperature_consistency.csv (large model right on 25)
+
+Budget table:
+                           signal_set  budget  escalated_pct  kept_pct  wrong_among_kept_pct  errors_missed_pct  fixable_missed_pct  wasted_escalations_pct
+                          proposal_v1     0.1            9.9      90.1                  14.7               75.7                77.7                    57.1
+                          proposal_v1     0.3           29.9      70.1                  11.3               45.2                46.3                    67.9
+                          proposal_v1     0.5           48.7      51.3                   6.6               19.2                20.1                    70.9
+                           combo_free     0.1            9.7      90.3                  14.5               74.7                77.8                    54.2
+                           combo_free     0.3           29.8      70.2                  10.8               43.3                46.3                    66.7
+                           combo_free     0.5           49.4      50.6                   8.2               23.8                24.8                    73.0
+            proposal_plus_consistency     0.1            9.9      90.1                  11.6               59.8                59.5                    28.6
+            proposal_plus_consistency     0.3           28.2      71.8                   5.2               21.5                19.7                    51.3
+            proposal_plus_consistency     0.5           34.7      65.3                   3.5               13.0                11.3                    56.1
+            proposal_plus_temperature     0.1            9.7      90.3                  14.1               72.9                74.6                    51.2
+            proposal_plus_temperature     0.3           29.9      70.1                  11.4               45.6                46.5                    68.2
+            proposal_plus_temperature     0.5           48.5      51.5                   6.2               18.4                18.7                    70.5
+proposal_plus_temperature_consistency     0.1            9.8      90.2                  11.5               59.4                58.8                    27.7
+proposal_plus_temperature_consistency     0.3           28.8      71.2                   5.4               21.9                20.5                    52.5
+proposal_plus_temperature_consistency     0.5           36.6      63.4                   3.4               12.3                10.8                    58.0
+
+Confidence buckets (how many errors sit above a fixed confidence threshold):
+                           signal_set  p_above  questions_pct  wrong_within_pct  share_of_all_errors_pct
+                          proposal_v1     0.80           75.8              10.4                     45.0
+                          proposal_v1     0.85           66.4               8.2                     31.2
+                          proposal_v1     0.90           49.8               5.5                     15.6
+                          proposal_v1     0.95           18.4               1.6                      1.7
+                           combo_free     0.80           78.5              10.9                     48.9
+                           combo_free     0.85           69.0               9.1                     35.9
+                           combo_free     0.90           50.6               7.0                     20.3
+                           combo_free     0.95           10.7               3.5                      2.2
+            proposal_plus_consistency     0.80           78.6               6.0                     26.8
+            proposal_plus_consistency     0.85           77.0               5.4                     23.8
+            proposal_plus_consistency     0.90           71.0               4.2                     16.9
+            proposal_plus_consistency     0.95           57.2               2.8                      9.1
+            proposal_plus_temperature     0.80           76.7              11.0                     48.1
+            proposal_plus_temperature     0.85           67.2               8.2                     31.6
+            proposal_plus_temperature     0.90           50.5               5.3                     15.2
+            proposal_plus_temperature     0.95           19.3               2.0                      2.2
+proposal_plus_temperature_consistency     0.80           78.5               6.0                     26.8
+proposal_plus_temperature_consistency     0.85           76.5               5.4                     23.4
+proposal_plus_temperature_consistency     0.90           71.2               4.4                     17.7
+proposal_plus_temperature_consistency     0.95           57.3               2.9                      9.5
+
+Threshold sweep, no budget (keep the small answer when P(small correct) >= t):
+                           signal_set  keep_if_p_at_least  escalated_pct  wrong_among_kept_pct  errors_caught_pct  wasted_escalations_pct  accuracy_pct
+                          proposal_v1                0.60           9.48                 14.41              25.54                   52.80         85.22
+                          proposal_v1                0.70          13.80                 13.02              35.93                   54.40         86.50
+                          proposal_v1                0.80          24.18                 10.40              54.98                   60.19         88.48
+                          proposal_v1                0.85          33.59                  8.22              68.83                   64.11         90.37
+                          proposal_v1                0.90          50.19                  5.48              84.42                   70.54         92.34
+                          proposal_v1                0.95          81.58                  1.65              98.27                   78.90         93.86
+                           combo_free                0.60           9.10                 14.51              24.68                   52.50         85.22
+                           combo_free                0.70          13.04                 13.43              33.33                   55.23         86.13
+                           combo_free                0.80          21.46                 10.91              51.08                   58.30         88.17
+                           combo_free                0.85          31.01                  9.12              64.07                   63.81         89.54
+                           combo_free                0.90          49.36                  7.04              79.65                   71.74         91.28
+                           combo_free                0.95          89.31                  3.55              97.84                   80.81         93.71
+            proposal_plus_consistency                0.60          15.24                  8.05              61.04                   29.85         90.22
+            proposal_plus_consistency                0.70          17.97                  7.02              67.10                   34.60         90.75
+            proposal_plus_consistency                0.80          21.38                  5.98              73.16                   40.07         91.36
+            proposal_plus_consistency                0.85          22.97                  5.41              76.19                   41.91         91.66
+            proposal_plus_consistency                0.90          29.04                  4.17              83.12                   49.87         92.72
+            proposal_plus_consistency                0.95          42.76                  2.78              90.91                   62.77         93.56
+            proposal_plus_temperature                0.60           9.70                 14.27              26.41                   52.34         85.29
+            proposal_plus_temperature                0.70          13.95                 12.60              38.10                   52.17         86.81
+            proposal_plus_temperature                0.80          23.28                 10.97              51.95                   60.91         87.95
+            proposal_plus_temperature                0.85          32.83                  8.24              68.40                   63.51         90.37
+            proposal_plus_temperature                0.90          49.51                  5.26              84.85                   69.98         92.42
+            proposal_plus_temperature                0.95          80.67                  1.96              97.84                   78.76         93.78
+proposal_plus_temperature_consistency                0.60          15.39                  7.97              61.47                   30.05         90.37
+proposal_plus_temperature_consistency                0.70          18.12                  7.04              67.10                   35.15         90.83
+proposal_plus_temperature_consistency                0.80          21.46                  5.98              73.16                   40.28         91.36
+proposal_plus_temperature_consistency                0.85          23.50                  5.35              76.62                   42.90         91.66
+proposal_plus_temperature_consistency                0.90          28.81                  4.37              82.25                   50.00         92.57
+proposal_plus_temperature_consistency                0.95          42.68                  2.91              90.48                   62.88         93.56
+
+Signals that best separate wrong from right among the KEPT answers (30% budget):
+  combo_free: agree_rate 0.85, n_distinct 0.82, sum_logprob 0.70, q_len 0.70, resp_len 0.69
+  proposal_plus_consistency: p_small_correct 0.73, sum_logprob 0.65, resp_len 0.62, ent_max 0.62, temp_kl_mean 0.61
+  proposal_plus_temperature: agree_rate 0.86, n_distinct 0.84, p_small_correct 0.72, sum_logprob 0.68, q_len 0.67
+  proposal_plus_temperature_consistency: p_small_correct 0.70, sum_logprob 0.66, temp_kl_mean 0.63, mean_entropy 0.63, ent_max 0.63
+  proposal_v1: agree_rate 0.83, n_distinct 0.82, p_small_correct 0.72, sum_logprob 0.68, temp_kl_mean 0.67
+results written to results/errors/test_accuracy
+$ python scripts/run_error_analysis.py --stage test --signals proposal_v1 combo_free proposal_plus_consistency proposal_plus_temperature proposal_plus_temperature_consistency --objective reward
+test: n=1319, small wrong 17.5% (231), fixable (small wrong, large right) 13.5% (178), both wrong 4.0%
+cut-offs tuned for reward
+
+== proposal_v1 (4 signals): keeps the small answer when P(small correct) > 52% at 10% budget, 86% at 30% budget, 88% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 1088, 'wrong, escalated (caught)': 164, 'wrong, kept (missed)': 67}; average over 20 orders: 93.3 errors missed
+   67 missed errors in missed_proposal_v1.csv (large model right on 55)
+
+== combo_free (3 signals): keeps the small answer when P(small correct) > 70% at 10% budget, 79% at 30% budget, 79% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 1088, 'wrong, kept (missed)': 119, 'wrong, escalated (caught)': 112}; average over 20 orders: 119.2 errors missed
+   119 missed errors in missed_combo_free.csv (large model right on 99)
+
+== proposal_plus_consistency (6 signals): keeps the small answer when P(small correct) > 58% at 10% budget, 91% at 30% budget, 91% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 1088, 'wrong, escalated (caught)': 192, 'wrong, kept (missed)': 39}; average over 20 orders: 49.6 errors missed
+   39 missed errors in missed_proposal_plus_consistency.csv (large model right on 27)
+
+== proposal_plus_temperature (7 signals): keeps the small answer when P(small correct) > 50% at 10% budget, 86% at 30% budget, 89% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 1088, 'wrong, escalated (caught)': 161, 'wrong, kept (missed)': 70}; average over 20 orders: 90.5 errors missed
+   70 missed errors in missed_proposal_plus_temperature.csv (large model right on 58)
+
+== proposal_plus_temperature_consistency (9 signals): keeps the small answer when P(small correct) > 58% at 10% budget, 87% at 30% budget, 87% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 1088, 'wrong, escalated (caught)': 182, 'wrong, kept (missed)': 49}; average over 20 orders: 51.5 errors missed
+   49 missed errors in missed_proposal_plus_temperature_consistency.csv (large model right on 37)
+
+Budget table:
+                           signal_set  budget  escalated_pct  kept_pct  wrong_among_kept_pct  errors_missed_pct  fixable_missed_pct  wasted_escalations_pct
+                          proposal_v1     0.1            7.3      92.7                  14.8               78.2                80.3                    47.9
+                          proposal_v1     0.3           29.7      70.3                  10.1               40.4                42.2                    64.8
+                          proposal_v1     0.5           44.5      55.5                   6.2               19.7                20.9                    68.3
+                           combo_free     0.1            9.7      90.3                  14.5               74.7                77.8                    54.2
+                           combo_free     0.3           19.8      80.2                  11.3               51.6                55.7                    57.1
+                           combo_free     0.5           19.8      80.2                  11.2               51.5                55.6                    57.1
+            proposal_plus_consistency     0.1            9.9      90.1                  11.6               59.8                59.5                    28.6
+            proposal_plus_consistency     0.3           28.2      71.8                   5.2               21.5                19.7                    51.3
+            proposal_plus_consistency     0.5           29.9      70.1                   4.2               16.9                15.2                    51.4
+            proposal_plus_temperature     0.1            6.9      93.1                  14.7               78.4                80.2                    45.1
+            proposal_plus_temperature     0.3           29.5      70.5                   9.7               39.2                41.3                    63.9
+            proposal_plus_temperature     0.5           45.7      54.3                   5.7               17.8                18.9                    68.5
+proposal_plus_temperature_consistency     0.1            9.8      90.2                  11.5               59.4                58.8                    27.7
+proposal_plus_temperature_consistency     0.3           24.8      75.2                   5.2               22.3                21.9                    45.2
+proposal_plus_temperature_consistency     0.5           25.2      74.8                   5.0               21.2                20.8                    45.2
+
+Confidence buckets (how many errors sit above a fixed confidence threshold):
+                           signal_set  p_above  questions_pct  wrong_within_pct  share_of_all_errors_pct
+                          proposal_v1     0.80           75.8              10.4                     45.0
+                          proposal_v1     0.85           66.4               8.2                     31.2
+                          proposal_v1     0.90           49.8               5.5                     15.6
+                          proposal_v1     0.95           18.4               1.6                      1.7
+                           combo_free     0.80           78.5              10.9                     48.9
+                           combo_free     0.85           69.0               9.1                     35.9
+                           combo_free     0.90           50.6               7.0                     20.3
+                           combo_free     0.95           10.7               3.5                      2.2
+            proposal_plus_consistency     0.80           78.6               6.0                     26.8
+            proposal_plus_consistency     0.85           77.0               5.4                     23.8
+            proposal_plus_consistency     0.90           71.0               4.2                     16.9
+            proposal_plus_consistency     0.95           57.2               2.8                      9.1
+            proposal_plus_temperature     0.80           76.7              11.0                     48.1
+            proposal_plus_temperature     0.85           67.2               8.2                     31.6
+            proposal_plus_temperature     0.90           50.5               5.3                     15.2
+            proposal_plus_temperature     0.95           19.3               2.0                      2.2
+proposal_plus_temperature_consistency     0.80           78.5               6.0                     26.8
+proposal_plus_temperature_consistency     0.85           76.5               5.4                     23.4
+proposal_plus_temperature_consistency     0.90           71.2               4.4                     17.7
+proposal_plus_temperature_consistency     0.95           57.3               2.9                      9.5
+
+Threshold sweep, no budget (keep the small answer when P(small correct) >= t):
+                           signal_set  keep_if_p_at_least  escalated_pct  wrong_among_kept_pct  errors_caught_pct  wasted_escalations_pct  accuracy_pct
+                          proposal_v1                0.60           9.48                 14.41              25.54                   52.80         85.22
+                          proposal_v1                0.70          13.80                 13.02              35.93                   54.40         86.50
+                          proposal_v1                0.80          24.18                 10.40              54.98                   60.19         88.48
+                          proposal_v1                0.85          33.59                  8.22              68.83                   64.11         90.37
+                          proposal_v1                0.90          50.19                  5.48              84.42                   70.54         92.34
+                          proposal_v1                0.95          81.58                  1.65              98.27                   78.90         93.86
+                           combo_free                0.60           9.10                 14.51              24.68                   52.50         85.22
+                           combo_free                0.70          13.04                 13.43              33.33                   55.23         86.13
+                           combo_free                0.80          21.46                 10.91              51.08                   58.30         88.17
+                           combo_free                0.85          31.01                  9.12              64.07                   63.81         89.54
+                           combo_free                0.90          49.36                  7.04              79.65                   71.74         91.28
+                           combo_free                0.95          89.31                  3.55              97.84                   80.81         93.71
+            proposal_plus_consistency                0.60          15.24                  8.05              61.04                   29.85         90.22
+            proposal_plus_consistency                0.70          17.97                  7.02              67.10                   34.60         90.75
+            proposal_plus_consistency                0.80          21.38                  5.98              73.16                   40.07         91.36
+            proposal_plus_consistency                0.85          22.97                  5.41              76.19                   41.91         91.66
+            proposal_plus_consistency                0.90          29.04                  4.17              83.12                   49.87         92.72
+            proposal_plus_consistency                0.95          42.76                  2.78              90.91                   62.77         93.56
+            proposal_plus_temperature                0.60           9.70                 14.27              26.41                   52.34         85.29
+            proposal_plus_temperature                0.70          13.95                 12.60              38.10                   52.17         86.81
+            proposal_plus_temperature                0.80          23.28                 10.97              51.95                   60.91         87.95
+            proposal_plus_temperature                0.85          32.83                  8.24              68.40                   63.51         90.37
+            proposal_plus_temperature                0.90          49.51                  5.26              84.85                   69.98         92.42
+            proposal_plus_temperature                0.95          80.67                  1.96              97.84                   78.76         93.78
+proposal_plus_temperature_consistency                0.60          15.39                  7.97              61.47                   30.05         90.37
+proposal_plus_temperature_consistency                0.70          18.12                  7.04              67.10                   35.15         90.83
+proposal_plus_temperature_consistency                0.80          21.46                  5.98              73.16                   40.28         91.36
+proposal_plus_temperature_consistency                0.85          23.50                  5.35              76.62                   42.90         91.66
+proposal_plus_temperature_consistency                0.90          28.81                  4.37              82.25                   50.00         92.57
+proposal_plus_temperature_consistency                0.95          42.68                  2.91              90.48                   62.88         93.56
+
+Signals that best separate wrong from right among the KEPT answers (30% budget):
+  combo_free: agree_rate 0.84, n_distinct 0.79, sum_logprob 0.71, resp_len 0.68, p_small_correct 0.68
+  proposal_plus_consistency: p_small_correct 0.73, sum_logprob 0.65, resp_len 0.62, ent_max 0.62, temp_kl_mean 0.61
+  proposal_plus_temperature: agree_rate 0.82, n_distinct 0.80, p_small_correct 0.71, sum_logprob 0.68, ent_max 0.65
+  proposal_plus_temperature_consistency: p_small_correct 0.73, sum_logprob 0.65, agree_rate 0.64, n_distinct 0.64, ent_max 0.63
+  proposal_v1: agree_rate 0.81, n_distinct 0.79, p_small_correct 0.71, sum_logprob 0.68, ent_max 0.64
+results written to results/errors/test_reward
+== 5. The signal, routing and cost studies on test
+$ python scripts/run_signal_study.py --stage test
+signal families available: ['length', 'seq_prob', 'token_quantiles', 'entropy', 'margin', 'answer_tokens', 'structure', 'self_verification', 'consistency', 'temperature', 'query_embedding', 'response_embedding']
+
+Top signals (train AUROC):
+            signal          family  auroc_small_wrong  auroc_escalation_helps
+        agree_rate     consistency              0.876                   0.913
+        n_distinct     consistency              0.819                   0.846
+       sum_logprob        seq_prob              0.783                   0.774
+      temp_kl_mean     temperature              0.773                   0.764
+temp_logratio_mean     temperature              0.760                   0.751
+      mean_entropy         entropy              0.756                   0.748
+       temp_kl_max     temperature              0.756                   0.763
+            lp_q25 token_quantiles              0.749                   0.734
+           ent_max         entropy              0.743                   0.745
+      mean_logprob        seq_prob              0.742                   0.735
+           ent_q90         entropy              0.736                   0.728
+          resp_len          length              0.735                   0.727
+
+Forward selection, all families (train CV):
+  + consistency          -> 93.84%
+  + margin               -> 94.11%
+
+Forward selection, free families (train CV):
+  + temperature          -> 92.00%
+
+built 26 routers; evaluating...
+
+Routers on test (accuracy difference vs proposal_v1, pp, 95% CI; reward difference x100):
+                   router       group    model target  n_signals  accuracy  reward  diff_pp  ci_low_pp  ci_high_pp  reward_diff_pp                    extra_cost
+          consistency_yue  prior work logistic  small          2    0.9110  0.7730   2.4693     1.7066      3.2585         -7.2499                 k generations
+           combo_selected combination logistic  small          5    0.9092  0.7697   2.2881     1.5663      3.0303         -7.5836                 k generations
+proposal_plus_consistency combination logistic  small          6    0.9091  0.7695   2.2798     1.5777      2.9962         -7.6008                 k generations
+              all_signals combination logistic  small         59    0.9082  0.7629   2.1933     1.5102      2.8954         -8.2591 1 prefill pass, k generations
+       all_logistic_helps     learned logistic  helps         59    0.9075  0.7651   2.1228     1.3836      2.8704         -8.0448 1 prefill pass, k generations
+            all_gbt_small     learned      gbt  small         59    0.9066  0.7633   2.0334     1.3275      2.7642         -8.2210 1 prefill pass, k generations
+        all_logistic_gain     learned logistic   gain         59    0.9047  0.7642   1.8408     1.0500      2.6399         -8.1318 1 prefill pass, k generations
+            all_gbt_helps     learned      gbt  helps         59    0.9042  0.7581   1.7923     1.1061      2.4951         -8.7422 1 prefill pass, k generations
+             all_gbt_gain     learned      gbt   gain         59    0.9041  0.7586   1.7832     1.1107      2.4640         -8.6954 1 prefill pass, k generations
+            all_mlp_helps     learned      mlp  helps         59    0.8994  0.7556   1.3116     0.6497      1.9811         -8.9977 1 prefill pass, k generations
+             all_mlp_gain     learned      mlp   gain         59    0.8945  0.7453   0.8241     0.3753      1.2722        -10.0273 1 prefill pass, k generations
+            all_mlp_small     learned      mlp  small         59    0.8883  0.7384   0.1986    -0.2426      0.6407        -10.7134 1 prefill pass, k generations
+proposal_plus_temperature combination logistic  small          7    0.8879  0.8476   0.1645    -0.0273      0.3632          0.2088                          none
+    internal_state_azaria  prior work logistic  small         16    0.8869  0.8458   0.0591    -0.4913      0.6293          0.0255                1 prefill pass
+              proposal_v1  prior work logistic  small          4    0.8863  0.8455   0.0000     0.0000      0.0000          0.0000                          none
+            free_gbt_gain     learned      gbt   gain         24    0.8839  0.8492  -0.2396    -0.9045      0.4390          0.3677                          none
+          quantiles_gupta  prior work logistic  small          5    0.8838  0.8416  -0.2487    -0.5603      0.0622         -0.3975                          none
+               combo_free combination logistic  small          3    0.8834  0.8451  -0.2866    -0.7991      0.2055         -0.0477                          none
+      combo_free_mlp_gain     learned      mlp   gain          3    0.8821  0.8432  -0.4147    -0.9333      0.0758         -0.2334                          none
+           margin_ramirez  prior work logistic  small          3    0.8809  0.8473  -0.5375    -1.1494      0.0584          0.1721                          none
+    query_router_routellm  prior work logistic  small         16    0.8799  0.8386  -0.6422    -1.1486     -0.1448         -0.6972                1 prefill pass
+          entropy_malinin  prior work logistic  small          3    0.8798  0.8389  -0.6497    -1.1319     -0.1827         -0.6651                          none
+           max_confidence  prior work logistic  small          1    0.8791  0.8422  -0.7142    -1.2782     -0.1676         -0.3374                          none
+          p_true_kadavath  prior work logistic  small          1    0.8779  0.8455  -0.8385    -1.5982     -0.0902         -0.0038                1 prefill pass
+            free_mlp_gain     learned      mlp   gain         24    0.8773  0.8426  -0.8976    -1.5292     -0.2835         -0.2959                          none
+      combo_free_gbt_gain     learned      gbt   gain          3    0.8771  0.8442  -0.9196    -1.6058     -0.2654         -0.1385                          none
+
+Oracle accuracy: 0.9468
+H1 (accuracy): combo_free vs consistency_yue: -2.76 [-3.61, -1.95] -> NOT SUPPORTED (below 0 pp)
+H1 (reward): combo_free vs consistency_yue: +7.20 [6.44, 7.96] -> SUPPORTED
+H3 (accuracy): all_logistic_helps vs combo_free: +2.41 [1.63, 3.21] -> SUPPORTED
+H3 (reward): all_logistic_helps vs combo_free: -8.00 [-8.73, -7.25] -> NOT SUPPORTED (below 0 pp)
+results written to results/signals/test
+$ python scripts/run_routing_study.py --stage test --signals proposal_v1 combo_free proposal_plus_consistency proposal_plus_temperature proposal_plus_temperature_consistency
+reward weights: accuracy 1.0, compute 0.1, budget 0.1; cut-offs tuned for accuracy
+signal set proposal_v1: 4 signals
+signal set combo_free: 3 signals
+signal set proposal_plus_consistency: 7 signals
+signal set proposal_plus_temperature: 7 signals
+signal set proposal_plus_temperature_consistency: 10 signals
+tuned threshold[proposal_v1]               kappa=0.00
+tuned threshold_pacing[proposal_v1]        kappa=0.20
+tuned gbt[proposal_v1]                     kappa=0.00
+tuned linucb[proposal_v1]                  kappa=0.10
+tuned linucb_budget_context[proposal_v1]   kappa=0.00
+tuned threshold[combo_free]                kappa=0.00
+tuned threshold_pacing[combo_free]         kappa=0.40
+tuned gbt[combo_free]                      kappa=0.00
+tuned linucb[combo_free]                   kappa=0.00
+tuned linucb_budget_context[combo_free]    kappa=0.40
+tuned threshold[proposal_plus_consistency] kappa=0.00
+tuned threshold_pacing[proposal_plus_consistency] kappa=0.10
+tuned gbt[proposal_plus_consistency]       kappa=0.00
+tuned linucb[proposal_plus_consistency]    kappa=0.00
+tuned linucb_budget_context[proposal_plus_consistency] kappa=0.00
+tuned threshold[proposal_plus_temperature] kappa=0.00
+tuned threshold_pacing[proposal_plus_temperature] kappa=0.00
+tuned gbt[proposal_plus_temperature]       kappa=0.00
+tuned linucb[proposal_plus_temperature]    kappa=0.20
+tuned linucb_budget_context[proposal_plus_temperature] kappa=0.20
+tuned threshold[proposal_plus_temperature_consistency] kappa=0.00
+tuned threshold_pacing[proposal_plus_temperature_consistency] kappa=0.05
+tuned gbt[proposal_plus_temperature_consistency] kappa=0.00
+tuned linucb[proposal_plus_temperature_consistency] kappa=0.20
+tuned linucb_budget_context[proposal_plus_temperature_consistency] kappa=0.00
+tuned linucb_length_only                   kappa=0.05
+tuned paper[yue2024_consistency]           kappa=0.00
+
+                                                              accuracy  reward  escalation_rate  tflops_per_q  quality_retention  gap_recovered  meets_95_retention
+policy                                                                                                                                                             
+oracle                                                          0.9468  0.9319           0.1220        2.2350             1.0064         1.0516                True
+threshold_pacing[proposal_plus_temperature_consistency]         0.9155  0.7710           0.2984       10.1511             0.9731         0.7816                True
+threshold_pacing[proposal_plus_consistency]                     0.9150  0.7718           0.2913       10.1095             0.9725         0.7770                True
+threshold[proposal_plus_temperature_consistency]                0.9135  0.7726           0.2558        9.8962             0.9709         0.7639                True
+threshold[proposal_plus_consistency]                            0.9129  0.7679           0.2891       10.0828             0.9703         0.7589                True
+paper[yue2024_consistency]                                      0.9118  0.7743           0.2223        9.7106             0.9691         0.7493                True
+linucb_budget_context[proposal_plus_temperature_consistency]    0.9111  0.7703           0.2713        9.9503             0.9684         0.7438                True
+linucb_budget_context[proposal_plus_consistency]                0.9103  0.7717           0.2586        9.8385             0.9676         0.7369                True
+gbt[proposal_plus_temperature_consistency]                      0.9103  0.7657           0.2801       10.0657             0.9676         0.7368                True
+linucb[proposal_plus_temperature_consistency]                   0.9101  0.7679           0.2845       10.0366             0.9673         0.7350                True
+gbt[proposal_plus_consistency]                                  0.9064  0.7576           0.2977       10.1453             0.9634         0.7028                True
+threshold_fixed85[proposal_plus_temperature_consistency]        0.9018  0.7700           0.1734        9.3857             0.9585         0.6632                True
+threshold_fixed85[proposal_plus_consistency]                    0.9009  0.7696           0.1691        9.3576             0.9575         0.6556                True
+linucb[proposal_plus_consistency]                               0.8977  0.7715           0.1366        9.0788             0.9542         0.6282                True
+threshold_pacing[proposal_v1]                                   0.8889  0.8498           0.2991        3.6012             0.9448         0.5523               False
+threshold[proposal_plus_temperature]                            0.8879  0.8476           0.2930        3.5356             0.9437         0.5437               False
+threshold_pacing[proposal_plus_temperature]                     0.8879  0.8476           0.2930        3.5356             0.9437         0.5437               False
+threshold[proposal_v1]                                          0.8863  0.8455           0.2944        3.5506             0.9420         0.5295               False
+linucb_budget_context[proposal_v1]                              0.8856  0.8486           0.2991        3.4780             0.9413         0.5237               False
+linucb[proposal_plus_temperature]                               0.8853  0.8505           0.2991        3.4623             0.9410         0.5212               False
+linucb_budget_context[proposal_plus_temperature]                0.8853  0.8502           0.2991        3.4830             0.9410         0.5210               False
+paper[gupta2024_quantiles]                                      0.8850  0.8431           0.2979        3.5513             0.9407         0.5188               False
+linucb[proposal_v1]                                             0.8849  0.8488           0.2988        3.4756             0.9405         0.5172               False
+linucb_length_only                                              0.8848  0.8437           0.2972        3.6500             0.9405         0.5171               False
+threshold_pacing[combo_free]                                    0.8844  0.8483           0.2991        3.4605             0.9400         0.5130               False
+threshold[combo_free]                                           0.8834  0.8451           0.2950        3.4275             0.9389         0.5048               False
+linucb[combo_free]                                              0.8821  0.8427           0.2974        3.4176             0.9375         0.4931               False
+threshold_fixed85[proposal_plus_temperature]                    0.8819  0.8497           0.2378        3.1849             0.9374         0.4920               False
+threshold_fixed85[proposal_v1]                                  0.8816  0.8488           0.2414        3.2139             0.9370         0.4888               False
+linucb_budget_context[combo_free]                               0.8813  0.8453           0.2991        3.4387             0.9367         0.4869               False
+paper[ramirez_mean_margin]                                      0.8809  0.8444           0.2940        3.3442             0.9363         0.4833               False
+gbt[proposal_plus_temperature]                                  0.8808  0.8404           0.2980        3.4894             0.9362         0.4823               False
+paper[jitkrittum2023_confidence]                                0.8806  0.8434           0.2954        3.3660             0.9360         0.4806               False
+gbt[combo_free]                                                 0.8800  0.8420           0.2958        3.4020             0.9353         0.4752               False
+gbt[proposal_v1]                                                0.8792  0.8374           0.2989        3.4871             0.9345         0.4684               False
+threshold_fixed85[combo_free]                                   0.8770  0.8479           0.2292        3.0149             0.9321         0.4492               False
+first_come                                                      0.8598  0.8173           0.2991        3.2319             0.9138         0.3008               False
+random                                                          0.8593  0.8275           0.2991        3.2322             0.9134         0.2973               False
+paper[ramirez2024_margin]                                       0.8585  0.8275           0.2805        3.1266             0.9124         0.2899               False
+always_small                                                    0.8249  0.8249           0.0000        1.3508             0.8767         0.0000               False
+
+Paired differences (x100: pp for accuracy, reward points for reward; 95% bootstrap CI):
+                                                      a                                                            b                            question   metric  diff_pp  ci_low_pp  ci_high_pp  p_le_0
+                                 threshold[proposal_v1]                               threshold_fixed85[proposal_v1] tuned vs fixed prior-work threshold accuracy    0.472     -0.020       0.985   0.032
+                                 threshold[proposal_v1]                               threshold_fixed85[proposal_v1] tuned vs fixed prior-work threshold   reward   -0.321     -0.792       0.167   0.906
+                                       gbt[proposal_v1]                                       threshold[proposal_v1]                   trees vs logistic accuracy   -0.709     -1.123      -0.303   1.000
+                                       gbt[proposal_v1]                                       threshold[proposal_v1]                   trees vs logistic   reward   -0.814     -1.205      -0.432   1.000
+                                    linucb[proposal_v1]                                       threshold[proposal_v1]                                  H2 accuracy   -0.143     -0.645       0.340   0.714
+                                    linucb[proposal_v1]                                       threshold[proposal_v1]                                  H2   reward    0.325     -0.153       0.786   0.085
+                                    linucb[proposal_v1]                                threshold_pacing[proposal_v1]              learning beyond pacing accuracy   -0.407     -0.814      -0.014   0.980
+                                    linucb[proposal_v1]                                threshold_pacing[proposal_v1]              learning beyond pacing   reward   -0.101     -0.481       0.267   0.703
+                          threshold_pacing[proposal_v1]                                       threshold[proposal_v1]                        pacing alone accuracy    0.265     -0.024       0.563   0.035
+                          threshold_pacing[proposal_v1]                                       threshold[proposal_v1]                        pacing alone   reward    0.426      0.150       0.706   0.002
+                                    linucb[proposal_v1]                           linucb_budget_context[proposal_v1]                   budget as feature accuracy   -0.076     -0.287       0.130   0.768
+                                    linucb[proposal_v1]                           linucb_budget_context[proposal_v1]                   budget as feature   reward    0.017     -0.182       0.212   0.435
+                                    linucb[proposal_v1]                                           linucb_length_only                 uncertainty signals accuracy    0.002     -0.769       0.742   0.499
+                                    linucb[proposal_v1]                                           linucb_length_only                 uncertainty signals   reward    0.510     -0.228       1.206   0.084
+                                  threshold[combo_free]                                threshold_fixed85[combo_free] tuned vs fixed prior-work threshold accuracy    0.645      0.147       1.152   0.005
+                                  threshold[combo_free]                                threshold_fixed85[combo_free] tuned vs fixed prior-work threshold   reward   -0.281     -0.754       0.194   0.882
+                                        gbt[combo_free]                                        threshold[combo_free]                   trees vs logistic accuracy   -0.343     -0.771       0.072   0.945
+                                        gbt[combo_free]                                        threshold[combo_free]                   trees vs logistic   reward   -0.303     -0.704       0.088   0.930
+                                     linucb[combo_free]                                        threshold[combo_free]                                  H2 accuracy   -0.135     -0.368       0.103   0.870
+                                     linucb[combo_free]                                        threshold[combo_free]                                  H2   reward   -0.237     -0.453      -0.022   0.984
+                                     linucb[combo_free]                                 threshold_pacing[combo_free]              learning beyond pacing accuracy   -0.230     -0.582       0.116   0.899
+                                     linucb[combo_free]                                 threshold_pacing[combo_free]              learning beyond pacing   reward   -0.557     -0.889      -0.229   1.000
+                           threshold_pacing[combo_free]                                        threshold[combo_free]                        pacing alone accuracy    0.096     -0.178       0.369   0.244
+                           threshold_pacing[combo_free]                                        threshold[combo_free]                        pacing alone   reward    0.320      0.063       0.580   0.008
+                                     linucb[combo_free]                            linucb_budget_context[combo_free]                   budget as feature accuracy    0.073     -0.347       0.499   0.370
+                                     linucb[combo_free]                            linucb_budget_context[combo_free]                   budget as feature   reward   -0.265     -0.655       0.136   0.906
+                                     linucb[combo_free]                                           linucb_length_only                 uncertainty signals accuracy   -0.277     -1.061       0.488   0.763
+                                     linucb[combo_free]                                           linucb_length_only                 uncertainty signals   reward   -0.100     -0.842       0.613   0.607
+                   threshold[proposal_plus_consistency]                 threshold_fixed85[proposal_plus_consistency] tuned vs fixed prior-work threshold accuracy    1.199      0.665       1.794   0.000
+                   threshold[proposal_plus_consistency]                 threshold_fixed85[proposal_plus_consistency] tuned vs fixed prior-work threshold   reward   -0.166     -0.686       0.399   0.725
+                         gbt[proposal_plus_consistency]                         threshold[proposal_plus_consistency]                   trees vs logistic accuracy   -0.650     -1.056      -0.236   0.999
+                         gbt[proposal_plus_consistency]                         threshold[proposal_plus_consistency]                   trees vs logistic   reward   -1.029     -1.433      -0.616   1.000
+                      linucb[proposal_plus_consistency]                         threshold[proposal_plus_consistency]                                  H2 accuracy   -1.516     -2.252      -0.827   1.000
+                      linucb[proposal_plus_consistency]                         threshold[proposal_plus_consistency]                                  H2   reward    0.357     -0.336       1.023   0.156
+                      linucb[proposal_plus_consistency]                  threshold_pacing[proposal_plus_consistency]              learning beyond pacing accuracy   -1.726     -2.416      -1.071   1.000
+                      linucb[proposal_plus_consistency]                  threshold_pacing[proposal_plus_consistency]              learning beyond pacing   reward   -0.031     -0.687       0.597   0.535
+            threshold_pacing[proposal_plus_consistency]                         threshold[proposal_plus_consistency]                        pacing alone accuracy    0.210     -0.002       0.418   0.027
+            threshold_pacing[proposal_plus_consistency]                         threshold[proposal_plus_consistency]                        pacing alone   reward    0.387      0.171       0.603   0.000
+                      linucb[proposal_plus_consistency]             linucb_budget_context[proposal_plus_consistency]                   budget as feature accuracy   -1.262     -1.798      -0.751   1.000
+                      linucb[proposal_plus_consistency]             linucb_budget_context[proposal_plus_consistency]                   budget as feature   reward   -0.019     -0.527       0.466   0.524
+                      linucb[proposal_plus_consistency]                                           linucb_length_only                 uncertainty signals accuracy    1.289      0.182       2.412   0.011
+                      linucb[proposal_plus_consistency]                                           linucb_length_only                 uncertainty signals   reward   -7.223     -8.313      -6.123   1.000
+                   threshold[proposal_plus_temperature]                 threshold_fixed85[proposal_plus_temperature] tuned vs fixed prior-work threshold accuracy    0.600      0.067       1.142   0.012
+                   threshold[proposal_plus_temperature]                 threshold_fixed85[proposal_plus_temperature] tuned vs fixed prior-work threshold   reward   -0.209     -0.714       0.304   0.784
+                         gbt[proposal_plus_temperature]                         threshold[proposal_plus_temperature]                   trees vs logistic accuracy   -0.712     -1.201      -0.234   0.999
+                         gbt[proposal_plus_temperature]                         threshold[proposal_plus_temperature]                   trees vs logistic   reward   -0.723     -1.187      -0.274   0.999
+                      linucb[proposal_plus_temperature]                         threshold[proposal_plus_temperature]                                  H2 accuracy   -0.261     -0.795       0.256   0.832
+                      linucb[proposal_plus_temperature]                         threshold[proposal_plus_temperature]                                  H2   reward    0.290     -0.218       0.784   0.132
+                      linucb[proposal_plus_temperature]                  threshold_pacing[proposal_plus_temperature]              learning beyond pacing accuracy   -0.261     -0.795       0.256   0.832
+                      linucb[proposal_plus_temperature]                  threshold_pacing[proposal_plus_temperature]              learning beyond pacing   reward    0.290     -0.218       0.784   0.132
+            threshold_pacing[proposal_plus_temperature]                         threshold[proposal_plus_temperature]                        pacing alone accuracy    0.000      0.000       0.000   1.000
+            threshold_pacing[proposal_plus_temperature]                         threshold[proposal_plus_temperature]                        pacing alone   reward    0.000      0.000       0.000   1.000
+                      linucb[proposal_plus_temperature]             linucb_budget_context[proposal_plus_temperature]                   budget as feature accuracy    0.002     -0.139       0.144   0.486
+                      linucb[proposal_plus_temperature]             linucb_budget_context[proposal_plus_temperature]                   budget as feature   reward    0.036     -0.101       0.171   0.295
+                      linucb[proposal_plus_temperature]                                           linucb_length_only                 uncertainty signals accuracy    0.048     -0.726       0.806   0.456
+                      linucb[proposal_plus_temperature]                                           linucb_length_only                 uncertainty signals   reward    0.683     -0.058       1.395   0.034
+       threshold[proposal_plus_temperature_consistency]     threshold_fixed85[proposal_plus_temperature_consistency] tuned vs fixed prior-work threshold accuracy    1.168      0.640       1.754   0.000
+       threshold[proposal_plus_temperature_consistency]     threshold_fixed85[proposal_plus_temperature_consistency] tuned vs fixed prior-work threshold   reward    0.264     -0.248       0.813   0.160
+             gbt[proposal_plus_temperature_consistency]             threshold[proposal_plus_temperature_consistency]                   trees vs logistic accuracy   -0.314     -0.691       0.055   0.953
+             gbt[proposal_plus_temperature_consistency]             threshold[proposal_plus_temperature_consistency]                   trees vs logistic   reward   -0.686     -1.050      -0.327   1.000
+          linucb[proposal_plus_temperature_consistency]             threshold[proposal_plus_temperature_consistency]                                  H2 accuracy   -0.335     -0.712       0.024   0.966
+          linucb[proposal_plus_temperature_consistency]             threshold[proposal_plus_temperature_consistency]                                  H2   reward   -0.470     -0.836      -0.119   0.995
+          linucb[proposal_plus_temperature_consistency]      threshold_pacing[proposal_plus_temperature_consistency]              learning beyond pacing accuracy   -0.541     -0.891      -0.216   1.000
+          linucb[proposal_plus_temperature_consistency]      threshold_pacing[proposal_plus_temperature_consistency]              learning beyond pacing   reward   -0.311     -0.648       0.003   0.974
+threshold_pacing[proposal_plus_temperature_consistency]             threshold[proposal_plus_temperature_consistency]                        pacing alone accuracy    0.206      0.080       0.333   0.001
+threshold_pacing[proposal_plus_temperature_consistency]             threshold[proposal_plus_temperature_consistency]                        pacing alone   reward   -0.159     -0.289      -0.027   0.991
+          linucb[proposal_plus_temperature_consistency] linucb_budget_context[proposal_plus_temperature_consistency]                   budget as feature accuracy   -0.102     -0.295       0.093   0.852
+          linucb[proposal_plus_temperature_consistency] linucb_budget_context[proposal_plus_temperature_consistency]                   budget as feature   reward   -0.241     -0.428      -0.052   0.993
+          linucb[proposal_plus_temperature_consistency]                                           linucb_length_only                 uncertainty signals accuracy    2.528      1.601       3.484   0.000
+          linucb[proposal_plus_temperature_consistency]                                           linucb_length_only                 uncertainty signals   reward   -7.581     -8.491      -6.651   1.000
+                                 threshold[proposal_v1]                             paper[jitkrittum2023_confidence]                  ours vs paper rule accuracy    0.567      0.033       1.121   0.018
+                                 threshold[proposal_v1]                             paper[jitkrittum2023_confidence]                  ours vs paper rule   reward    0.215     -0.294       0.735   0.203
+                                  threshold[combo_free]                             paper[jitkrittum2023_confidence]                  ours vs paper rule accuracy    0.281     -0.116       0.683   0.085
+                                  threshold[combo_free]                             paper[jitkrittum2023_confidence]                  ours vs paper rule   reward    0.167     -0.226       0.555   0.202
+                   threshold[proposal_plus_consistency]                             paper[jitkrittum2023_confidence]                  ours vs paper rule accuracy    3.228      2.258       4.224   0.000
+                   threshold[proposal_plus_consistency]                             paper[jitkrittum2023_confidence]                  ours vs paper rule   reward   -7.549     -8.475      -6.613   1.000
+                   threshold[proposal_plus_temperature]                             paper[jitkrittum2023_confidence]                  ours vs paper rule accuracy    0.732      0.199       1.294   0.004
+                   threshold[proposal_plus_temperature]                             paper[jitkrittum2023_confidence]                  ours vs paper rule   reward    0.424     -0.083       0.954   0.052
+       threshold[proposal_plus_temperature_consistency]                             paper[jitkrittum2023_confidence]                  ours vs paper rule accuracy    3.286      2.314       4.293   0.000
+       threshold[proposal_plus_temperature_consistency]                             paper[jitkrittum2023_confidence]                  ours vs paper rule   reward   -7.080     -8.002      -6.141   1.000
+                                 threshold[proposal_v1]                                   paper[gupta2024_quantiles]                  ours vs paper rule accuracy    0.124     -0.187       0.434   0.218
+                                 threshold[proposal_v1]                                   paper[gupta2024_quantiles]                  ours vs paper rule   reward    0.240     -0.064       0.536   0.057
+                                  threshold[combo_free]                                   paper[gupta2024_quantiles]                  ours vs paper rule accuracy   -0.162     -0.638       0.294   0.757
+                                  threshold[combo_free]                                   paper[gupta2024_quantiles]                  ours vs paper rule   reward    0.192     -0.250       0.619   0.193
+                   threshold[proposal_plus_consistency]                                   paper[gupta2024_quantiles]                  ours vs paper rule accuracy    2.785      1.937       3.657   0.000
+                   threshold[proposal_plus_consistency]                                   paper[gupta2024_quantiles]                  ours vs paper rule   reward   -7.524     -8.346      -6.688   1.000
+                   threshold[proposal_plus_temperature]                                   paper[gupta2024_quantiles]                  ours vs paper rule accuracy    0.289     -0.028       0.605   0.037
+                   threshold[proposal_plus_temperature]                                   paper[gupta2024_quantiles]                  ours vs paper rule   reward    0.448      0.148       0.753   0.002
+       threshold[proposal_plus_temperature_consistency]                                   paper[gupta2024_quantiles]                  ours vs paper rule accuracy    2.843      1.986       3.720   0.000
+       threshold[proposal_plus_temperature_consistency]                                   paper[gupta2024_quantiles]                  ours vs paper rule   reward   -7.055     -7.882      -6.226   1.000
+                                 threshold[proposal_v1]                                    paper[ramirez2024_margin]                  ours vs paper rule accuracy    2.779      1.834       3.776   0.000
+                                 threshold[proposal_v1]                                    paper[ramirez2024_margin]                  ours vs paper rule   reward    1.800      0.903       2.718   0.000
+                                  threshold[combo_free]                                    paper[ramirez2024_margin]                  ours vs paper rule accuracy    2.493      1.515       3.507   0.000
+                                  threshold[combo_free]                                    paper[ramirez2024_margin]                  ours vs paper rule   reward    1.752      0.821       2.700   0.000
+                   threshold[proposal_plus_consistency]                                    paper[ramirez2024_margin]                  ours vs paper rule accuracy    5.440      4.158       6.776   0.000
+                   threshold[proposal_plus_consistency]                                    paper[ramirez2024_margin]                  ours vs paper rule   reward   -5.964     -7.180      -4.715   1.000
+                   threshold[proposal_plus_temperature]                                    paper[ramirez2024_margin]                  ours vs paper rule accuracy    2.944      1.986       3.966   0.000
+                   threshold[proposal_plus_temperature]                                    paper[ramirez2024_margin]                  ours vs paper rule   reward    2.008      1.090       2.957   0.000
+       threshold[proposal_plus_temperature_consistency]                                    paper[ramirez2024_margin]                  ours vs paper rule accuracy    5.498      4.199       6.850   0.000
+       threshold[proposal_plus_temperature_consistency]                                    paper[ramirez2024_margin]                  ours vs paper rule   reward   -5.495     -6.728      -4.248   1.000
+                                 threshold[proposal_v1]                                   paper[ramirez_mean_margin]                  ours vs paper rule accuracy    0.536     -0.011       1.116   0.028
+                                 threshold[proposal_v1]                                   paper[ramirez_mean_margin]                  ours vs paper rule   reward    0.113     -0.411       0.661   0.336
+                                  threshold[combo_free]                                   paper[ramirez_mean_margin]                  ours vs paper rule accuracy    0.249     -0.136       0.639   0.102
+                                  threshold[combo_free]                                   paper[ramirez_mean_margin]                  ours vs paper rule   reward    0.065     -0.321       0.447   0.363
+                   threshold[proposal_plus_consistency]                                   paper[ramirez_mean_margin]                  ours vs paper rule accuracy    3.197      2.258       4.168   0.000
+                   threshold[proposal_plus_consistency]                                   paper[ramirez_mean_margin]                  ours vs paper rule   reward   -7.651     -8.540      -6.727   1.000
+                   threshold[proposal_plus_temperature]                                   paper[ramirez_mean_margin]                  ours vs paper rule accuracy    0.701      0.139       1.288   0.007
+                   threshold[proposal_plus_temperature]                                   paper[ramirez_mean_margin]                  ours vs paper rule   reward    0.322     -0.210       0.873   0.117
+       threshold[proposal_plus_temperature_consistency]                                   paper[ramirez_mean_margin]                  ours vs paper rule accuracy    3.255      2.320       4.223   0.000
+       threshold[proposal_plus_temperature_consistency]                                   paper[ramirez_mean_margin]                  ours vs paper rule   reward   -7.182     -8.072      -6.253   1.000
+                                 threshold[proposal_v1]                                   paper[yue2024_consistency]                  ours vs paper rule accuracy   -2.550     -3.456      -1.650   1.000
+                                 threshold[proposal_v1]                                   paper[yue2024_consistency]                  ours vs paper rule   reward    7.127      6.241       8.011   0.000
+                                  threshold[combo_free]                                   paper[yue2024_consistency]                  ours vs paper rule accuracy   -2.836     -3.807      -1.889   1.000
+                                  threshold[combo_free]                                   paper[yue2024_consistency]                  ours vs paper rule   reward    7.080      6.165       7.998   0.000
+                   threshold[proposal_plus_consistency]                                   paper[yue2024_consistency]                  ours vs paper rule accuracy    0.111     -0.154       0.391   0.213
+                   threshold[proposal_plus_consistency]                                   paper[yue2024_consistency]                  ours vs paper rule   reward   -0.636     -0.910      -0.347   1.000
+                   threshold[proposal_plus_temperature]                                   paper[yue2024_consistency]                  ours vs paper rule accuracy   -2.385     -3.297      -1.481   1.000
+                   threshold[proposal_plus_temperature]                                   paper[yue2024_consistency]                  ours vs paper rule   reward    7.336      6.459       8.218   0.000
+       threshold[proposal_plus_temperature_consistency]                                   paper[yue2024_consistency]                  ours vs paper rule accuracy    0.169     -0.081       0.434   0.095
+       threshold[proposal_plus_temperature_consistency]                                   paper[yue2024_consistency]                  ours vs paper rule   reward   -0.168     -0.421       0.098   0.895
+                                     linucb[combo_free]                                          linucb[proposal_v1]             better signals (LinUCB) accuracy   -0.279     -0.624       0.072   0.941
+                                     linucb[combo_free]                                          linucb[proposal_v1]             better signals (LinUCB)   reward   -0.610     -0.940      -0.275   1.000
+                                  threshold[combo_free]                                       threshold[proposal_v1]          better signals (threshold) accuracy   -0.287     -0.799       0.205   0.874
+                                  threshold[combo_free]                                       threshold[proposal_v1]          better signals (threshold)   reward   -0.048     -0.529       0.422   0.579
+                      linucb[proposal_plus_consistency]                                          linucb[proposal_v1]             better signals (LinUCB) accuracy    1.287      0.211       2.367   0.008
+                      linucb[proposal_plus_consistency]                                          linucb[proposal_v1]             better signals (LinUCB)   reward   -7.732     -8.765      -6.681   1.000
+                   threshold[proposal_plus_consistency]                                       threshold[proposal_v1]          better signals (threshold) accuracy    2.661      1.809       3.536   0.000
+                   threshold[proposal_plus_consistency]                                       threshold[proposal_v1]          better signals (threshold)   reward   -7.764     -8.596      -6.919   1.000
+                      linucb[proposal_plus_temperature]                                          linucb[proposal_v1]             better signals (LinUCB) accuracy    0.046     -0.207       0.306   0.358
+                      linucb[proposal_plus_temperature]                                          linucb[proposal_v1]             better signals (LinUCB)   reward    0.174     -0.064       0.418   0.072
+                   threshold[proposal_plus_temperature]                                       threshold[proposal_v1]          better signals (threshold) accuracy    0.165     -0.027       0.363   0.044
+                   threshold[proposal_plus_temperature]                                       threshold[proposal_v1]          better signals (threshold)   reward    0.209      0.017       0.402   0.016
+          linucb[proposal_plus_temperature_consistency]                                          linucb[proposal_v1]             better signals (LinUCB) accuracy    2.526      1.666       3.415   0.000
+          linucb[proposal_plus_temperature_consistency]                                          linucb[proposal_v1]             better signals (LinUCB)   reward   -8.090     -8.897      -7.253   1.000
+       threshold[proposal_plus_temperature_consistency]                                       threshold[proposal_v1]          better signals (threshold) accuracy    2.719      1.854       3.601   0.000
+       threshold[proposal_plus_temperature_consistency]                                       threshold[proposal_v1]          better signals (threshold)   reward   -7.295     -8.143      -6.445   1.000
+
+H2 with proposal_v1: -0.14 pp [-0.65, 0.34] -> NOT SUPPORTED (below 2 pp); any improvement -> INCONCLUSIVE (CI contains 0 pp); reward +0.32 [-0.15, 0.79] -> INCONCLUSIVE (CI contains 0 pp)
+H2 with combo_free: -0.13 pp [-0.37, 0.10] -> NOT SUPPORTED (below 2 pp); any improvement -> INCONCLUSIVE (CI contains 0 pp); reward -0.24 [-0.45, -0.02] -> NOT SUPPORTED (below 0 pp)
+H2 with proposal_plus_consistency: -1.52 pp [-2.25, -0.83] -> NOT SUPPORTED (below 2 pp); any improvement -> NOT SUPPORTED (below 0 pp); reward +0.36 [-0.34, 1.02] -> INCONCLUSIVE (CI contains 0 pp)
+H2 with proposal_plus_temperature: -0.26 pp [-0.79, 0.26] -> NOT SUPPORTED (below 2 pp); any improvement -> INCONCLUSIVE (CI contains 0 pp); reward +0.29 [-0.22, 0.78] -> INCONCLUSIVE (CI contains 0 pp)
+H2 with proposal_plus_temperature_consistency: -0.34 pp [-0.71, 0.02] -> NOT SUPPORTED (below 2 pp); any improvement -> INCONCLUSIVE (CI contains 0 pp); reward -0.47 [-0.84, -0.12] -> NOT SUPPORTED (below 0 pp)
+
+Our threshold router vs each paper's own rule (accuracy, pp):
+  threshold[proposal_v1] vs paper[jitkrittum2023_confidence]: +0.57 [0.03, 1.12] -> SUPPORTED
+  threshold[combo_free] vs paper[jitkrittum2023_confidence]: +0.28 [-0.12, 0.68] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[proposal_plus_consistency] vs paper[jitkrittum2023_confidence]: +3.23 [2.26, 4.22] -> SUPPORTED
+  threshold[proposal_plus_temperature] vs paper[jitkrittum2023_confidence]: +0.73 [0.20, 1.29] -> SUPPORTED
+  threshold[proposal_plus_temperature_consistency] vs paper[jitkrittum2023_confidence]: +3.29 [2.31, 4.29] -> SUPPORTED
+  threshold[proposal_v1] vs paper[gupta2024_quantiles]: +0.12 [-0.19, 0.43] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[combo_free] vs paper[gupta2024_quantiles]: -0.16 [-0.64, 0.29] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[proposal_plus_consistency] vs paper[gupta2024_quantiles]: +2.79 [1.94, 3.66] -> SUPPORTED
+  threshold[proposal_plus_temperature] vs paper[gupta2024_quantiles]: +0.29 [-0.03, 0.61] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[proposal_plus_temperature_consistency] vs paper[gupta2024_quantiles]: +2.84 [1.99, 3.72] -> SUPPORTED
+  threshold[proposal_v1] vs paper[ramirez2024_margin]: +2.78 [1.83, 3.78] -> SUPPORTED
+  threshold[combo_free] vs paper[ramirez2024_margin]: +2.49 [1.51, 3.51] -> SUPPORTED
+  threshold[proposal_plus_consistency] vs paper[ramirez2024_margin]: +5.44 [4.16, 6.78] -> SUPPORTED
+  threshold[proposal_plus_temperature] vs paper[ramirez2024_margin]: +2.94 [1.99, 3.97] -> SUPPORTED
+  threshold[proposal_plus_temperature_consistency] vs paper[ramirez2024_margin]: +5.50 [4.20, 6.85] -> SUPPORTED
+  threshold[proposal_v1] vs paper[ramirez_mean_margin]: +0.54 [-0.01, 1.12] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[combo_free] vs paper[ramirez_mean_margin]: +0.25 [-0.14, 0.64] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[proposal_plus_consistency] vs paper[ramirez_mean_margin]: +3.20 [2.26, 4.17] -> SUPPORTED
+  threshold[proposal_plus_temperature] vs paper[ramirez_mean_margin]: +0.70 [0.14, 1.29] -> SUPPORTED
+  threshold[proposal_plus_temperature_consistency] vs paper[ramirez_mean_margin]: +3.25 [2.32, 4.22] -> SUPPORTED
+  threshold[proposal_v1] vs paper[yue2024_consistency]: -2.55 [-3.46, -1.65] -> NOT SUPPORTED (below 0 pp)
+  threshold[combo_free] vs paper[yue2024_consistency]: -2.84 [-3.81, -1.89] -> NOT SUPPORTED (below 0 pp)
+  threshold[proposal_plus_consistency] vs paper[yue2024_consistency]: +0.11 [-0.15, 0.39] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[proposal_plus_temperature] vs paper[yue2024_consistency]: -2.39 [-3.30, -1.48] -> NOT SUPPORTED (below 0 pp)
+  threshold[proposal_plus_temperature_consistency] vs paper[yue2024_consistency]: +0.17 [-0.08, 0.43] -> INCONCLUSIVE (CI contains 0 pp)
+results written to results/routing/test
+$ python scripts/run_cost_study.py --stage test
+
+Signal strength by number of samples:
+ k  auroc_agree  auroc_vote  majority_accuracy  sample_tflops
+ 1        0.755       0.500              0.811          1.339
+ 2        0.818       0.703              0.811          2.678
+ 3        0.842       0.764              0.840          4.017
+ 4        0.863       0.804              0.847          5.356
+ 5        0.880       0.835              0.848          6.696
+
+                      accuracy  reward  escalation_rate  samples_per_q  tflops_per_q  acc@10%  acc@30%  acc@50%
+policy                                                                                                         
+oracle                  0.9468  0.9319           0.1220         0.0000        2.2350   0.9221   0.9600   0.9600
+threshold_vote_k5       0.9129  0.7679           0.2891         5.0000       10.0828   0.8853   0.9209   0.9336
+yue_k5                  0.9118  0.7743           0.2223         5.0000        9.7106   0.8803   0.9262   0.9306
+yue_k4                  0.9097  0.7965           0.2059         4.0000        8.2649   0.8841   0.9217   0.9247
+threshold_k5            0.9091  0.7695           0.2399         5.0000        9.8417   0.8746   0.9210   0.9330
+threshold_vote_k4       0.9090  0.7845           0.2924         4.0000        8.7890   0.8822   0.9190   0.9274
+threshold_k4            0.9057  0.7858           0.2593         4.0000        8.6358   0.8681   0.9183   0.9323
+threshold_vote_k3       0.9054  0.8019           0.2912         3.0000        7.5099   0.8774   0.9137   0.9260
+threshold_k3            0.9052  0.8067           0.2605         3.0000        7.3147   0.8702   0.9175   0.9297
+yue_k3                  0.8997  0.8103           0.1845         3.0000        6.7672   0.8713   0.9138   0.9156
+threshold_k2            0.8994  0.8187           0.2826         2.0000        6.0964   0.8627   0.9120   0.9252
+threshold_vote_k2       0.8975  0.8205           0.2651         2.0000        5.9880   0.8580   0.9121   0.9239
+two_stage_k2_75         0.8970  0.8276           0.2572         1.5618        5.5306   0.8588   0.9108   0.9230
+two_stage_temp_k2_75    0.8961  0.8257           0.2664         1.5451        5.5732   0.8596   0.9077   0.9222
+threshold_k1            0.8943  0.8312           0.2980         1.0000        4.8706   0.8659   0.8989   0.9188
+threshold_vote_k1       0.8915  0.8296           0.2960         1.0000        4.8663   0.8582   0.8972   0.9196
+threshold_free_temp     0.8879  0.8476           0.2930         0.0000        3.5356   0.8559   0.8869   0.9212
+threshold_free          0.8863  0.8455           0.2944         0.0000        3.5506   0.8504   0.8880   0.9210
+yue_k2                  0.8850  0.8221           0.1484         2.0000        5.1661   0.8601   0.8981   0.8981
+yue_k1                  0.8497  0.7854           0.2991         1.0000        4.5710   0.8236   0.8496   0.8759
+
+Large model on every question, no budget: accuracy 0.9409, 6.30 TFLOPs
+
+Two-stage routers against Yue's rule at the same or higher compute (accuracy, pp):
+  two_stage_k2_75 (5.53) vs yue_k3 (6.77): -0.27 [-0.85, 0.30] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k2_75 (5.53) vs yue_k4 (8.26): -1.28 [-1.84, -0.72] -> NOT SUPPORTED (below 0 pp)
+  two_stage_k2_75 (5.53) vs yue_k5 (9.71): -1.48 [-2.11, -0.88] -> NOT SUPPORTED (below 0 pp)
+  two_stage_temp_k2_75 (5.57) vs yue_k3 (6.77): -0.36 [-0.97, 0.24] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k2_75 (5.57) vs yue_k4 (8.26): -1.36 [-1.96, -0.79] -> NOT SUPPORTED (below 0 pp)
+  two_stage_temp_k2_75 (5.57) vs yue_k5 (9.71): -1.57 [-2.23, -0.94] -> NOT SUPPORTED (below 0 pp)
+
+H4: two_stage_k2_75 (5.53 TFLOPs) vs yue_k5 (9.71 TFLOPs): -1.48 pp [-2.11, -0.88] -> NOT SUPPORTED (less accurate)
+
+beats threshold by 2 pp: two_stage_k2_75 (5.53 TFLOPs) vs threshold_free (3.55 TFLOPs): +1.07 pp [0.24, 1.90] -> NOT SUPPORTED (below 2 pp)
+
+matches large model: two_stage_k2_75 (5.53 TFLOPs) vs large_everything (6.30 TFLOPs): -4.39 pp [-5.48, -3.34] -> NOT SUPPORTED (less accurate)
+
+temperature in the first stage: two_stage_temp_k2_75 (5.57 TFLOPs) vs two_stage_k2_75 (5.53 TFLOPs): -0.09 pp [-0.27, 0.08] -> INCONCLUSIVE (CI contains 0 pp)
+results written to results/cost/test
+== 6. Record the settings and package versions
+== Finished. Results in results/, log in logs/run_2026-11-21_1528.log

@@ -1,0 +1,28 @@
+{
+  "all": [
+    {
+      "added": "consistency",
+      "families": [
+        "consistency"
+      ],
+      "cv_acc": 0.9384444444444444
+    },
+    {
+      "added": "margin",
+      "families": [
+        "consistency",
+        "margin"
+      ],
+      "cv_acc": 0.9411111111111111
+    }
+  ],
+  "free": [
+    {
+      "added": "temperature",
+      "families": [
+        "temperature"
+      ],
+      "cv_acc": 0.92
+    }
+  ]
+}

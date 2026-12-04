@@ -1,0 +1,304 @@
+{
+  "threshold[proposal_v1]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.2629359369869492,
+      "0.3": 0.11626256228623545,
+      "0.5": 0.09706920899268182
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9120000000000001
+  },
+  "threshold_pacing[proposal_v1]": {
+    "kappa": 0.2,
+    "cutoffs": {
+      "0.1": 0.3767633843878394,
+      "0.3": 0.11062135050562553,
+      "0.5": 0.09706920899268182
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9139999999999999
+  },
+  "gbt[proposal_v1]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.3211273749252529,
+      "0.3": 0.10582144999712233,
+      "0.5": 0.06334359767688288
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9107999999999998
+  },
+  "linucb[proposal_v1]": {
+    "kappa": 0.1,
+    "cutoffs": {
+      "0.1": 0.04056402651821002,
+      "0.3": 0.000498295572602348,
+      "0.5": -0.04644603709946825
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9123999999999999
+  },
+  "linucb_budget_context[proposal_v1]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.07639101737587493,
+      "0.3": 0.010386440129952811,
+      "0.5": -0.002844394573693912
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9136
+  },
+  "threshold[combo_free]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.2968286974095458,
+      "0.3": 0.12703884874314836,
+      "0.5": 0.09299049453804858
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9109999999999999
+  },
+  "threshold_pacing[combo_free]": {
+    "kappa": 0.4,
+    "cutoffs": {
+      "0.1": 0.2968286974095458,
+      "0.3": 0.24310530450392437,
+      "0.5": 0.06230111785080241
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9116000000000002
+  },
+  "gbt[combo_free]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.40870662201341623,
+      "0.3": 0.11421844866301842,
+      "0.5": 0.06759650684205853
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9098
+  },
+  "linucb[combo_free]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.037927311132301654,
+      "0.3": -0.03961826585322043,
+      "0.5": -0.07234313439715291
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9120000000000001
+  },
+  "linucb_budget_context[combo_free]": {
+    "kappa": 0.4,
+    "cutoffs": {
+      "0.1": 0.0578311804706445,
+      "0.3": -0.16269140087096934,
+      "0.5": -0.017205708375056868
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9084000000000001
+  },
+  "threshold[proposal_plus_consistency]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.3569725873925111,
+      "0.3": 0.05700936046507232,
+      "0.5": 0.04567591684634803
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9405999999999999
+  },
+  "threshold_pacing[proposal_plus_consistency]": {
+    "kappa": 0.1,
+    "cutoffs": {
+      "0.1": 0.3569725873925111,
+      "0.3": 0.11320142711986125,
+      "0.5": 0.11320142711986125
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9426
+  },
+  "gbt[proposal_plus_consistency]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.26672452743464553,
+      "0.3": 0.06665509492098683,
+      "0.5": 0.0313543601501551
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9363999999999999
+  },
+  "linucb[proposal_plus_consistency]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.1589899022124794,
+      "0.3": 0.08468969487897406,
+      "0.5": 0.08468969487897406
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9401999999999997
+  },
+  "linucb_budget_context[proposal_plus_consistency]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.16493242445588158,
+      "0.3": -0.007963687216637044,
+      "0.5": -0.007963687216637044
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9395999999999999
+  },
+  "threshold[proposal_plus_temperature]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.3003266445990643,
+      "0.3": 0.10908490106618533,
+      "0.5": 0.09684838543785868
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.914
+  },
+  "threshold_pacing[proposal_plus_temperature]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.3003266445990643,
+      "0.3": 0.10908490106618533,
+      "0.5": 0.09684838543785868
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.914
+  },
+  "gbt[proposal_plus_temperature]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.3496209418678117,
+      "0.3": 0.11862037423745084,
+      "0.5": 0.06551471777764159
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9132
+  },
+  "linucb[proposal_plus_temperature]": {
+    "kappa": 0.2,
+    "cutoffs": {
+      "0.1": 0.10619156590466945,
+      "0.3": 0.02648942913658295,
+      "0.5": -0.043925469586568705
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9114000000000001
+  },
+  "linucb_budget_context[proposal_plus_temperature]": {
+    "kappa": 0.2,
+    "cutoffs": {
+      "0.1": 0.04764230342782536,
+      "0.3": 0.07470849138045825,
+      "0.5": 0.038112612137623236
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9124000000000001
+  },
+  "threshold[proposal_plus_temperature_consistency]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.34977565112792386,
+      "0.3": 0.06275588246390541,
+      "0.5": 0.052501877169588665
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9416
+  },
+  "threshold_pacing[proposal_plus_temperature_consistency]": {
+    "kappa": 0.05,
+    "cutoffs": {
+      "0.1": 0.34977565112792386,
+      "0.3": 0.07564447918856984,
+      "0.5": 0.06275588246390541
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9421999999999999
+  },
+  "gbt[proposal_plus_temperature_consistency]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.34634089789170597,
+      "0.3": 0.07286939078218048,
+      "0.5": 0.04781873758810479
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9401999999999997
+  },
+  "linucb[proposal_plus_temperature_consistency]": {
+    "kappa": 0.2,
+    "cutoffs": {
+      "0.1": 0.04622175253709831,
+      "0.3": 0.008377376007438068,
+      "0.5": 0.008377376007438068
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9406000000000001
+  },
+  "linucb_budget_context[proposal_plus_temperature_consistency]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.12175236794921532,
+      "0.3": -0.0011718149467676623,
+      "0.5": 0.04642230493837956
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9428000000000001
+  },
+  "linucb_length_only": {
+    "kappa": 0.05,
+    "cutoffs": {
+      "0.1": 0.055576455414911116,
+      "0.3": -0.046826187102717194,
+      "0.5": -0.05248445717280722
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9096
+  },
+  "paper[jitkrittum2023_confidence]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 1.1097720856460818,
+      "0.3": 0.23370675189335263,
+      "0.5": -0.22126456656068322
+    },
+    "objective": "match budget rate"
+  },
+  "paper[gupta2024_quantiles]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.28974860495501187,
+      "0.3": 0.13636729151927046,
+      "0.5": 0.08824303906003123
+    },
+    "objective": "match budget rate"
+  },
+  "paper[ramirez2024_margin]": {
+    "kappa": 0.0,
+    "cutoffs": {},
+    "objective": "match budget rate"
+  },
+  "paper[ramirez_mean_margin]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 1.1328844419777677,
+      "0.3": 0.2851934154386363,
+      "0.5": -0.1783722800589288
+    },
+    "objective": "match budget rate"
+  },
+  "paper[yue2024_consistency]": {
+    "kappa": 0.0,
+    "cutoffs": {
+      "0.1": 0.677117991068702,
+      "0.3": -0.4705396209121486,
+      "0.5": -0.4705396209121486
+    },
+    "objective": "accuracy",
+    "val_mixed": 0.9366
+  }
+}

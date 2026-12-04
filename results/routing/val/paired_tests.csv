@@ -1,0 +1,477 @@
+a,b,question,metric,schedule,diff_pp,ci_low_pp,ci_high_pp,p_le_0
+threshold[proposal_v1],threshold_fixed85[proposal_v1],tuned vs fixed prior-work threshold,accuracy,all,0.6120000000000001,-0.05204999999999961,1.3339999999999999,0.0387
+threshold[proposal_v1],threshold_fixed85[proposal_v1],tuned vs fixed prior-work threshold,reward,all,-0.172946478267713,-0.8158816193466941,0.5202250430875863,0.6978
+threshold[proposal_v1],threshold_fixed85[proposal_v1],tuned vs fixed prior-work threshold,accuracy,cycle_up,0.42000000000000004,-0.22,1.1199999999999999,0.1074
+threshold[proposal_v1],threshold_fixed85[proposal_v1],tuned vs fixed prior-work threshold,accuracy,cycle_down,0.5200000000000001,-0.21999999999999997,1.35,0.0946
+threshold[proposal_v1],threshold_fixed85[proposal_v1],tuned vs fixed prior-work threshold,accuracy,tight_then_loose,0.07000000000000003,-0.7999999999999998,0.9600000000000001,0.4283
+threshold[proposal_v1],threshold_fixed85[proposal_v1],tuned vs fixed prior-work threshold,accuracy,loose_then_tight,1.2,0.29999999999999993,2.26,0.0019
+threshold[proposal_v1],threshold_fixed85[proposal_v1],tuned vs fixed prior-work threshold,accuracy,random,0.8500000000000001,0.16999999999999987,1.6099999999999997,0.0056
+gbt[proposal_v1],threshold[proposal_v1],trees vs logistic,accuracy,all,-0.35800000000000004,-0.9840499999999995,0.24200000000000002,0.8769
+gbt[proposal_v1],threshold[proposal_v1],trees vs logistic,reward,all,-0.6098646364514915,-1.2275649109447313,-0.00207907542682205,0.9754
+gbt[proposal_v1],threshold[proposal_v1],trees vs logistic,accuracy,cycle_up,-0.3000000000000001,-0.8699999999999999,0.22999999999999998,0.8589
+gbt[proposal_v1],threshold[proposal_v1],trees vs logistic,accuracy,cycle_down,-0.5300000000000001,-1.2700000000000002,0.18999999999999995,0.9277
+gbt[proposal_v1],threshold[proposal_v1],trees vs logistic,accuracy,tight_then_loose,0.00999999999999992,-0.6700000000000002,0.7399999999999998,0.4964
+gbt[proposal_v1],threshold[proposal_v1],trees vs logistic,accuracy,loose_then_tight,-0.65,-1.54,0.1799999999999999,0.94
+gbt[proposal_v1],threshold[proposal_v1],trees vs logistic,accuracy,random,-0.32,-0.95,0.29999999999999993,0.8481
+linucb[proposal_v1],threshold[proposal_v1],H2,accuracy,all,-0.25400000000000006,-0.9500499999999995,0.42000000000000004,0.7615
+linucb[proposal_v1],threshold[proposal_v1],H2,reward,all,-0.15892452240040086,-0.8053143297597102,0.4872769553733558,0.681
+linucb[proposal_v1],threshold[proposal_v1],H2,accuracy,cycle_up,-0.2300000000000001,-0.9100000000000003,0.4,0.7533
+linucb[proposal_v1],threshold[proposal_v1],H2,accuracy,cycle_down,-0.39000000000000007,-1.23,0.4199999999999999,0.8267
+linucb[proposal_v1],threshold[proposal_v1],H2,accuracy,tight_then_loose,0.12999999999999998,-0.66,0.8999999999999996,0.3616
+linucb[proposal_v1],threshold[proposal_v1],H2,accuracy,loose_then_tight,-0.5199999999999999,-1.4799999999999998,0.3800000000000001,0.8596
+linucb[proposal_v1],threshold[proposal_v1],H2,accuracy,random,-0.26000000000000006,-0.9699999999999999,0.42999999999999994,0.762
+linucb[proposal_v1],threshold_pacing[proposal_v1],learning beyond pacing,accuracy,all,-0.29000000000000004,-0.9259999999999999,0.33799999999999997,0.8173
+linucb[proposal_v1],threshold_pacing[proposal_v1],learning beyond pacing,reward,all,-0.016839157250467616,-0.6215600082932625,0.572385359240036,0.5235
+linucb[proposal_v1],threshold_pacing[proposal_v1],learning beyond pacing,accuracy,cycle_up,-0.1400000000000001,-0.7500000000000001,0.47000000000000003,0.6779
+linucb[proposal_v1],threshold_pacing[proposal_v1],learning beyond pacing,accuracy,cycle_down,-0.4000000000000001,-1.1500000000000001,0.35000000000000003,0.8551
+linucb[proposal_v1],threshold_pacing[proposal_v1],learning beyond pacing,accuracy,tight_then_loose,0.13999999999999999,-0.5300000000000001,0.8199999999999998,0.339
+linucb[proposal_v1],threshold_pacing[proposal_v1],learning beyond pacing,accuracy,loose_then_tight,-0.63,-1.49,0.19,0.9278
+linucb[proposal_v1],threshold_pacing[proposal_v1],learning beyond pacing,accuracy,random,-0.42000000000000004,-1.0699999999999998,0.21999999999999992,0.9018
+threshold_pacing[proposal_v1],threshold[proposal_v1],pacing alone,accuracy,all,0.03599999999999998,-0.27400000000000013,0.3459999999999999,0.4024
+threshold_pacing[proposal_v1],threshold[proposal_v1],pacing alone,reward,all,-0.14208536514993328,-0.4398840115998636,0.15865127208971547,0.816
+threshold_pacing[proposal_v1],threshold[proposal_v1],pacing alone,accuracy,cycle_up,-0.09000000000000004,-0.5099999999999999,0.30999999999999994,0.6589
+threshold_pacing[proposal_v1],threshold[proposal_v1],pacing alone,accuracy,cycle_down,0.010000000000000097,-0.3499999999999999,0.3399999999999999,0.447
+threshold_pacing[proposal_v1],threshold[proposal_v1],pacing alone,accuracy,tight_then_loose,-0.010000000000000097,-0.5700000000000002,0.5399999999999998,0.5131
+threshold_pacing[proposal_v1],threshold[proposal_v1],pacing alone,accuracy,loose_then_tight,0.11000000000000003,-0.1499999999999999,0.38,0.198
+threshold_pacing[proposal_v1],threshold[proposal_v1],pacing alone,accuracy,random,0.15999999999999998,-0.15999999999999995,0.48,0.1574
+linucb[proposal_v1],linucb_budget_context[proposal_v1],budget as feature,accuracy,all,-0.09799999999999995,-0.4240499999999994,0.24200000000000008,0.722
+linucb[proposal_v1],linucb_budget_context[proposal_v1],budget as feature,reward,all,-0.04845027854748378,-0.3613707585262427,0.2788233952613489,0.6248
+linucb[proposal_v1],linucb_budget_context[proposal_v1],budget as feature,accuracy,cycle_up,-1.6653345369377347e-17,-0.33000000000000007,0.3399999999999999,0.5135
+linucb[proposal_v1],linucb_budget_context[proposal_v1],budget as feature,accuracy,cycle_down,-0.19000000000000003,-0.55,0.16999999999999998,0.8481
+linucb[proposal_v1],linucb_budget_context[proposal_v1],budget as feature,accuracy,tight_then_loose,-0.15000000000000002,-0.5599999999999999,0.2899999999999999,0.7659
+linucb[proposal_v1],linucb_budget_context[proposal_v1],budget as feature,accuracy,loose_then_tight,-0.09000000000000001,-0.61,0.44999999999999996,0.644
+linucb[proposal_v1],linucb_budget_context[proposal_v1],budget as feature,accuracy,random,-0.059999999999999984,-0.42999999999999994,0.3099999999999999,0.6334
+linucb[proposal_v1],linucb_length_only,uncertainty signals,accuracy,all,-0.11999999999999994,-1.3099999999999996,1.016,0.5757
+linucb[proposal_v1],linucb_length_only,uncertainty signals,reward,all,0.21150266920906186,-0.9149858761569583,1.282033925662972,0.3478
+linucb[proposal_v1],linucb_length_only,uncertainty signals,accuracy,cycle_up,-0.1700000000000001,-1.4000000000000001,0.9899999999999999,0.6111
+linucb[proposal_v1],linucb_length_only,uncertainty signals,accuracy,cycle_down,-0.16999999999999998,-1.4500000000000002,1.08,0.6032
+linucb[proposal_v1],linucb_length_only,uncertainty signals,accuracy,tight_then_loose,0.17,-1.1199999999999999,1.4100000000000001,0.3929
+linucb[proposal_v1],linucb_length_only,uncertainty signals,accuracy,loose_then_tight,-0.3399999999999998,-1.6399999999999997,0.9800000000000001,0.6936
+linucb[proposal_v1],linucb_length_only,uncertainty signals,accuracy,random,-0.09000000000000001,-1.25,1.0199999999999998,0.5623
+threshold[combo_free],threshold_fixed85[combo_free],tuned vs fixed prior-work threshold,accuracy,all,0.788,0.12400000000000007,1.5120000000000002,0.011
+threshold[combo_free],threshold_fixed85[combo_free],tuned vs fixed prior-work threshold,reward,all,-0.20839902721261927,-0.8767951699797398,0.4896466899382686,0.7303
+threshold[combo_free],threshold_fixed85[combo_free],tuned vs fixed prior-work threshold,accuracy,cycle_up,0.45999999999999996,-0.19999999999999996,1.15,0.0837
+threshold[combo_free],threshold_fixed85[combo_free],tuned vs fixed prior-work threshold,accuracy,cycle_down,0.7499999999999999,-8.881784197001253e-17,1.5599999999999998,0.0258
+threshold[combo_free],threshold_fixed85[combo_free],tuned vs fixed prior-work threshold,accuracy,tight_then_loose,0.49999999999999994,-0.35000000000000003,1.3900000000000001,0.1308
+threshold[combo_free],threshold_fixed85[combo_free],tuned vs fixed prior-work threshold,accuracy,loose_then_tight,1.2599999999999998,0.23999999999999988,2.3802499999999966,0.0085
+threshold[combo_free],threshold_fixed85[combo_free],tuned vs fixed prior-work threshold,accuracy,random,0.97,0.26,1.7399999999999998,0.0034
+gbt[combo_free],threshold[combo_free],trees vs logistic,accuracy,all,-0.11600000000000005,-0.7000499999999997,0.45799999999999996,0.6573
+gbt[combo_free],threshold[combo_free],trees vs logistic,reward,all,-0.16660613414440828,-0.7501866165204931,0.4244518003392929,0.7176
+gbt[combo_free],threshold[combo_free],trees vs logistic,accuracy,cycle_up,-0.07000000000000002,-0.5900000000000001,0.4499999999999998,0.6135
+gbt[combo_free],threshold[combo_free],trees vs logistic,accuracy,cycle_down,-0.20999999999999994,-0.9199999999999999,0.4600000000000001,0.7272
+gbt[combo_free],threshold[combo_free],trees vs logistic,accuracy,tight_then_loose,0.13999999999999996,-0.4000000000000001,0.7199999999999999,0.3223
+gbt[combo_free],threshold[combo_free],trees vs logistic,accuracy,loose_then_tight,-0.3899999999999999,-1.34,0.5100000000000001,0.8003
+gbt[combo_free],threshold[combo_free],trees vs logistic,accuracy,random,-0.04999999999999998,-0.67,0.5599999999999999,0.5629
+linucb[combo_free],threshold[combo_free],H2,accuracy,all,-0.13400000000000004,-0.4440000000000001,0.1739999999999999,0.8061
+linucb[combo_free],threshold[combo_free],H2,reward,all,-0.3149744098455136,-0.6146761559358682,-0.02112013630715905,0.9817
+linucb[combo_free],threshold[combo_free],H2,accuracy,cycle_up,-0.08,-0.38999999999999996,0.23999999999999994,0.7019
+linucb[combo_free],threshold[combo_free],H2,accuracy,cycle_down,-0.1399999999999999,-0.4199999999999998,0.14000000000000015,0.8342
+linucb[combo_free],threshold[combo_free],H2,accuracy,tight_then_loose,-0.19999999999999987,-0.83,0.42000000000000015,0.7338
+linucb[combo_free],threshold[combo_free],H2,accuracy,loose_then_tight,-0.10999999999999995,-0.25999999999999984,0.04000000000000005,0.9181
+linucb[combo_free],threshold[combo_free],H2,accuracy,random,-0.13999999999999987,-0.47999999999999987,0.21000000000000016,0.7846
+linucb[combo_free],threshold_pacing[combo_free],learning beyond pacing,accuracy,all,-0.18000000000000005,-0.5019999999999999,0.14599999999999996,0.8579
+linucb[combo_free],threshold_pacing[combo_free],learning beyond pacing,reward,all,-0.4037474106855818,-0.7260885026235069,-0.09217177527144146,0.9938
+linucb[combo_free],threshold_pacing[combo_free],learning beyond pacing,accuracy,cycle_up,-0.26,-0.6399999999999999,0.11999999999999988,0.9136
+linucb[combo_free],threshold_pacing[combo_free],learning beyond pacing,accuracy,cycle_down,-0.16999999999999996,-0.57,0.2200000000000001,0.7966
+linucb[combo_free],threshold_pacing[combo_free],learning beyond pacing,accuracy,tight_then_loose,-0.25999999999999984,-0.74,0.2302499999999965,0.8487
+linucb[combo_free],threshold_pacing[combo_free],learning beyond pacing,accuracy,loose_then_tight,-0.07000000000000009,-0.4600000000000001,0.3299999999999999,0.6505
+linucb[combo_free],threshold_pacing[combo_free],learning beyond pacing,accuracy,random,-0.13999999999999999,-0.5099999999999999,0.22999999999999995,0.7703
+threshold_pacing[combo_free],threshold[combo_free],pacing alone,accuracy,all,0.046,-0.21999999999999997,0.308,0.3646
+threshold_pacing[combo_free],threshold[combo_free],pacing alone,reward,all,0.08877300084006816,-0.18931194498623108,0.3636129914537367,0.2609
+threshold_pacing[combo_free],threshold[combo_free],pacing alone,accuracy,cycle_up,0.17999999999999997,-0.1399999999999999,0.5199999999999999,0.1339
+threshold_pacing[combo_free],threshold[combo_free],pacing alone,accuracy,cycle_down,0.030000000000000127,-0.35999999999999976,0.41000000000000014,0.4288
+threshold_pacing[combo_free],threshold[combo_free],pacing alone,accuracy,tight_then_loose,0.05999999999999996,-0.33,0.4202499999999964,0.3746
+threshold_pacing[combo_free],threshold[combo_free],pacing alone,accuracy,loose_then_tight,-0.039999999999999855,-0.4199999999999997,0.3200000000000001,0.5759
+threshold_pacing[combo_free],threshold[combo_free],pacing alone,accuracy,random,1.1102230246251565e-16,-0.29999999999999993,0.29000000000000015,0.487
+linucb[combo_free],linucb_budget_context[combo_free],budget as feature,accuracy,all,0.22,-0.29800000000000004,0.7819999999999999,0.2088
+linucb[combo_free],linucb_budget_context[combo_free],budget as feature,reward,all,0.010567274928031445,-0.48814976797512366,0.5333960929992,0.4902
+linucb[combo_free],linucb_budget_context[combo_free],budget as feature,accuracy,cycle_up,0.15,-0.39000000000000007,0.7199999999999999,0.3043
+linucb[combo_free],linucb_budget_context[combo_free],budget as feature,accuracy,cycle_down,0.41000000000000014,-0.19999999999999993,1.0699999999999998,0.0982
+linucb[combo_free],linucb_budget_context[combo_free],budget as feature,accuracy,tight_then_loose,0.15000000000000008,-0.43999999999999995,0.8099999999999999,0.3143
+linucb[combo_free],linucb_budget_context[combo_free],budget as feature,accuracy,loose_then_tight,0.17999999999999988,-0.5700000000000001,0.95,0.3274
+linucb[combo_free],linucb_budget_context[combo_free],budget as feature,accuracy,random,0.21000000000000013,-0.31999999999999995,0.79,0.2251
+linucb[combo_free],linucb_length_only,uncertainty signals,accuracy,all,-0.26199999999999996,-1.3900499999999993,0.7980499999999993,0.6797
+linucb[combo_free],linucb_length_only,uncertainty signals,reward,all,-0.21636799385410435,-1.272847539793276,0.7912997178509594,0.6562
+linucb[combo_free],linucb_length_only,uncertainty signals,accuracy,cycle_up,-0.37,-1.5399999999999998,0.7299999999999999,0.7436
+linucb[combo_free],linucb_length_only,uncertainty signals,accuracy,cycle_down,-0.20999999999999983,-1.3699999999999999,0.9200000000000002,0.6352
+linucb[combo_free],linucb_length_only,uncertainty signals,accuracy,tight_then_loose,-0.009999999999999964,-1.21,1.15,0.5068
+linucb[combo_free],linucb_length_only,uncertainty signals,accuracy,loose_then_tight,-0.49000000000000005,-1.76,0.74,0.7765
+linucb[combo_free],linucb_length_only,uncertainty signals,accuracy,random,-0.22999999999999998,-1.3502499999999977,0.8200000000000001,0.6545
+threshold[proposal_plus_consistency],threshold_fixed85[proposal_plus_consistency],tuned vs fixed prior-work threshold,accuracy,all,0.938,0.38399999999999984,1.5460499999999993,0.0004
+threshold[proposal_plus_consistency],threshold_fixed85[proposal_plus_consistency],tuned vs fixed prior-work threshold,reward,all,-0.13687128205010968,-0.715593350461591,0.48010695683945237,0.6848
+threshold[proposal_plus_consistency],threshold_fixed85[proposal_plus_consistency],tuned vs fixed prior-work threshold,accuracy,cycle_up,0.8299999999999998,0.3,1.39,0.0009
+threshold[proposal_plus_consistency],threshold_fixed85[proposal_plus_consistency],tuned vs fixed prior-work threshold,accuracy,cycle_down,0.9299999999999999,0.33,1.6500000000000001,0.0001
+threshold[proposal_plus_consistency],threshold_fixed85[proposal_plus_consistency],tuned vs fixed prior-work threshold,accuracy,tight_then_loose,1.17,0.4997500000000021,1.8699999999999994,0.0001
+threshold[proposal_plus_consistency],threshold_fixed85[proposal_plus_consistency],tuned vs fixed prior-work threshold,accuracy,loose_then_tight,0.7500000000000001,-0.050000000000000044,1.6802499999999967,0.0381
+threshold[proposal_plus_consistency],threshold_fixed85[proposal_plus_consistency],tuned vs fixed prior-work threshold,accuracy,random,1.01,0.38999999999999996,1.6799999999999995,0.0004
+gbt[proposal_plus_consistency],threshold[proposal_plus_consistency],trees vs logistic,accuracy,all,-0.356,-0.7839999999999998,0.06404999999999943,0.9509
+gbt[proposal_plus_consistency],threshold[proposal_plus_consistency],trees vs logistic,reward,all,-0.841404384338882,-1.2889645771517384,-0.3935120894421383,0.9999
+gbt[proposal_plus_consistency],threshold[proposal_plus_consistency],trees vs logistic,accuracy,cycle_up,-0.47999999999999987,-0.9999999999999999,0.010000000000000047,0.9725
+gbt[proposal_plus_consistency],threshold[proposal_plus_consistency],trees vs logistic,accuracy,cycle_down,-0.3,-0.6900000000000001,0.09000000000000002,0.9337
+gbt[proposal_plus_consistency],threshold[proposal_plus_consistency],trees vs logistic,accuracy,tight_then_loose,-0.8399999999999997,-1.6402499999999975,-0.09999999999999987,0.9861
+gbt[proposal_plus_consistency],threshold[proposal_plus_consistency],trees vs logistic,accuracy,loose_then_tight,0.17999999999999994,-0.2000000000000001,0.72,0.2505
+gbt[proposal_plus_consistency],threshold[proposal_plus_consistency],trees vs logistic,accuracy,random,-0.3399999999999999,-0.73,0.04999999999999995,0.9585
+linucb[proposal_plus_consistency],threshold[proposal_plus_consistency],H2,accuracy,all,-0.11000000000000006,-0.9879999999999998,0.7599999999999999,0.6033
+linucb[proposal_plus_consistency],threshold[proposal_plus_consistency],H2,reward,all,1.3973730896730125,0.5114139656147267,2.3185567749344487,0.001
+linucb[proposal_plus_consistency],threshold[proposal_plus_consistency],H2,accuracy,cycle_up,-0.009999999999999964,-0.8500000000000001,0.86,0.5146
+linucb[proposal_plus_consistency],threshold[proposal_plus_consistency],H2,accuracy,cycle_down,-0.19999999999999993,-1.2399999999999998,0.8199999999999998,0.6526
+linucb[proposal_plus_consistency],threshold[proposal_plus_consistency],H2,accuracy,tight_then_loose,-0.06999999999999998,-0.78,0.62,0.5648
+linucb[proposal_plus_consistency],threshold[proposal_plus_consistency],H2,accuracy,loose_then_tight,-0.15,-1.3900000000000001,1.0999999999999999,0.5982
+linucb[proposal_plus_consistency],threshold[proposal_plus_consistency],H2,accuracy,random,-0.11999999999999997,-0.9800000000000001,0.72,0.6111
+linucb[proposal_plus_consistency],threshold_pacing[proposal_plus_consistency],learning beyond pacing,accuracy,all,-0.15800000000000006,-0.968,0.6579999999999999,0.6574
+linucb[proposal_plus_consistency],threshold_pacing[proposal_plus_consistency],learning beyond pacing,reward,all,1.692193362980295,0.8779858242710501,2.5642365136995684,0.0
+linucb[proposal_plus_consistency],threshold_pacing[proposal_plus_consistency],learning beyond pacing,accuracy,cycle_up,-0.04999999999999998,-0.8600000000000002,0.7799999999999999,0.5525
+linucb[proposal_plus_consistency],threshold_pacing[proposal_plus_consistency],learning beyond pacing,accuracy,cycle_down,-0.18999999999999992,-1.1300000000000001,0.7699999999999999,0.6605
+linucb[proposal_plus_consistency],threshold_pacing[proposal_plus_consistency],learning beyond pacing,accuracy,tight_then_loose,-0.16999999999999998,-0.86,0.43,0.685
+linucb[proposal_plus_consistency],threshold_pacing[proposal_plus_consistency],learning beyond pacing,accuracy,loose_then_tight,-0.18000000000000008,-1.28,0.9800000000000001,0.6351
+linucb[proposal_plus_consistency],threshold_pacing[proposal_plus_consistency],learning beyond pacing,accuracy,random,-0.19999999999999996,-0.9899999999999999,0.59,0.6988
+threshold_pacing[proposal_plus_consistency],threshold[proposal_plus_consistency],pacing alone,accuracy,all,0.047999999999999966,-0.23200000000000004,0.3139999999999999,0.3594
+threshold_pacing[proposal_plus_consistency],threshold[proposal_plus_consistency],pacing alone,reward,all,-0.2948202733072822,-0.5763162896763242,-0.010335236942187749,0.9793
+threshold_pacing[proposal_plus_consistency],threshold[proposal_plus_consistency],pacing alone,accuracy,cycle_up,0.04000000000000002,-0.17999999999999994,0.25,0.3475
+threshold_pacing[proposal_plus_consistency],threshold[proposal_plus_consistency],pacing alone,accuracy,cycle_down,-0.009999999999999986,-0.37,0.3,0.4964
+threshold_pacing[proposal_plus_consistency],threshold[proposal_plus_consistency],pacing alone,accuracy,tight_then_loose,0.1,-0.13999999999999999,0.37999999999999995,0.2187
+threshold_pacing[proposal_plus_consistency],threshold[proposal_plus_consistency],pacing alone,accuracy,loose_then_tight,0.03000000000000006,-0.44,0.5,0.448
+threshold_pacing[proposal_plus_consistency],threshold[proposal_plus_consistency],pacing alone,accuracy,random,0.08,-0.21999999999999997,0.38,0.2986
+linucb[proposal_plus_consistency],linucb_budget_context[proposal_plus_consistency],budget as feature,accuracy,all,0.009999999999999986,-0.62,0.664,0.4974
+linucb[proposal_plus_consistency],linucb_budget_context[proposal_plus_consistency],budget as feature,reward,all,1.3266726098887276,0.6817029585238112,2.0315469240859096,0.0001
+linucb[proposal_plus_consistency],linucb_budget_context[proposal_plus_consistency],budget as feature,accuracy,cycle_up,0.14000000000000004,-0.43,0.76,0.328
+linucb[proposal_plus_consistency],linucb_budget_context[proposal_plus_consistency],budget as feature,accuracy,cycle_down,-0.08,-0.8799999999999999,0.72,0.5894
+linucb[proposal_plus_consistency],linucb_budget_context[proposal_plus_consistency],budget as feature,accuracy,tight_then_loose,0.08000000000000003,-0.17999999999999997,0.4,0.3072
+linucb[proposal_plus_consistency],linucb_budget_context[proposal_plus_consistency],budget as feature,accuracy,loose_then_tight,-0.08000000000000003,-1.0699999999999998,0.9400000000000001,0.5709
+linucb[proposal_plus_consistency],linucb_budget_context[proposal_plus_consistency],budget as feature,accuracy,random,-0.010000000000000009,-0.7000000000000001,0.6799999999999999,0.5191
+linucb[proposal_plus_consistency],linucb_length_only,uncertainty signals,accuracy,all,2.662,0.8919999999999999,4.436049999999999,0.0009
+linucb[proposal_plus_consistency],linucb_length_only,uncertainty signals,reward,all,-5.276496361115968,-6.969014908747456,-3.57021729691081,1.0
+linucb[proposal_plus_consistency],linucb_length_only,uncertainty signals,accuracy,cycle_up,2.85,1.0499999999999998,4.640249999999996,0.0004
+linucb[proposal_plus_consistency],linucb_length_only,uncertainty signals,accuracy,cycle_down,2.4,0.61,4.21,0.0035
+linucb[proposal_plus_consistency],linucb_length_only,uncertainty signals,accuracy,tight_then_loose,3.9400000000000004,1.9300000000000004,5.959999999999999,0.0
+linucb[proposal_plus_consistency],linucb_length_only,uncertainty signals,accuracy,loose_then_tight,1.3900000000000001,-0.39999999999999986,3.220249999999996,0.0645
+linucb[proposal_plus_consistency],linucb_length_only,uncertainty signals,accuracy,random,2.73,0.9399999999999998,4.5200000000000005,0.0005
+threshold[proposal_plus_temperature],threshold_fixed85[proposal_plus_temperature],tuned vs fixed prior-work threshold,accuracy,all,0.6679999999999998,-0.08600000000000009,1.484,0.0439
+threshold[proposal_plus_temperature],threshold_fixed85[proposal_plus_temperature],tuned vs fixed prior-work threshold,reward,all,-0.12469702057559384,-0.8351870002749263,0.6449090806421044,0.6344
+threshold[proposal_plus_temperature],threshold_fixed85[proposal_plus_temperature],tuned vs fixed prior-work threshold,accuracy,cycle_up,0.45000000000000007,-0.28999999999999987,1.2400000000000002,0.1225
+threshold[proposal_plus_temperature],threshold_fixed85[proposal_plus_temperature],tuned vs fixed prior-work threshold,accuracy,cycle_down,0.5499999999999999,-0.32999999999999996,1.51,0.1181
+threshold[proposal_plus_temperature],threshold_fixed85[proposal_plus_temperature],tuned vs fixed prior-work threshold,accuracy,tight_then_loose,0.22,-0.7199999999999999,1.17,0.3198
+threshold[proposal_plus_temperature],threshold_fixed85[proposal_plus_temperature],tuned vs fixed prior-work threshold,accuracy,loose_then_tight,1.24,0.2597500000000021,2.3702499999999964,0.0036
+threshold[proposal_plus_temperature],threshold_fixed85[proposal_plus_temperature],tuned vs fixed prior-work threshold,accuracy,random,0.88,0.10000000000000009,1.73,0.0125
+gbt[proposal_plus_temperature],threshold[proposal_plus_temperature],trees vs logistic,accuracy,all,-0.01399999999999999,-0.7040000000000001,0.674,0.5183
+gbt[proposal_plus_temperature],threshold[proposal_plus_temperature],trees vs logistic,reward,all,-0.18756723581990264,-0.8618280680545818,0.4993241012952004,0.7138
+gbt[proposal_plus_temperature],threshold[proposal_plus_temperature],trees vs logistic,accuracy,cycle_up,-0.010000000000000097,-0.7000000000000001,0.6799999999999998,0.5197
+gbt[proposal_plus_temperature],threshold[proposal_plus_temperature],trees vs logistic,accuracy,cycle_down,-0.16000000000000006,-1.000249999999998,0.6899999999999998,0.6522
+gbt[proposal_plus_temperature],threshold[proposal_plus_temperature],trees vs logistic,accuracy,tight_then_loose,0.32,-0.31000000000000005,0.9699999999999999,0.1591
+gbt[proposal_plus_temperature],threshold[proposal_plus_temperature],trees vs logistic,accuracy,loose_then_tight,-0.27999999999999997,-1.27,0.7102499999999966,0.7169
+gbt[proposal_plus_temperature],threshold[proposal_plus_temperature],trees vs logistic,accuracy,random,0.05999999999999992,-0.64,0.76,0.4409
+linucb[proposal_plus_temperature],threshold[proposal_plus_temperature],H2,accuracy,all,-0.356,-1.0600499999999997,0.296,0.8479
+linucb[proposal_plus_temperature],threshold[proposal_plus_temperature],H2,reward,all,-0.24443025408832558,-0.8985889423265302,0.38792596270736024,0.7717
+linucb[proposal_plus_temperature],threshold[proposal_plus_temperature],H2,accuracy,cycle_up,-0.3000000000000001,-0.9900000000000001,0.33999999999999986,0.8121
+linucb[proposal_plus_temperature],threshold[proposal_plus_temperature],H2,accuracy,cycle_down,-0.35000000000000003,-1.1800000000000002,0.44,0.7971
+linucb[proposal_plus_temperature],threshold[proposal_plus_temperature],H2,accuracy,tight_then_loose,-0.020000000000000028,-0.7700000000000001,0.7199999999999999,0.5241
+linucb[proposal_plus_temperature],threshold[proposal_plus_temperature],H2,accuracy,loose_then_tight,-0.7299999999999999,-1.7602499999999979,0.17024999999999652,0.9363
+linucb[proposal_plus_temperature],threshold[proposal_plus_temperature],H2,accuracy,random,-0.38000000000000006,-1.0999999999999999,0.2699999999999999,0.8651
+linucb[proposal_plus_temperature],threshold_pacing[proposal_plus_temperature],learning beyond pacing,accuracy,all,-0.356,-1.0600499999999997,0.296,0.8479
+linucb[proposal_plus_temperature],threshold_pacing[proposal_plus_temperature],learning beyond pacing,reward,all,-0.24443025408832558,-0.8985889423265302,0.38792596270736024,0.7717
+linucb[proposal_plus_temperature],threshold_pacing[proposal_plus_temperature],learning beyond pacing,accuracy,cycle_up,-0.3000000000000001,-0.9900000000000001,0.33999999999999986,0.8121
+linucb[proposal_plus_temperature],threshold_pacing[proposal_plus_temperature],learning beyond pacing,accuracy,cycle_down,-0.35000000000000003,-1.1800000000000002,0.44,0.7971
+linucb[proposal_plus_temperature],threshold_pacing[proposal_plus_temperature],learning beyond pacing,accuracy,tight_then_loose,-0.020000000000000028,-0.7700000000000001,0.7199999999999999,0.5241
+linucb[proposal_plus_temperature],threshold_pacing[proposal_plus_temperature],learning beyond pacing,accuracy,loose_then_tight,-0.7299999999999999,-1.7602499999999979,0.17024999999999652,0.9363
+linucb[proposal_plus_temperature],threshold_pacing[proposal_plus_temperature],learning beyond pacing,accuracy,random,-0.38000000000000006,-1.0999999999999999,0.2699999999999999,0.8651
+threshold_pacing[proposal_plus_temperature],threshold[proposal_plus_temperature],pacing alone,accuracy,all,0.0,0.0,0.0,1.0
+threshold_pacing[proposal_plus_temperature],threshold[proposal_plus_temperature],pacing alone,reward,all,0.0,0.0,0.0,1.0
+threshold_pacing[proposal_plus_temperature],threshold[proposal_plus_temperature],pacing alone,accuracy,cycle_up,0.0,0.0,0.0,1.0
+threshold_pacing[proposal_plus_temperature],threshold[proposal_plus_temperature],pacing alone,accuracy,cycle_down,0.0,0.0,0.0,1.0
+threshold_pacing[proposal_plus_temperature],threshold[proposal_plus_temperature],pacing alone,accuracy,tight_then_loose,0.0,0.0,0.0,1.0
+threshold_pacing[proposal_plus_temperature],threshold[proposal_plus_temperature],pacing alone,accuracy,loose_then_tight,0.0,0.0,0.0,1.0
+threshold_pacing[proposal_plus_temperature],threshold[proposal_plus_temperature],pacing alone,accuracy,random,0.0,0.0,0.0,1.0
+linucb[proposal_plus_temperature],linucb_budget_context[proposal_plus_temperature],budget as feature,accuracy,all,-0.14400000000000002,-0.34000000000000014,0.035999999999999976,0.9373
+linucb[proposal_plus_temperature],linucb_budget_context[proposal_plus_temperature],budget as feature,reward,all,-0.1075897569217764,-0.2952672343335603,0.06797421604276546,0.8791
+linucb[proposal_plus_temperature],linucb_budget_context[proposal_plus_temperature],budget as feature,accuracy,cycle_up,-0.13999999999999999,-0.38999999999999996,0.08999999999999993,0.8794
+linucb[proposal_plus_temperature],linucb_budget_context[proposal_plus_temperature],budget as feature,accuracy,cycle_down,-0.059999999999999984,-0.26999999999999996,0.1499999999999999,0.7218
+linucb[proposal_plus_temperature],linucb_budget_context[proposal_plus_temperature],budget as feature,accuracy,tight_then_loose,-0.19000000000000006,-0.4600000000000002,0.04999999999999999,0.9382
+linucb[proposal_plus_temperature],linucb_budget_context[proposal_plus_temperature],budget as feature,accuracy,loose_then_tight,-0.22999999999999998,-0.52,0.04,0.953
+linucb[proposal_plus_temperature],linucb_budget_context[proposal_plus_temperature],budget as feature,accuracy,random,-0.1,-0.3500000000000001,0.12000000000000004,0.8011
+linucb[proposal_plus_temperature],linucb_length_only,uncertainty signals,accuracy,all,-0.15799999999999995,-1.32,0.9400499999999994,0.6098
+linucb[proposal_plus_temperature],linucb_length_only,uncertainty signals,reward,all,0.21208856443098514,-0.871613094062263,1.2415612227282646,0.3444
+linucb[proposal_plus_temperature],linucb_length_only,uncertainty signals,accuracy,cycle_up,-0.19000000000000009,-1.390249999999998,0.95,0.6299
+linucb[proposal_plus_temperature],linucb_length_only,uncertainty signals,accuracy,cycle_down,-0.10999999999999996,-1.32,1.0699999999999998,0.5728
+linucb[proposal_plus_temperature],linucb_length_only,uncertainty signals,accuracy,tight_then_loose,0.2,-0.98,1.36,0.3707
+linucb[proposal_plus_temperature],linucb_length_only,uncertainty signals,accuracy,loose_then_tight,-0.5199999999999998,-1.8299999999999996,0.7600000000000001,0.7836
+linucb[proposal_plus_temperature],linucb_length_only,uncertainty signals,accuracy,random,-0.17,-1.3100000000000003,0.89,0.6152
+threshold[proposal_plus_temperature_consistency],threshold_fixed85[proposal_plus_temperature_consistency],tuned vs fixed prior-work threshold,accuracy,all,0.8739999999999998,0.4039999999999999,1.4279999999999997,0.0
+threshold[proposal_plus_temperature_consistency],threshold_fixed85[proposal_plus_temperature_consistency],tuned vs fixed prior-work threshold,reward,all,0.22212364479394917,-0.2686333381713109,0.7784325142370642,0.2068
+threshold[proposal_plus_temperature_consistency],threshold_fixed85[proposal_plus_temperature_consistency],tuned vs fixed prior-work threshold,accuracy,cycle_up,0.7899999999999999,0.33999999999999986,1.3099999999999998,0.0001
+threshold[proposal_plus_temperature_consistency],threshold_fixed85[proposal_plus_temperature_consistency],tuned vs fixed prior-work threshold,accuracy,cycle_down,0.8,0.27,1.4699999999999998,0.0
+threshold[proposal_plus_temperature_consistency],threshold_fixed85[proposal_plus_temperature_consistency],tuned vs fixed prior-work threshold,accuracy,tight_then_loose,1.2,0.5299999999999999,1.8900000000000001,0.0
+threshold[proposal_plus_temperature_consistency],threshold_fixed85[proposal_plus_temperature_consistency],tuned vs fixed prior-work threshold,accuracy,loose_then_tight,0.5900000000000001,-0.010000000000000009,1.3900000000000001,0.052
+threshold[proposal_plus_temperature_consistency],threshold_fixed85[proposal_plus_temperature_consistency],tuned vs fixed prior-work threshold,accuracy,random,0.9899999999999999,0.47999999999999987,1.5899999999999999,0.0
+gbt[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],trees vs logistic,accuracy,all,-0.3,-0.8920499999999995,0.264,0.8479
+gbt[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],trees vs logistic,reward,all,-0.7286286495445783,-1.3392096801269346,-0.13475033425454472,0.9926
+gbt[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],trees vs logistic,accuracy,cycle_up,-0.4,-1.13,0.29024999999999646,0.8697
+gbt[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],trees vs logistic,accuracy,cycle_down,-0.15000000000000005,-0.68,0.38,0.7127
+gbt[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],trees vs logistic,accuracy,tight_then_loose,-0.69,-1.6199999999999999,0.17,0.9368
+gbt[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],trees vs logistic,accuracy,loose_then_tight,0.10999999999999996,-0.51,0.7499999999999999,0.374
+gbt[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],trees vs logistic,accuracy,random,-0.3700000000000001,-0.93,0.14999999999999988,0.918
+linucb[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],H2,accuracy,all,-0.2259999999999999,-0.6519999999999998,0.22604999999999925,0.8491
+linucb[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],H2,reward,all,-0.9413856450018321,-1.3936725160700743,-0.44970820172796233,0.9996
+linucb[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],H2,accuracy,cycle_up,-0.27999999999999997,-0.77,0.2402499999999964,0.859
+linucb[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],H2,accuracy,cycle_down,-0.07999999999999993,-0.5599999999999999,0.44999999999999996,0.6313
+linucb[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],H2,accuracy,tight_then_loose,-0.49000000000000005,-1.0202499999999979,0.02000000000000004,0.9695
+linucb[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],H2,accuracy,loose_then_tight,0.030000000000000023,-0.5499999999999998,0.62,0.4541
+linucb[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],H2,accuracy,random,-0.30999999999999994,-0.74,0.09000000000000005,0.9328
+linucb[proposal_plus_temperature_consistency],threshold_pacing[proposal_plus_temperature_consistency],learning beyond pacing,accuracy,all,-0.21599999999999986,-0.5979999999999999,0.2,0.8565
+linucb[proposal_plus_temperature_consistency],threshold_pacing[proposal_plus_temperature_consistency],learning beyond pacing,reward,all,-0.048041620336654135,-0.43778256783596214,0.40039994970512094,0.5995
+linucb[proposal_plus_temperature_consistency],threshold_pacing[proposal_plus_temperature_consistency],learning beyond pacing,accuracy,cycle_up,-0.2199999999999999,-0.6699999999999999,0.2800000000000002,0.8147
+linucb[proposal_plus_temperature_consistency],threshold_pacing[proposal_plus_temperature_consistency],learning beyond pacing,accuracy,cycle_down,-0.12999999999999998,-0.57,0.35000000000000003,0.7185
+linucb[proposal_plus_temperature_consistency],threshold_pacing[proposal_plus_temperature_consistency],learning beyond pacing,accuracy,tight_then_loose,-0.47999999999999987,-1.01,0.010000000000000054,0.9712
+linucb[proposal_plus_temperature_consistency],threshold_pacing[proposal_plus_temperature_consistency],learning beyond pacing,accuracy,loose_then_tight,0.0,-0.44,0.5099999999999999,0.521
+linucb[proposal_plus_temperature_consistency],threshold_pacing[proposal_plus_temperature_consistency],learning beyond pacing,accuracy,random,-0.25,-0.6,0.1,0.921
+threshold_pacing[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],pacing alone,accuracy,all,-0.010000000000000014,-0.19000000000000003,0.15399999999999994,0.5353
+threshold_pacing[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],pacing alone,reward,all,-0.8933440246651781,-1.0942737812344057,-0.7084375820237074,1.0
+threshold_pacing[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],pacing alone,accuracy,cycle_up,-0.060000000000000026,-0.2500000000000001,0.09999999999999998,0.7525
+threshold_pacing[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],pacing alone,accuracy,cycle_down,0.05,-0.12000000000000001,0.23000000000000004,0.2933
+threshold_pacing[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],pacing alone,accuracy,tight_then_loose,-0.01000000000000002,-0.18,0.15000000000000002,0.5578
+threshold_pacing[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],pacing alone,accuracy,loose_then_tight,0.030000000000000023,-0.26999999999999996,0.3,0.3938
+threshold_pacing[proposal_plus_temperature_consistency],threshold[proposal_plus_temperature_consistency],pacing alone,accuracy,random,-0.060000000000000005,-0.29,0.13999999999999999,0.7077
+linucb[proposal_plus_temperature_consistency],linucb_budget_context[proposal_plus_temperature_consistency],budget as feature,accuracy,all,-0.1599999999999999,-0.32999999999999985,0.004000000000000053,0.9715
+linucb[proposal_plus_temperature_consistency],linucb_budget_context[proposal_plus_temperature_consistency],budget as feature,reward,all,-0.39424126276851185,-0.5764778118453177,-0.22200809209488806,1.0
+linucb[proposal_plus_temperature_consistency],linucb_budget_context[proposal_plus_temperature_consistency],budget as feature,accuracy,cycle_up,-0.13999999999999996,-0.33,0.060000000000000046,0.9102
+linucb[proposal_plus_temperature_consistency],linucb_budget_context[proposal_plus_temperature_consistency],budget as feature,accuracy,cycle_down,-0.12999999999999995,-0.3099999999999999,0.020249999999996472,0.9434
+linucb[proposal_plus_temperature_consistency],linucb_budget_context[proposal_plus_temperature_consistency],budget as feature,accuracy,tight_then_loose,-0.2700000000000001,-0.6199999999999999,0.07000000000000002,0.9419
+linucb[proposal_plus_temperature_consistency],linucb_budget_context[proposal_plus_temperature_consistency],budget as feature,accuracy,loose_then_tight,-0.07,-0.22,0.039999999999999994,0.8738
+linucb[proposal_plus_temperature_consistency],linucb_budget_context[proposal_plus_temperature_consistency],budget as feature,accuracy,random,-0.19,-0.37,-0.019999999999999896,0.9817
+linucb[proposal_plus_temperature_consistency],linucb_length_only,uncertainty signals,accuracy,all,2.632,1.25,4.11,0.0
+linucb[proposal_plus_temperature_consistency],linucb_length_only,uncertainty signals,reward,all,-7.093575732172036,-8.409958583901329,-5.676600153045092,1.0
+linucb[proposal_plus_temperature_consistency],linucb_length_only,uncertainty signals,accuracy,cycle_up,2.69,1.22,4.240000000000001,0.0002
+linucb[proposal_plus_temperature_consistency],linucb_length_only,uncertainty signals,accuracy,cycle_down,2.55,1.1600000000000001,4.04,0.0
+linucb[proposal_plus_temperature_consistency],linucb_length_only,uncertainty signals,accuracy,tight_then_loose,3.66,1.9100000000000001,5.45,0.0
+linucb[proposal_plus_temperature_consistency],linucb_length_only,uncertainty signals,accuracy,loose_then_tight,1.6099999999999999,0.25000000000000017,3.0500000000000003,0.0091
+linucb[proposal_plus_temperature_consistency],linucb_length_only,uncertainty signals,accuracy,random,2.65,1.2399999999999998,4.130249999999997,0.0
+threshold[proposal_v1],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,all,0.5080000000000001,-0.3260999999999991,1.402,0.1196
+threshold[proposal_v1],paper[jitkrittum2023_confidence],ours vs paper rule,reward,all,0.310428606841188,-0.5045419012583404,1.1618007678450435,0.2358
+threshold[proposal_v1],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,cycle_up,0.56,-0.19999999999999996,1.36,0.0728
+threshold[proposal_v1],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,cycle_down,0.6700000000000002,-0.2999999999999999,1.71,0.0878
+threshold[proposal_v1],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,tight_then_loose,0.10000000000000009,-0.86,1.0402499999999968,0.4144
+threshold[proposal_v1],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,loose_then_tight,0.71,-0.51,2.03,0.1343
+threshold[proposal_v1],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,random,0.5000000000000001,-0.3999999999999999,1.46,0.1442
+threshold[combo_free],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,all,0.24600000000000014,-0.3519999999999998,0.8600499999999995,0.2166
+threshold[combo_free],paper[jitkrittum2023_confidence],ours vs paper rule,reward,all,0.03860783122313449,-0.5530277294540612,0.654080211437588,0.4609
+threshold[combo_free],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,cycle_up,0.21000000000000008,-0.29,0.74,0.2118
+threshold[combo_free],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,cycle_down,0.37999999999999995,-0.2500000000000001,1.0699999999999998,0.1357
+threshold[combo_free],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,tight_then_loose,0.24999999999999997,-0.62,1.1002499999999966,0.2923
+threshold[combo_free],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,loose_then_tight,0.14999999999999983,-0.7000000000000001,1.05,0.3782
+threshold[combo_free],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,random,0.24,-0.4600000000000002,0.95,0.2585
+threshold[proposal_plus_consistency],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,all,3.1460000000000004,1.81,4.59005,0.0
+threshold[proposal_plus_consistency],paper[jitkrittum2023_confidence],ours vs paper rule,reward,all,-6.733868035557257,-7.961225562712866,-5.449771481567107,1.0
+threshold[proposal_plus_consistency],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,cycle_up,3.3600000000000003,1.9100000000000001,4.91,0.0
+threshold[proposal_plus_consistency],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,cycle_down,3.05,1.76,4.450249999999996,0.0
+threshold[proposal_plus_consistency],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,tight_then_loose,4.07,2.2200000000000006,6.0,0.0
+threshold[proposal_plus_consistency],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,loose_then_tight,2.0700000000000003,0.8699999999999999,3.4000000000000004,0.0002
+threshold[proposal_plus_consistency],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,random,3.1799999999999997,1.8399999999999999,4.64,0.0
+threshold[proposal_plus_temperature],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,all,0.5720000000000001,-0.246,1.4540499999999994,0.092
+threshold[proposal_plus_temperature],paper[jitkrittum2023_confidence],ours vs paper rule,reward,all,0.3965202337510359,-0.38581870302490595,1.23261079578901,0.1666
+threshold[proposal_plus_temperature],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,cycle_up,0.61,-0.08999999999999994,1.37,0.0445
+threshold[proposal_plus_temperature],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,cycle_down,0.6900000000000002,-0.30999999999999983,1.7400000000000002,0.088
+threshold[proposal_plus_temperature],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,tight_then_loose,0.27999999999999997,-0.5499999999999999,1.1199999999999999,0.2533
+threshold[proposal_plus_temperature],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,loose_then_tight,0.7399999999999999,-0.52,2.08,0.1328
+threshold[proposal_plus_temperature],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,random,0.54,-0.31999999999999984,1.4600000000000002,0.1139
+threshold[proposal_plus_temperature_consistency],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,all,3.232,1.8519499999999998,4.724049999999999,0.0
+threshold[proposal_plus_temperature_consistency],paper[jitkrittum2023_confidence],ours vs paper rule,reward,all,-6.2121886719384785,-7.497650275321282,-4.864797136851997,1.0
+threshold[proposal_plus_temperature_consistency],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,cycle_up,3.47,2.0,5.050000000000001,0.0
+threshold[proposal_plus_temperature_consistency],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,cycle_down,3.08,1.76,4.53,0.0
+threshold[proposal_plus_temperature_consistency],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,tight_then_loose,4.21,2.34,6.140000000000001,0.0
+threshold[proposal_plus_temperature_consistency],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,loose_then_tight,2.11,0.8200000000000001,3.4799999999999995,0.0003
+threshold[proposal_plus_temperature_consistency],paper[jitkrittum2023_confidence],ours vs paper rule,accuracy,random,3.29,1.91,4.780249999999996,0.0
+threshold[proposal_v1],paper[gupta2024_quantiles],ours vs paper rule,accuracy,all,-0.21799999999999997,-0.7360499999999995,0.2820499999999994,0.8067
+threshold[proposal_v1],paper[gupta2024_quantiles],ours vs paper rule,reward,all,-0.10985914026610417,-0.6180244334133177,0.3692617858895851,0.6655
+threshold[proposal_v1],paper[gupta2024_quantiles],ours vs paper rule,accuracy,cycle_up,-0.15,-0.67,0.37,0.7276
+threshold[proposal_v1],paper[gupta2024_quantiles],ours vs paper rule,accuracy,cycle_down,-0.20999999999999994,-0.7499999999999999,0.31,0.7888
+threshold[proposal_v1],paper[gupta2024_quantiles],ours vs paper rule,accuracy,tight_then_loose,-0.35000000000000003,-1.17,0.42000000000000004,0.8139
+threshold[proposal_v1],paper[gupta2024_quantiles],ours vs paper rule,accuracy,loose_then_tight,-0.21000000000000002,-0.8999999999999999,0.4199999999999999,0.7265
+threshold[proposal_v1],paper[gupta2024_quantiles],ours vs paper rule,accuracy,random,-0.16999999999999996,-0.7399999999999999,0.38000000000000006,0.7281
+threshold[combo_free],paper[gupta2024_quantiles],ours vs paper rule,accuracy,all,-0.48,-1.2200499999999996,0.20800000000000002,0.9096
+threshold[combo_free],paper[gupta2024_quantiles],ours vs paper rule,reward,all,-0.3816799158841575,-1.0759285626241484,0.2795057942339136,0.8676
+threshold[combo_free],paper[gupta2024_quantiles],ours vs paper rule,accuracy,cycle_up,-0.5,-1.25,0.2,0.9188
+threshold[combo_free],paper[gupta2024_quantiles],ours vs paper rule,accuracy,cycle_down,-0.5,-1.32,0.25999999999999995,0.896
+threshold[combo_free],paper[gupta2024_quantiles],ours vs paper rule,accuracy,tight_then_loose,-0.19999999999999996,-1.060249999999998,0.62,0.6898
+threshold[combo_free],paper[gupta2024_quantiles],ours vs paper rule,accuracy,loose_then_tight,-0.7700000000000001,-1.81,0.19999999999999993,0.9406
+threshold[combo_free],paper[gupta2024_quantiles],ours vs paper rule,accuracy,random,-0.4300000000000001,-1.2099999999999997,0.29024999999999646,0.8736
+threshold[proposal_plus_consistency],paper[gupta2024_quantiles],ours vs paper rule,accuracy,all,2.42,1.154,3.7840499999999992,0.0001
+threshold[proposal_plus_consistency],paper[gupta2024_quantiles],ours vs paper rule,reward,all,-7.154155782664549,-8.325830655254913,-5.899825685848641,1.0
+threshold[proposal_plus_consistency],paper[gupta2024_quantiles],ours vs paper rule,accuracy,cycle_up,2.65,1.27,4.14,0.0001
+threshold[proposal_plus_consistency],paper[gupta2024_quantiles],ours vs paper rule,accuracy,cycle_down,2.17,0.96,3.47,0.0002
+threshold[proposal_plus_consistency],paper[gupta2024_quantiles],ours vs paper rule,accuracy,tight_then_loose,3.62,1.9100000000000001,5.43,0.0
+threshold[proposal_plus_consistency],paper[gupta2024_quantiles],ours vs paper rule,accuracy,loose_then_tight,1.15,-0.08000000000000003,2.44,0.0337
+threshold[proposal_plus_consistency],paper[gupta2024_quantiles],ours vs paper rule,accuracy,random,2.5100000000000002,1.22,3.9099999999999997,0.0001
+threshold[proposal_plus_temperature],paper[gupta2024_quantiles],ours vs paper rule,accuracy,all,-0.15400000000000008,-0.6160000000000001,0.30399999999999994,0.7454
+threshold[proposal_plus_temperature],paper[gupta2024_quantiles],ours vs paper rule,reward,all,-0.023767513356256178,-0.46529266045560685,0.406932113034346,0.5403
+threshold[proposal_plus_temperature],paper[gupta2024_quantiles],ours vs paper rule,accuracy,cycle_up,-0.09999999999999994,-0.5499999999999999,0.37,0.6787
+threshold[proposal_plus_temperature],paper[gupta2024_quantiles],ours vs paper rule,accuracy,cycle_down,-0.18999999999999995,-0.7199999999999999,0.3300000000000001,0.7662
+threshold[proposal_plus_temperature],paper[gupta2024_quantiles],ours vs paper rule,accuracy,tight_then_loose,-0.16999999999999996,-0.76,0.38000000000000006,0.73
+threshold[proposal_plus_temperature],paper[gupta2024_quantiles],ours vs paper rule,accuracy,loose_then_tight,-0.18000000000000008,-0.8802499999999979,0.48,0.6919
+threshold[proposal_plus_temperature],paper[gupta2024_quantiles],ours vs paper rule,accuracy,random,-0.1299999999999999,-0.6299999999999999,0.3600000000000001,0.6877
+threshold[proposal_plus_temperature_consistency],paper[gupta2024_quantiles],ours vs paper rule,accuracy,all,2.506,1.1819500000000005,3.930199999999997,0.0001
+threshold[proposal_plus_temperature_consistency],paper[gupta2024_quantiles],ours vs paper rule,reward,all,-6.63247641904577,-7.855347431723733,-5.325701825555963,1.0
+threshold[proposal_plus_temperature_consistency],paper[gupta2024_quantiles],ours vs paper rule,accuracy,cycle_up,2.76,1.33,4.3,0.0
+threshold[proposal_plus_temperature_consistency],paper[gupta2024_quantiles],ours vs paper rule,accuracy,cycle_down,2.1999999999999997,0.9397500000000021,3.55,0.0001
+threshold[proposal_plus_temperature_consistency],paper[gupta2024_quantiles],ours vs paper rule,accuracy,tight_then_loose,3.7600000000000002,2.019750000000002,5.6000000000000005,0.0
+threshold[proposal_plus_temperature_consistency],paper[gupta2024_quantiles],ours vs paper rule,accuracy,loose_then_tight,1.1900000000000002,-0.07999999999999997,2.53,0.0345
+threshold[proposal_plus_temperature_consistency],paper[gupta2024_quantiles],ours vs paper rule,accuracy,random,2.6200000000000006,1.2697500000000022,4.079999999999999,0.0001
+threshold[proposal_v1],paper[ramirez2024_margin],ours vs paper rule,accuracy,all,1.9,0.41800000000000004,3.456,0.0052
+threshold[proposal_v1],paper[ramirez2024_margin],ours vs paper rule,reward,all,1.1892363981975378,-0.33904115963417936,2.7182575434097513,0.0661
+threshold[proposal_v1],paper[ramirez2024_margin],ours vs paper rule,accuracy,cycle_up,1.9899999999999998,0.4700000000000001,3.559999999999999,0.0043
+threshold[proposal_v1],paper[ramirez2024_margin],ours vs paper rule,accuracy,cycle_down,2.0500000000000003,0.43,3.72,0.0057
+threshold[proposal_v1],paper[ramirez2024_margin],ours vs paper rule,accuracy,tight_then_loose,1.3900000000000001,-0.08,2.91,0.0311
+threshold[proposal_v1],paper[ramirez2024_margin],ours vs paper rule,accuracy,loose_then_tight,2.2399999999999998,0.5000000000000002,4.07,0.0055
+threshold[proposal_v1],paper[ramirez2024_margin],ours vs paper rule,accuracy,random,1.8299999999999996,0.3399999999999999,3.37,0.0073
+threshold[combo_free],paper[ramirez2024_margin],ours vs paper rule,accuracy,all,1.6380000000000001,0.12800000000000003,3.2120499999999996,0.0168
+threshold[combo_free],paper[ramirez2024_margin],ours vs paper rule,reward,all,0.9174156225794838,-0.6113636738251935,2.457260681416616,0.1238
+threshold[combo_free],paper[ramirez2024_margin],ours vs paper rule,accuracy,cycle_up,1.6399999999999997,0.05,3.2600000000000002,0.0213
+threshold[combo_free],paper[ramirez2024_margin],ours vs paper rule,accuracy,cycle_down,1.76,0.17999999999999985,3.4202499999999962,0.0143
+threshold[combo_free],paper[ramirez2024_margin],ours vs paper rule,accuracy,tight_then_loose,1.54,-0.020000000000000018,3.1399999999999997,0.0268
+threshold[combo_free],paper[ramirez2024_margin],ours vs paper rule,accuracy,loose_then_tight,1.6800000000000002,0.019999999999999882,3.4000000000000004,0.0241
+threshold[combo_free],paper[ramirez2024_margin],ours vs paper rule,accuracy,random,1.5699999999999998,0.040000000000000036,3.17,0.0222
+threshold[proposal_plus_consistency],paper[ramirez2024_margin],ours vs paper rule,accuracy,all,4.537999999999999,2.6780000000000004,6.505999999999999,0.0
+threshold[proposal_plus_consistency],paper[ramirez2024_margin],ours vs paper rule,reward,all,-5.8550602442009065,-7.6824950565241386,-4.023862174980257,1.0
+threshold[proposal_plus_consistency],paper[ramirez2024_margin],ours vs paper rule,accuracy,cycle_up,4.79,2.83,6.859999999999999,0.0
+threshold[proposal_plus_consistency],paper[ramirez2024_margin],ours vs paper rule,accuracy,cycle_down,4.43,2.58,6.4,0.0
+threshold[proposal_plus_consistency],paper[ramirez2024_margin],ours vs paper rule,accuracy,tight_then_loose,5.36,3.27,7.5600000000000005,0.0
+threshold[proposal_plus_consistency],paper[ramirez2024_margin],ours vs paper rule,accuracy,loose_then_tight,3.5999999999999996,1.78,5.489999999999999,0.0
+threshold[proposal_plus_consistency],paper[ramirez2024_margin],ours vs paper rule,accuracy,random,4.51,2.6597500000000016,6.460249999999997,0.0
+threshold[proposal_plus_temperature],paper[ramirez2024_margin],ours vs paper rule,accuracy,all,1.9640000000000002,0.4940000000000001,3.5159999999999996,0.0037
+threshold[proposal_plus_temperature],paper[ramirez2024_margin],ours vs paper rule,reward,all,1.2753280251073855,-0.2454887816324205,2.8035221816682987,0.0507
+threshold[proposal_plus_temperature],paper[ramirez2024_margin],ours vs paper rule,accuracy,cycle_up,2.0399999999999996,0.5499999999999999,3.5999999999999996,0.003
+threshold[proposal_plus_temperature],paper[ramirez2024_margin],ours vs paper rule,accuracy,cycle_down,2.0700000000000003,0.4997500000000021,3.7399999999999998,0.0046
+threshold[proposal_plus_temperature],paper[ramirez2024_margin],ours vs paper rule,accuracy,tight_then_loose,1.5699999999999998,0.16000000000000011,3.05,0.0139
+threshold[proposal_plus_temperature],paper[ramirez2024_margin],ours vs paper rule,accuracy,loose_then_tight,2.2699999999999996,0.52,4.13,0.0044
+threshold[proposal_plus_temperature],paper[ramirez2024_margin],ours vs paper rule,accuracy,random,1.8699999999999999,0.39,3.4199999999999995,0.0057
+threshold[proposal_plus_temperature_consistency],paper[ramirez2024_margin],ours vs paper rule,accuracy,all,4.624,2.786,6.572099999999999,0.0
+threshold[proposal_plus_temperature_consistency],paper[ramirez2024_margin],ours vs paper rule,reward,all,-5.333380880582127,-7.151236194972559,-3.4960024403370134,1.0
+threshold[proposal_plus_temperature_consistency],paper[ramirez2024_margin],ours vs paper rule,accuracy,cycle_up,4.9,2.9497500000000016,6.980249999999996,0.0
+threshold[proposal_plus_temperature_consistency],paper[ramirez2024_margin],ours vs paper rule,accuracy,cycle_down,4.459999999999999,2.6100000000000003,6.420000000000001,0.0
+threshold[proposal_plus_temperature_consistency],paper[ramirez2024_margin],ours vs paper rule,accuracy,tight_then_loose,5.5,3.42,7.7,0.0
+threshold[proposal_plus_temperature_consistency],paper[ramirez2024_margin],ours vs paper rule,accuracy,loose_then_tight,3.640000000000001,1.8800000000000001,5.5,0.0
+threshold[proposal_plus_temperature_consistency],paper[ramirez2024_margin],ours vs paper rule,accuracy,random,4.62,2.79,6.58,0.0
+threshold[proposal_v1],paper[ramirez_mean_margin],ours vs paper rule,accuracy,all,0.26399999999999996,-0.6,1.168,0.2838
+threshold[proposal_v1],paper[ramirez_mean_margin],ours vs paper rule,reward,all,0.023047728772092404,-0.850461509100268,0.8999887631376663,0.4804
+threshold[proposal_v1],paper[ramirez_mean_margin],ours vs paper rule,accuracy,cycle_up,0.28,-0.5199999999999999,1.0999999999999999,0.2532
+threshold[proposal_v1],paper[ramirez_mean_margin],ours vs paper rule,accuracy,cycle_down,0.4300000000000001,-0.5699999999999998,1.5000000000000002,0.2072
+threshold[proposal_v1],paper[ramirez_mean_margin],ours vs paper rule,accuracy,tight_then_loose,-0.24999999999999997,-1.2699999999999998,0.7302499999999966,0.6916
+threshold[proposal_v1],paper[ramirez_mean_margin],ours vs paper rule,accuracy,loose_then_tight,0.61,-0.61,1.9199999999999995,0.1729
+threshold[proposal_v1],paper[ramirez_mean_margin],ours vs paper rule,accuracy,random,0.24999999999999997,-0.6599999999999998,1.1900000000000002,0.3013
+threshold[combo_free],paper[ramirez_mean_margin],ours vs paper rule,accuracy,all,0.0020000000000000018,-0.6520499999999995,0.64,0.4983
+threshold[combo_free],paper[ramirez_mean_margin],ours vs paper rule,reward,all,-0.24877304684596105,-0.9316632442702703,0.40346835319208396,0.774
+threshold[combo_free],paper[ramirez_mean_margin],ours vs paper rule,accuracy,cycle_up,-0.06999999999999998,-0.6699999999999999,0.5,0.5898
+threshold[combo_free],paper[ramirez_mean_margin],ours vs paper rule,accuracy,cycle_down,0.13999999999999999,-0.58,0.8699999999999999,0.3615
+threshold[combo_free],paper[ramirez_mean_margin],ours vs paper rule,accuracy,tight_then_loose,-0.1,-1.0699999999999998,0.8500000000000001,0.5803
+threshold[combo_free],paper[ramirez_mean_margin],ours vs paper rule,accuracy,loose_then_tight,0.04999999999999983,-0.7902499999999981,0.9299999999999997,0.4633
+threshold[combo_free],paper[ramirez_mean_margin],ours vs paper rule,accuracy,random,-0.010000000000000097,-0.75,0.71,0.5162
+threshold[proposal_plus_consistency],paper[ramirez_mean_margin],ours vs paper rule,accuracy,all,2.9020000000000006,1.58,4.348,0.0
+threshold[proposal_plus_consistency],paper[ramirez_mean_margin],ours vs paper rule,reward,all,-7.021248913626351,-8.264797075754297,-5.69619531972218,1.0
+threshold[proposal_plus_consistency],paper[ramirez_mean_margin],ours vs paper rule,accuracy,cycle_up,3.0799999999999996,1.6300000000000001,4.64,0.0
+threshold[proposal_plus_consistency],paper[ramirez_mean_margin],ours vs paper rule,accuracy,cycle_down,2.8099999999999996,1.5,4.25,0.0
+threshold[proposal_plus_consistency],paper[ramirez_mean_margin],ours vs paper rule,accuracy,tight_then_loose,3.7199999999999998,1.9197500000000016,5.619999999999999,0.0
+threshold[proposal_plus_consistency],paper[ramirez_mean_margin],ours vs paper rule,accuracy,loose_then_tight,1.9700000000000002,0.77,3.2799999999999994,0.0004
+threshold[proposal_plus_consistency],paper[ramirez_mean_margin],ours vs paper rule,accuracy,random,2.9299999999999997,1.6099999999999999,4.359999999999999,0.0
+threshold[proposal_plus_temperature],paper[ramirez_mean_margin],ours vs paper rule,accuracy,all,0.32799999999999985,-0.522,1.234,0.239
+threshold[proposal_plus_temperature],paper[ramirez_mean_margin],ours vs paper rule,reward,all,0.1091393556819403,-0.7462953215302979,0.9797520622825159,0.406
+threshold[proposal_plus_temperature],paper[ramirez_mean_margin],ours vs paper rule,accuracy,cycle_up,0.33000000000000007,-0.43,1.1300000000000001,0.2039
+threshold[proposal_plus_temperature],paper[ramirez_mean_margin],ours vs paper rule,accuracy,cycle_down,0.45000000000000023,-0.59,1.5300000000000002,0.2009
+threshold[proposal_plus_temperature],paper[ramirez_mean_margin],ours vs paper rule,accuracy,tight_then_loose,-0.06999999999999994,-1.01,0.86,0.5618
+threshold[proposal_plus_temperature],paper[ramirez_mean_margin],ours vs paper rule,accuracy,loose_then_tight,0.6399999999999999,-0.6102499999999978,1.9799999999999998,0.1685
+threshold[proposal_plus_temperature],paper[ramirez_mean_margin],ours vs paper rule,accuracy,random,0.2900000000000001,-0.59,1.23,0.2693
+threshold[proposal_plus_temperature_consistency],paper[ramirez_mean_margin],ours vs paper rule,accuracy,all,2.9880000000000004,1.6099999999999997,4.484099999999999,0.0
+threshold[proposal_plus_temperature_consistency],paper[ramirez_mean_margin],ours vs paper rule,reward,all,-6.499569550007574,-7.804919478430778,-5.132687163590611,1.0
+threshold[proposal_plus_temperature_consistency],paper[ramirez_mean_margin],ours vs paper rule,accuracy,cycle_up,3.19,1.71,4.780249999999995,0.0
+threshold[proposal_plus_temperature_consistency],paper[ramirez_mean_margin],ours vs paper rule,accuracy,cycle_down,2.84,1.49,4.32,0.0
+threshold[proposal_plus_temperature_consistency],paper[ramirez_mean_margin],ours vs paper rule,accuracy,tight_then_loose,3.8600000000000003,2.029750000000002,5.779999999999999,0.0
+threshold[proposal_plus_temperature_consistency],paper[ramirez_mean_margin],ours vs paper rule,accuracy,loose_then_tight,2.01,0.7297500000000021,3.37,0.0008
+threshold[proposal_plus_temperature_consistency],paper[ramirez_mean_margin],ours vs paper rule,accuracy,random,3.04,1.66,4.539999999999999,0.0
+threshold[proposal_v1],paper[yue2024_consistency],ours vs paper rule,accuracy,all,-2.2060000000000004,-3.5620000000000007,-0.9319500000000006,0.9999
+threshold[proposal_v1],paper[yue2024_consistency],ours vs paper rule,reward,all,6.639948058360977,5.333708924020861,7.856854564588928,0.0
+threshold[proposal_v1],paper[yue2024_consistency],ours vs paper rule,accuracy,cycle_up,-2.42,-3.8600000000000003,-1.06,0.9999
+threshold[proposal_v1],paper[yue2024_consistency],ours vs paper rule,accuracy,cycle_down,-1.9799999999999998,-3.3000000000000003,-0.76,0.9996
+threshold[proposal_v1],paper[yue2024_consistency],ours vs paper rule,accuracy,tight_then_loose,-3.19,-4.859999999999999,-1.6099999999999997,1.0
+threshold[proposal_v1],paper[yue2024_consistency],ours vs paper rule,accuracy,loose_then_tight,-1.2100000000000002,-2.55,0.06999999999999988,0.9676
+threshold[proposal_v1],paper[yue2024_consistency],ours vs paper rule,accuracy,random,-2.23,-3.62,-0.9399999999999998,0.9999
+threshold[combo_free],paper[yue2024_consistency],ours vs paper rule,accuracy,all,-2.468,-3.9100499999999996,-1.1499500000000007,1.0
+threshold[combo_free],paper[yue2024_consistency],ours vs paper rule,reward,all,6.368127282742924,5.046355218079379,7.606565625540373,0.0
+threshold[combo_free],paper[yue2024_consistency],ours vs paper rule,accuracy,cycle_up,-2.7700000000000005,-4.29,-1.35,1.0
+threshold[combo_free],paper[yue2024_consistency],ours vs paper rule,accuracy,cycle_down,-2.27,-3.640000000000001,-1.0000000000000002,1.0
+threshold[combo_free],paper[yue2024_consistency],ours vs paper rule,accuracy,tight_then_loose,-3.04,-4.810249999999998,-1.36,1.0
+threshold[combo_free],paper[yue2024_consistency],ours vs paper rule,accuracy,loose_then_tight,-1.77,-3.1300000000000003,-0.5000000000000003,0.9983
+threshold[combo_free],paper[yue2024_consistency],ours vs paper rule,accuracy,random,-2.4899999999999998,-3.9599999999999995,-1.15,0.9999
+threshold[proposal_plus_consistency],paper[yue2024_consistency],ours vs paper rule,accuracy,all,0.43199999999999994,0.05799999999999991,0.8399999999999997,0.0103
+threshold[proposal_plus_consistency],paper[yue2024_consistency],ours vs paper rule,reward,all,-0.4043485840374666,-0.8275319283106717,0.0370719119163423,0.9636
+threshold[proposal_plus_consistency],paper[yue2024_consistency],ours vs paper rule,accuracy,cycle_up,0.38,0.029999999999999992,0.7499999999999998,0.0163
+threshold[proposal_plus_consistency],paper[yue2024_consistency],ours vs paper rule,accuracy,cycle_down,0.4,0.04,0.8699999999999999,0.0112
+threshold[proposal_plus_consistency],paper[yue2024_consistency],ours vs paper rule,accuracy,tight_then_loose,0.7799999999999999,0.23999999999999994,1.36,0.0011
+threshold[proposal_plus_consistency],paper[yue2024_consistency],ours vs paper rule,accuracy,loose_then_tight,0.15,-0.38999999999999996,0.7600000000000001,0.3422
+threshold[proposal_plus_consistency],paper[yue2024_consistency],ours vs paper rule,accuracy,random,0.4499999999999999,0.02999999999999998,0.8699999999999999,0.0188
+threshold[proposal_plus_temperature],paper[yue2024_consistency],ours vs paper rule,accuracy,all,-2.1420000000000003,-3.52,-0.8340000000000002,0.9995
+threshold[proposal_plus_temperature],paper[yue2024_consistency],ours vs paper rule,reward,all,6.726039685270825,5.408538691809757,7.980631264974282,0.0
+threshold[proposal_plus_temperature],paper[yue2024_consistency],ours vs paper rule,accuracy,cycle_up,-2.37,-3.829999999999999,-0.98,0.9998
+threshold[proposal_plus_temperature],paper[yue2024_consistency],ours vs paper rule,accuracy,cycle_down,-1.9599999999999995,-3.3099999999999996,-0.7099999999999997,0.9992
+threshold[proposal_plus_temperature],paper[yue2024_consistency],ours vs paper rule,accuracy,tight_then_loose,-3.01,-4.730249999999998,-1.29,0.9997
+threshold[proposal_plus_temperature],paper[yue2024_consistency],ours vs paper rule,accuracy,loose_then_tight,-1.1800000000000002,-2.53,0.10999999999999996,0.9613
+threshold[proposal_plus_temperature],paper[yue2024_consistency],ours vs paper rule,accuracy,random,-2.19,-3.6099999999999994,-0.8500000000000001,0.9996
+threshold[proposal_plus_temperature_consistency],paper[yue2024_consistency],ours vs paper rule,accuracy,all,0.5179999999999999,0.22599999999999995,0.8819999999999998,0.0
+threshold[proposal_plus_temperature_consistency],paper[yue2024_consistency],ours vs paper rule,reward,all,0.11733077958131205,-0.21957621234721825,0.5020651955402113,0.279
+threshold[proposal_plus_temperature_consistency],paper[yue2024_consistency],ours vs paper rule,accuracy,cycle_up,0.49,0.20999999999999994,0.8299999999999998,0.0
+threshold[proposal_plus_temperature_consistency],paper[yue2024_consistency],ours vs paper rule,accuracy,cycle_down,0.43,0.13000000000000003,0.8700000000000001,0.0
+threshold[proposal_plus_temperature_consistency],paper[yue2024_consistency],ours vs paper rule,accuracy,tight_then_loose,0.9199999999999999,0.43975000000000214,1.48,0.0
+threshold[proposal_plus_temperature_consistency],paper[yue2024_consistency],ours vs paper rule,accuracy,loose_then_tight,0.19,-0.030000000000000023,0.6,0.3721
+threshold[proposal_plus_temperature_consistency],paper[yue2024_consistency],ours vs paper rule,accuracy,random,0.5599999999999999,0.25000000000000006,0.9199999999999999,0.0
+linucb[combo_free],linucb[proposal_v1],better signals (LinUCB),accuracy,all,-0.142,-0.5200499999999995,0.234,0.7735
+linucb[combo_free],linucb[proposal_v1],better signals (LinUCB),reward,all,-0.4278706630631662,-0.7928171730954222,-0.07178800724233532,0.9909
+linucb[combo_free],linucb[proposal_v1],better signals (LinUCB),accuracy,cycle_up,-0.19999999999999996,-0.5599999999999999,0.16999999999999996,0.8607
+linucb[combo_free],linucb[proposal_v1],better signals (LinUCB),accuracy,cycle_down,-0.03999999999999988,-0.4699999999999999,0.4,0.5783
+linucb[combo_free],linucb[proposal_v1],better signals (LinUCB),accuracy,tight_then_loose,-0.17999999999999994,-0.6799999999999998,0.3200000000000001,0.7654
+linucb[combo_free],linucb[proposal_v1],better signals (LinUCB),accuracy,loose_then_tight,-0.15000000000000008,-0.6200000000000001,0.3699999999999999,0.7404
+linucb[combo_free],linucb[proposal_v1],better signals (LinUCB),accuracy,random,-0.13999999999999996,-0.6,0.31000000000000016,0.7219
+threshold[combo_free],threshold[proposal_v1],better signals (threshold),accuracy,all,-0.26199999999999996,-0.9439999999999998,0.396,0.776
+threshold[combo_free],threshold[proposal_v1],better signals (threshold),reward,all,-0.27182077561805335,-0.910653810224293,0.3508110572669641,0.8023
+threshold[combo_free],threshold[proposal_v1],better signals (threshold),accuracy,cycle_up,-0.35,-1.0399999999999998,0.27999999999999997,0.8497
+threshold[combo_free],threshold[proposal_v1],better signals (threshold),accuracy,cycle_down,-0.2900000000000001,-1.05,0.4499999999999999,0.7822
+threshold[combo_free],threshold[proposal_v1],better signals (threshold),accuracy,tight_then_loose,0.1499999999999999,-0.6399999999999999,0.9699999999999999,0.3626
+threshold[combo_free],threshold[proposal_v1],better signals (threshold),accuracy,loose_then_tight,-0.5600000000000002,-1.51,0.30999999999999994,0.89
+threshold[combo_free],threshold[proposal_v1],better signals (threshold),accuracy,random,-0.2600000000000002,-0.9800000000000001,0.42999999999999994,0.7672
+linucb[proposal_plus_consistency],linucb[proposal_v1],better signals (LinUCB),accuracy,all,2.7819999999999996,1.1640000000000001,4.478,0.0001
+linucb[proposal_plus_consistency],linucb[proposal_v1],better signals (LinUCB),reward,all,-5.487999030325031,-7.05928235765451,-3.855470173921953,1.0
+linucb[proposal_plus_consistency],linucb[proposal_v1],better signals (LinUCB),accuracy,cycle_up,3.02,1.3697500000000018,4.760000000000001,0.0
+linucb[proposal_plus_consistency],linucb[proposal_v1],better signals (LinUCB),accuracy,cycle_down,2.5700000000000003,0.9400000000000001,4.270249999999996,0.0004
+linucb[proposal_plus_consistency],linucb[proposal_v1],better signals (LinUCB),accuracy,tight_then_loose,3.7700000000000005,1.8900000000000001,5.75,0.0
+linucb[proposal_plus_consistency],linucb[proposal_v1],better signals (LinUCB),accuracy,loose_then_tight,1.73,0.10000000000000002,3.4099999999999997,0.0192
+linucb[proposal_plus_consistency],linucb[proposal_v1],better signals (LinUCB),accuracy,random,2.82,1.22,4.52,0.0001
+threshold[proposal_plus_consistency],threshold[proposal_v1],better signals (threshold),accuracy,all,2.6380000000000003,1.414,3.9539999999999993,0.0
+threshold[proposal_plus_consistency],threshold[proposal_v1],better signals (threshold),reward,all,-7.044296642398444,-8.188739861655543,-5.8113934280087465,1.0
+threshold[proposal_plus_consistency],threshold[proposal_v1],better signals (threshold),accuracy,cycle_up,2.8,1.49,4.200249999999996,0.0
+threshold[proposal_plus_consistency],threshold[proposal_v1],better signals (threshold),accuracy,cycle_down,2.38,1.22,3.64,0.0
+threshold[proposal_plus_consistency],threshold[proposal_v1],better signals (threshold),accuracy,tight_then_loose,3.9700000000000006,2.34,5.71,0.0
+threshold[proposal_plus_consistency],threshold[proposal_v1],better signals (threshold),accuracy,loose_then_tight,1.36,0.16000000000000014,2.6102499999999966,0.012
+threshold[proposal_plus_consistency],threshold[proposal_v1],better signals (threshold),accuracy,random,2.68,1.43,4.029999999999999,0.0
+linucb[proposal_plus_temperature],linucb[proposal_v1],better signals (LinUCB),accuracy,all,-0.03800000000000001,-0.396,0.314,0.5876
+linucb[proposal_plus_temperature],linucb[proposal_v1],better signals (LinUCB),reward,all,0.000585895221923316,-0.3441644034042502,0.3376180628326448,0.4975
+linucb[proposal_plus_temperature],linucb[proposal_v1],better signals (LinUCB),accuracy,cycle_up,-0.019999999999999973,-0.37999999999999995,0.3200000000000001,0.5378
+linucb[proposal_plus_temperature],linucb[proposal_v1],better signals (LinUCB),accuracy,cycle_down,0.060000000000000026,-0.34,0.4899999999999999,0.4004
+linucb[proposal_plus_temperature],linucb[proposal_v1],better signals (LinUCB),accuracy,tight_then_loose,0.030000000000000002,-0.4199999999999999,0.48,0.4553
+linucb[proposal_plus_temperature],linucb[proposal_v1],better signals (LinUCB),accuracy,loose_then_tight,-0.17999999999999997,-0.65,0.27000000000000013,0.7741
+linucb[proposal_plus_temperature],linucb[proposal_v1],better signals (LinUCB),accuracy,random,-0.08,-0.5100000000000001,0.35000000000000003,0.6461
+threshold[proposal_plus_temperature],threshold[proposal_v1],better signals (threshold),accuracy,all,0.06399999999999995,-0.22600000000000006,0.37399999999999994,0.3442
+threshold[proposal_plus_temperature],threshold[proposal_v1],better signals (threshold),reward,all,0.086091626909848,-0.2049911149500897,0.4033092281373158,0.2942
+threshold[proposal_plus_temperature],threshold[proposal_v1],better signals (threshold),accuracy,cycle_up,0.05000000000000003,-0.3,0.42000000000000004,0.386
+threshold[proposal_plus_temperature],threshold[proposal_v1],better signals (threshold),accuracy,cycle_down,0.020000000000000018,-0.2699999999999999,0.3399999999999999,0.4641
+threshold[proposal_plus_temperature],threshold[proposal_v1],better signals (threshold),accuracy,tight_then_loose,0.17999999999999994,-0.38,0.7699999999999999,0.2705
+threshold[proposal_plus_temperature],threshold[proposal_v1],better signals (threshold),accuracy,loose_then_tight,0.02999999999999998,-0.10000000000000002,0.2,0.4051
+threshold[proposal_plus_temperature],threshold[proposal_v1],better signals (threshold),accuracy,random,0.040000000000000036,-0.29,0.3600000000000001,0.391
+linucb[proposal_plus_temperature_consistency],linucb[proposal_v1],better signals (LinUCB),accuracy,all,2.752,1.4800000000000002,4.13205,0.0
+linucb[proposal_plus_temperature_consistency],linucb[proposal_v1],better signals (LinUCB),reward,all,-7.305078401381097,-8.497000237969521,-6.0305467248555695,1.0
+linucb[proposal_plus_temperature_consistency],linucb[proposal_v1],better signals (LinUCB),accuracy,cycle_up,2.86,1.52,4.319999999999999,0.0
+linucb[proposal_plus_temperature_consistency],linucb[proposal_v1],better signals (LinUCB),accuracy,cycle_down,2.7199999999999998,1.4799999999999998,4.070249999999996,0.0
+linucb[proposal_plus_temperature_consistency],linucb[proposal_v1],better signals (LinUCB),accuracy,tight_then_loose,3.49,1.86,5.209999999999999,0.0
+linucb[proposal_plus_temperature_consistency],linucb[proposal_v1],better signals (LinUCB),accuracy,loose_then_tight,1.95,0.8100000000000002,3.19,0.0001
+linucb[proposal_plus_temperature_consistency],linucb[proposal_v1],better signals (LinUCB),accuracy,random,2.7399999999999998,1.49,4.1000000000000005,0.0
+threshold[proposal_plus_temperature_consistency],threshold[proposal_v1],better signals (threshold),accuracy,all,2.724,1.4819500000000003,4.096,0.0
+threshold[proposal_plus_temperature_consistency],threshold[proposal_v1],better signals (threshold),reward,all,-6.522617278779666,-7.696981665629789,-5.261437595922093,1.0
+threshold[proposal_plus_temperature_consistency],threshold[proposal_v1],better signals (threshold),accuracy,cycle_up,2.9099999999999997,1.5699999999999998,4.36,0.0
+threshold[proposal_plus_temperature_consistency],threshold[proposal_v1],better signals (threshold),accuracy,cycle_down,2.4099999999999997,1.22,3.7099999999999995,0.0
+threshold[proposal_plus_temperature_consistency],threshold[proposal_v1],better signals (threshold),accuracy,tight_then_loose,4.109999999999999,2.46,5.88,0.0
+threshold[proposal_plus_temperature_consistency],threshold[proposal_v1],better signals (threshold),accuracy,loose_then_tight,1.4000000000000001,0.18,2.69,0.0114
+threshold[proposal_plus_temperature_consistency],threshold[proposal_v1],better signals (threshold),accuracy,random,2.7899999999999996,1.52,4.18,0.0

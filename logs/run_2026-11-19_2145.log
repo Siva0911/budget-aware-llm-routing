@@ -1,0 +1,3192 @@
+== COMP 594 run, Thu Nov 19 21:45:45 2026, stage val
+$ python -m pytest -q tests
+.....................                                                    [100%]
+21 passed in 38.80s
+== 1. Model answers, extra signals and sampled answers
+GPU: Quadro RTX 6000, 23 GB
+$ python scripts/generate.py --role small --split val --batch-size 8
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/311 [00:00<00:20, 15.39it/s]
+Loading weights:  26%|██▌       | 81/311 [00:00<00:00, 418.72it/s]
+Loading weights:  53%|█████▎    | 166/311 [00:00<00:00, 600.62it/s]
+Loading weights:  80%|███████▉  | 248/311 [00:00<00:00, 672.98it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 612.04it/s]
+[small/val] 8/500 (29.4s)
+[small/val] 16/500 (28.7s)
+[small/val] 24/500 (93.3s)
+[small/val] 32/500 (42.9s)
+[small/val] 40/500 (25.9s)
+[small/val] 48/500 (37.1s)
+[small/val] 56/500 (31.8s)
+[small/val] 64/500 (24.9s)
+[small/val] 72/500 (49.0s)
+[small/val] 80/500 (31.8s)
+[small/val] 88/500 (35.8s)
+[small/val] 96/500 (79.0s)
+[small/val] 104/500 (46.6s)
+[small/val] 112/500 (41.8s)
+[small/val] 120/500 (29.4s)
+[small/val] 128/500 (25.7s)
+[small/val] 136/500 (33.6s)
+[small/val] 144/500 (30.2s)
+[small/val] 152/500 (28.7s)
+[small/val] 160/500 (53.7s)
+[small/val] 168/500 (38.1s)
+[small/val] 176/500 (30.0s)
+[small/val] 184/500 (59.0s)
+[small/val] 192/500 (32.2s)
+[small/val] 200/500 (22.9s)
+[small/val] 208/500 (35.6s)
+[small/val] 216/500 (28.9s)
+[small/val] 224/500 (37.7s)
+[small/val] 232/500 (54.5s)
+[small/val] 240/500 (84.1s)
+[small/val] 248/500 (41.5s)
+[small/val] 256/500 (31.2s)
+[small/val] 264/500 (40.9s)
+[small/val] 272/500 (73.1s)
+[small/val] 280/500 (55.2s)
+[small/val] 288/500 (32.1s)
+[small/val] 296/500 (28.1s)
+[small/val] 304/500 (27.1s)
+[small/val] 312/500 (44.9s)
+[small/val] 320/500 (50.9s)
+[small/val] 328/500 (26.1s)
+[small/val] 336/500 (30.6s)
+[small/val] 344/500 (29.3s)
+[small/val] 352/500 (33.4s)
+[small/val] 360/500 (92.8s)
+[small/val] 368/500 (41.1s)
+[small/val] 376/500 (77.9s)
+[small/val] 384/500 (29.6s)
+[small/val] 392/500 (28.7s)
+[small/val] 400/500 (47.1s)
+[small/val] 408/500 (28.6s)
+[small/val] 416/500 (31.2s)
+[small/val] 424/500 (36.2s)
+[small/val] 432/500 (39.3s)
+[small/val] 440/500 (36.4s)
+[small/val] 448/500 (31.7s)
+[small/val] 456/500 (33.1s)
+[small/val] 464/500 (25.0s)
+[small/val] 472/500 (42.2s)
+[small/val] 480/500 (32.1s)
+[small/val] 488/500 (54.8s)
+[small/val] 496/500 (36.5s)
+[small/val] 500/500 (19.9s)
+$ python scripts/generate.py --role large --split val --batch-size 8
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/399 [00:00<00:50,  7.80it/s]
+Loading weights:   1%|          | 2/399 [00:00<00:59,  6.66it/s]
+Loading weights:   5%|▌         | 21/399 [00:00<00:05, 71.54it/s]
+Loading weights:  10%|▉         | 39/399 [00:00<00:03, 107.72it/s]
+Loading weights:  15%|█▌        | 61/399 [00:00<00:02, 140.44it/s]
+Loading weights:  21%|██        | 83/399 [00:00<00:01, 163.45it/s]
+Loading weights:  26%|██▋       | 105/399 [00:00<00:01, 179.15it/s]
+Loading weights:  32%|███▏      | 127/399 [00:00<00:01, 188.31it/s]
+Loading weights:  37%|███▋      | 149/399 [00:01<00:01, 195.63it/s]
+Loading weights:  43%|████▎     | 171/399 [00:01<00:01, 198.98it/s]
+Loading weights:  48%|████▊     | 193/399 [00:01<00:01, 200.11it/s]
+Loading weights:  54%|█████▍    | 215/399 [00:01<00:00, 202.45it/s]
+Loading weights:  59%|█████▉    | 237/399 [00:01<00:00, 206.56it/s]
+Loading weights:  65%|██████▍   | 259/399 [00:01<00:00, 205.17it/s]
+Loading weights:  70%|███████   | 280/399 [00:01<00:00, 204.74it/s]
+Loading weights:  76%|███████▌  | 303/399 [00:01<00:00, 205.53it/s]
+Loading weights:  81%|████████▏ | 325/399 [00:01<00:00, 208.17it/s]
+Loading weights:  87%|████████▋ | 347/399 [00:01<00:00, 210.47it/s]
+Loading weights:  92%|█████████▏| 369/399 [00:02<00:00, 210.45it/s]
+Loading weights:  98%|█████████▊| 391/399 [00:02<00:00, 209.61it/s]
+Loading weights: 100%|██████████| 399/399 [00:02<00:00, 181.89it/s]
+[large/val] 8/500 (102.1s)
+[large/val] 16/500 (83.9s)
+[large/val] 24/500 (90.1s)
+[W1119 22:39:20.969909036 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 102760448 bytes (free: 114491392, total: 25180635136).
+[W1119 22:40:30.793023036 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 136314880 bytes (free: 131268608, total: 25180635136).
+[large/val] 32/500 (260.5s)
+[large/val] 40/500 (82.8s)
+[large/val] 48/500 (109.8s)
+[large/val] 56/500 (91.2s)
+[large/val] 64/500 (109.0s)
+[large/val] 72/500 (132.5s)
+[large/val] 80/500 (107.3s)
+[large/val] 88/500 (119.9s)
+[large/val] 96/500 (203.1s)
+[large/val] 104/500 (116.9s)
+[large/val] 112/500 (97.0s)
+[large/val] 120/500 (110.7s)
+[large/val] 128/500 (78.5s)
+[large/val] 136/500 (92.8s)
+[large/val] 144/500 (91.8s)
+[large/val] 152/500 (95.7s)
+[large/val] 160/500 (137.5s)
+[large/val] 168/500 (82.4s)
+[large/val] 176/500 (83.7s)
+[large/val] 184/500 (130.6s)
+[large/val] 192/500 (97.2s)
+[large/val] 200/500 (89.0s)
+[large/val] 208/500 (111.6s)
+[large/val] 216/500 (74.6s)
+[large/val] 224/500 (99.5s)
+[large/val] 232/500 (149.7s)
+[large/val] 240/500 (260.0s)
+[large/val] 248/500 (118.9s)
+[large/val] 256/500 (102.3s)
+[large/val] 264/500 (88.7s)
+[large/val] 272/500 (89.1s)
+[large/val] 280/500 (107.3s)
+[large/val] 288/500 (262.5s)
+[large/val] 296/500 (80.3s)
+[large/val] 304/500 (90.8s)
+[large/val] 312/500 (121.0s)
+[large/val] 320/500 (129.7s)
+[large/val] 328/500 (126.0s)
+[large/val] 336/500 (92.7s)
+[large/val] 344/500 (66.3s)
+[large/val] 352/500 (89.8s)
+[large/val] 360/500 (258.9s)
+[large/val] 368/500 (99.3s)
+[large/val] 376/500 (121.7s)
+[large/val] 384/500 (84.8s)
+[large/val] 392/500 (73.8s)
+[large/val] 400/500 (87.6s)
+[large/val] 408/500 (88.0s)
+[large/val] 416/500 (65.9s)
+[large/val] 424/500 (103.6s)
+[large/val] 432/500 (77.9s)
+[large/val] 440/500 (120.5s)
+[large/val] 448/500 (87.5s)
+[large/val] 456/500 (89.4s)
+[large/val] 464/500 (82.6s)
+[large/val] 472/500 (97.3s)
+[large/val] 480/500 (99.5s)
+[large/val] 488/500 (111.8s)
+[large/val] 496/500 (100.7s)
+[large/val] 500/500 (69.3s)
+$ python scripts/extra_signals.py --split val
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/311 [00:00<00:40,  7.70it/s]
+Loading weights:  27%|██▋       | 83/311 [00:00<00:00, 426.27it/s]
+Loading weights:  54%|█████▎    | 167/311 [00:00<00:00, 600.67it/s]
+Loading weights:  79%|███████▉  | 247/311 [00:00<00:00, 673.27it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 611.05it/s]
+[signals/val] 25/500
+[signals/val] 50/500
+[signals/val] 75/500
+[signals/val] 100/500
+[signals/val] 125/500
+[signals/val] 150/500
+[signals/val] 175/500
+[signals/val] 200/500
+[signals/val] 225/500
+[signals/val] 250/500
+[signals/val] 275/500
+[signals/val] 300/500
+[signals/val] 325/500
+[signals/val] 350/500
+[signals/val] 375/500
+[signals/val] 400/500
+[signals/val] 425/500
+[signals/val] 450/500
+[signals/val] 475/500
+[signals/val] 500/500
+$ python scripts/consistency.py --split val --samples 5 --batch-size 8
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/311 [00:00<00:20, 15.32it/s]
+Loading weights:  26%|██▌       | 80/311 [00:00<00:00, 412.51it/s]
+Loading weights:  53%|█████▎    | 164/311 [00:00<00:00, 592.71it/s]
+Loading weights:  79%|███████▉  | 247/311 [00:00<00:00, 675.56it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 607.51it/s]
+[consistency/val] 8/500
+[consistency/val] 16/500
+[consistency/val] 24/500
+[consistency/val] 32/500
+[consistency/val] 40/500
+[consistency/val] 48/500
+[consistency/val] 56/500
+[consistency/val] 64/500
+[consistency/val] 72/500
+[consistency/val] 80/500
+[consistency/val] 88/500
+[consistency/val] 96/500
+[consistency/val] 104/500
+[consistency/val] 112/500
+[consistency/val] 120/500
+[consistency/val] 128/500
+[consistency/val] 136/500
+[consistency/val] 144/500
+[consistency/val] 152/500
+[consistency/val] 160/500
+[consistency/val] 168/500
+[consistency/val] 176/500
+[consistency/val] 184/500
+[consistency/val] 192/500
+[consistency/val] 200/500
+[consistency/val] 208/500
+[consistency/val] 216/500
+[consistency/val] 224/500
+[consistency/val] 232/500
+[consistency/val] 240/500
+[consistency/val] 248/500
+[consistency/val] 256/500
+[consistency/val] 264/500
+[consistency/val] 272/500
+[consistency/val] 280/500
+[consistency/val] 288/500
+[consistency/val] 296/500
+[consistency/val] 304/500
+[consistency/val] 312/500
+[consistency/val] 320/500
+[consistency/val] 328/500
+[consistency/val] 336/500
+[consistency/val] 344/500
+[consistency/val] 352/500
+[consistency/val] 360/500
+[consistency/val] 368/500
+[consistency/val] 376/500
+[consistency/val] 384/500
+[consistency/val] 392/500
+[consistency/val] 400/500
+[consistency/val] 408/500
+[consistency/val] 416/500
+[consistency/val] 424/500
+[consistency/val] 432/500
+[consistency/val] 440/500
+[consistency/val] 448/500
+[consistency/val] 456/500
+[consistency/val] 464/500
+[consistency/val] 472/500
+[consistency/val] 480/500
+[consistency/val] 488/500
+[consistency/val] 496/500
+[consistency/val] 500/500
+$ python scripts/temperature_signals.py --split val --batch-size 8
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/311 [00:00<00:17, 17.93it/s]
+Loading weights:  26%|██▋       | 82/311 [00:00<00:00, 450.88it/s]
+Loading weights:  54%|█████▍    | 169/311 [00:00<00:00, 632.72it/s]
+Loading weights:  81%|████████  | 251/311 [00:00<00:00, 704.05it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 641.07it/s]
+[temperature/val] 8/500
+[temperature/val] 16/500
+[temperature/val] 24/500
+[temperature/val] 32/500
+[temperature/val] 40/500
+[temperature/val] 48/500
+[temperature/val] 56/500
+[temperature/val] 64/500
+[temperature/val] 72/500
+[temperature/val] 80/500
+[temperature/val] 88/500
+[temperature/val] 96/500
+[temperature/val] 104/500
+[temperature/val] 112/500
+[temperature/val] 120/500
+[temperature/val] 128/500
+[temperature/val] 136/500
+[temperature/val] 144/500
+[temperature/val] 152/500
+[temperature/val] 160/500
+[temperature/val] 168/500
+[temperature/val] 176/500
+[temperature/val] 184/500
+[temperature/val] 192/500
+[temperature/val] 200/500
+[temperature/val] 208/500
+[temperature/val] 216/500
+[temperature/val] 224/500
+[temperature/val] 232/500
+[temperature/val] 240/500
+[temperature/val] 248/500
+[temperature/val] 256/500
+[temperature/val] 264/500
+[temperature/val] 272/500
+[temperature/val] 280/500
+[temperature/val] 288/500
+[temperature/val] 296/500
+[temperature/val] 304/500
+[temperature/val] 312/500
+[temperature/val] 320/500
+[temperature/val] 328/500
+[temperature/val] 336/500
+[temperature/val] 344/500
+[temperature/val] 352/500
+[temperature/val] 360/500
+[temperature/val] 368/500
+[temperature/val] 376/500
+[temperature/val] 384/500
+[temperature/val] 392/500
+[temperature/val] 400/500
+[temperature/val] 408/500
+[temperature/val] 416/500
+[temperature/val] 424/500
+[temperature/val] 432/500
+[temperature/val] 440/500
+[temperature/val] 448/500
+[temperature/val] 456/500
+[temperature/val] 464/500
+[temperature/val] 472/500
+[temperature/val] 480/500
+[temperature/val] 488/500
+[temperature/val] 496/500
+[temperature/val] 500/500
+$ python scripts/generate.py --role small --split train --batch-size 8
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/311 [00:00<00:19, 15.71it/s]
+Loading weights:  26%|██▌       | 81/311 [00:00<00:00, 421.21it/s]
+Loading weights:  54%|█████▍    | 169/311 [00:00<00:00, 617.02it/s]
+Loading weights:  83%|████████▎ | 257/311 [00:00<00:00, 714.89it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 629.91it/s]
+[small/train] 8/1500 (28.2s)
+[small/train] 16/1500 (46.8s)
+[small/train] 24/1500 (35.1s)
+[small/train] 32/1500 (94.8s)
+[small/train] 40/1500 (23.1s)
+[small/train] 48/1500 (27.6s)
+[small/train] 56/1500 (40.8s)
+[small/train] 64/1500 (35.3s)
+[small/train] 72/1500 (28.2s)
+[small/train] 80/1500 (94.2s)
+[small/train] 88/1500 (34.1s)
+[small/train] 96/1500 (37.1s)
+[small/train] 104/1500 (54.3s)
+[small/train] 112/1500 (71.4s)
+[small/train] 120/1500 (23.3s)
+[small/train] 128/1500 (35.5s)
+[small/train] 136/1500 (49.2s)
+[small/train] 144/1500 (67.5s)
+[small/train] 152/1500 (28.5s)
+[small/train] 160/1500 (42.5s)
+[small/train] 168/1500 (32.4s)
+[small/train] 176/1500 (36.9s)
+[small/train] 184/1500 (32.9s)
+[small/train] 192/1500 (29.3s)
+[small/train] 200/1500 (44.7s)
+[small/train] 208/1500 (29.6s)
+[small/train] 216/1500 (39.0s)
+[small/train] 224/1500 (37.1s)
+[small/train] 232/1500 (36.1s)
+[small/train] 240/1500 (35.1s)
+[small/train] 248/1500 (33.9s)
+[small/train] 256/1500 (37.1s)
+[small/train] 264/1500 (47.2s)
+[small/train] 272/1500 (29.7s)
+[small/train] 280/1500 (36.4s)
+[small/train] 288/1500 (28.7s)
+[small/train] 296/1500 (39.1s)
+[small/train] 304/1500 (43.0s)
+[small/train] 312/1500 (27.4s)
+[small/train] 320/1500 (33.2s)
+[small/train] 328/1500 (23.0s)
+[small/train] 336/1500 (94.6s)
+[small/train] 344/1500 (29.4s)
+[small/train] 352/1500 (31.4s)
+[small/train] 360/1500 (38.1s)
+[small/train] 368/1500 (36.9s)
+[small/train] 376/1500 (38.9s)
+[small/train] 384/1500 (30.2s)
+[small/train] 392/1500 (24.9s)
+[small/train] 400/1500 (42.2s)
+[small/train] 408/1500 (29.1s)
+[small/train] 416/1500 (37.2s)
+[small/train] 424/1500 (43.3s)
+[small/train] 432/1500 (23.0s)
+[small/train] 440/1500 (35.3s)
+[small/train] 448/1500 (31.8s)
+[small/train] 456/1500 (94.4s)
+[small/train] 464/1500 (37.1s)
+[small/train] 472/1500 (28.4s)
+[small/train] 480/1500 (36.5s)
+[small/train] 488/1500 (70.0s)
+[small/train] 496/1500 (35.1s)
+[small/train] 504/1500 (30.6s)
+[small/train] 512/1500 (52.1s)
+[small/train] 520/1500 (91.5s)
+[small/train] 528/1500 (25.4s)
+[small/train] 536/1500 (41.2s)
+[small/train] 544/1500 (45.4s)
+[small/train] 552/1500 (29.8s)
+[small/train] 560/1500 (39.9s)
+[small/train] 568/1500 (47.4s)
+[small/train] 576/1500 (31.6s)
+[small/train] 584/1500 (30.5s)
+[small/train] 592/1500 (27.8s)
+[small/train] 600/1500 (29.2s)
+[small/train] 608/1500 (29.8s)
+[small/train] 616/1500 (30.1s)
+[small/train] 624/1500 (31.8s)
+[small/train] 632/1500 (35.0s)
+[small/train] 640/1500 (26.9s)
+[small/train] 648/1500 (22.8s)
+[small/train] 656/1500 (36.6s)
+[small/train] 664/1500 (29.6s)
+[small/train] 672/1500 (34.5s)
+[small/train] 680/1500 (43.0s)
+[small/train] 688/1500 (37.7s)
+[small/train] 696/1500 (53.6s)
+[small/train] 704/1500 (34.2s)
+[small/train] 712/1500 (28.5s)
+[small/train] 720/1500 (21.9s)
+[small/train] 728/1500 (45.0s)
+[small/train] 736/1500 (37.8s)
+[small/train] 744/1500 (39.8s)
+[small/train] 752/1500 (48.0s)
+[small/train] 760/1500 (25.3s)
+[small/train] 768/1500 (38.4s)
+[small/train] 776/1500 (60.1s)
+[small/train] 784/1500 (29.0s)
+[small/train] 792/1500 (29.7s)
+[small/train] 800/1500 (29.8s)
+[small/train] 808/1500 (94.3s)
+[small/train] 816/1500 (33.6s)
+[small/train] 824/1500 (26.6s)
+[small/train] 832/1500 (37.4s)
+[small/train] 840/1500 (65.6s)
+[small/train] 848/1500 (44.8s)
+[small/train] 856/1500 (33.9s)
+[small/train] 864/1500 (30.5s)
+[small/train] 872/1500 (31.7s)
+[small/train] 880/1500 (38.7s)
+[small/train] 888/1500 (40.7s)
+[small/train] 896/1500 (28.9s)
+[small/train] 904/1500 (33.6s)
+[small/train] 912/1500 (47.3s)
+[small/train] 920/1500 (44.2s)
+[small/train] 928/1500 (34.8s)
+[small/train] 936/1500 (32.3s)
+[small/train] 944/1500 (34.5s)
+[small/train] 952/1500 (29.7s)
+[small/train] 960/1500 (32.9s)
+[small/train] 968/1500 (35.2s)
+[small/train] 976/1500 (30.1s)
+[small/train] 984/1500 (23.6s)
+[small/train] 992/1500 (35.7s)
+[small/train] 1000/1500 (48.7s)
+[small/train] 1008/1500 (47.8s)
+[small/train] 1016/1500 (40.6s)
+[small/train] 1024/1500 (55.8s)
+[small/train] 1032/1500 (52.1s)
+[small/train] 1040/1500 (48.1s)
+[small/train] 1048/1500 (28.7s)
+[small/train] 1056/1500 (30.7s)
+[small/train] 1064/1500 (29.1s)
+[small/train] 1072/1500 (45.2s)
+[small/train] 1080/1500 (94.6s)
+[small/train] 1088/1500 (28.0s)
+[small/train] 1096/1500 (32.1s)
+[small/train] 1104/1500 (28.4s)
+[small/train] 1112/1500 (47.4s)
+[small/train] 1120/1500 (31.4s)
+[small/train] 1128/1500 (25.5s)
+[small/train] 1136/1500 (33.3s)
+[small/train] 1144/1500 (32.0s)
+[small/train] 1152/1500 (34.7s)
+[small/train] 1160/1500 (41.3s)
+[small/train] 1168/1500 (24.9s)
+[small/train] 1176/1500 (55.1s)
+[small/train] 1184/1500 (25.3s)
+[small/train] 1192/1500 (37.6s)
+[small/train] 1200/1500 (64.4s)
+[small/train] 1208/1500 (33.9s)
+[small/train] 1216/1500 (28.1s)
+[small/train] 1224/1500 (47.6s)
+[small/train] 1232/1500 (36.3s)
+[small/train] 1240/1500 (30.3s)
+[small/train] 1248/1500 (50.4s)
+[small/train] 1256/1500 (46.0s)
+[small/train] 1264/1500 (34.9s)
+[small/train] 1272/1500 (28.4s)
+[small/train] 1280/1500 (38.0s)
+[small/train] 1288/1500 (30.8s)
+[small/train] 1296/1500 (39.2s)
+[small/train] 1304/1500 (41.7s)
+[small/train] 1312/1500 (82.3s)
+[small/train] 1320/1500 (43.8s)
+[small/train] 1328/1500 (66.3s)
+[small/train] 1336/1500 (30.3s)
+[small/train] 1344/1500 (28.9s)
+[small/train] 1352/1500 (94.0s)
+[small/train] 1360/1500 (19.0s)
+[small/train] 1368/1500 (95.2s)
+[small/train] 1376/1500 (28.5s)
+[small/train] 1384/1500 (71.2s)
+[small/train] 1392/1500 (35.1s)
+[small/train] 1400/1500 (32.9s)
+[small/train] 1408/1500 (29.5s)
+[small/train] 1416/1500 (36.3s)
+[small/train] 1424/1500 (35.9s)
+[small/train] 1432/1500 (48.8s)
+[small/train] 1440/1500 (49.2s)
+[small/train] 1448/1500 (33.9s)
+[small/train] 1456/1500 (48.8s)
+[small/train] 1464/1500 (37.8s)
+[small/train] 1472/1500 (30.7s)
+[small/train] 1480/1500 (39.2s)
+[small/train] 1488/1500 (29.9s)
+[small/train] 1496/1500 (39.4s)
+[small/train] 1500/1500 (22.3s)
+$ python scripts/generate.py --role large --split train --batch-size 8
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/399 [00:00<00:48,  8.13it/s]
+Loading weights:   1%|          | 2/399 [00:00<00:56,  7.00it/s]
+Loading weights:   5%|▌         | 21/399 [00:00<00:05, 71.84it/s]
+Loading weights:  11%|█         | 43/399 [00:00<00:02, 121.21it/s]
+Loading weights:  16%|█▋        | 65/399 [00:00<00:02, 151.73it/s]
+Loading weights:  22%|██▏       | 87/399 [00:00<00:01, 171.30it/s]
+Loading weights:  27%|██▋       | 108/399 [00:00<00:01, 182.92it/s]
+Loading weights:  32%|███▏      | 127/399 [00:00<00:01, 183.59it/s]
+Loading weights:  37%|███▋      | 149/399 [00:01<00:01, 193.22it/s]
+Loading weights:  43%|████▎     | 171/399 [00:01<00:01, 200.10it/s]
+Loading weights:  48%|████▊     | 193/399 [00:01<00:01, 203.91it/s]
+Loading weights:  54%|█████▍    | 215/399 [00:01<00:00, 205.15it/s]
+Loading weights:  59%|█████▉    | 237/399 [00:01<00:00, 205.96it/s]
+Loading weights:  65%|██████▍   | 259/399 [00:01<00:00, 208.94it/s]
+Loading weights:  70%|███████   | 281/399 [00:01<00:00, 208.96it/s]
+Loading weights:  76%|███████▌  | 303/399 [00:01<00:00, 209.26it/s]
+Loading weights:  81%|████████▏ | 325/399 [00:01<00:00, 210.64it/s]
+Loading weights:  87%|████████▋ | 347/399 [00:01<00:00, 211.87it/s]
+Loading weights:  92%|█████████▏| 369/399 [00:02<00:00, 213.87it/s]
+Loading weights:  98%|█████████▊| 391/399 [00:02<00:00, 213.67it/s]
+Loading weights: 100%|██████████| 399/399 [00:02<00:00, 185.24it/s]
+[large/train] 8/1500 (80.2s)
+[large/train] 16/1500 (128.2s)
+[large/train] 24/1500 (65.8s)
+[large/train] 32/1500 (87.1s)
+[large/train] 40/1500 (74.6s)
+[large/train] 48/1500 (98.2s)
+[large/train] 56/1500 (108.8s)
+[large/train] 64/1500 (99.0s)
+[large/train] 72/1500 (75.8s)
+[large/train] 80/1500 (123.9s)
+[W1120 04:33:10.736876094 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 102760448 bytes (free: 41091072, total: 25180635136).
+[large/train] 88/1500 (153.6s)
+[large/train] 96/1500 (85.4s)
+[large/train] 104/1500 (138.9s)
+[large/train] 112/1500 (98.7s)
+[large/train] 120/1500 (80.7s)
+[large/train] 128/1500 (101.6s)
+[large/train] 136/1500 (107.4s)
+[large/train] 144/1500 (138.8s)
+[large/train] 152/1500 (74.8s)
+[large/train] 160/1500 (122.7s)
+[large/train] 168/1500 (112.6s)
+[large/train] 176/1500 (136.0s)
+[large/train] 184/1500 (151.8s)
+[large/train] 192/1500 (87.6s)
+[W1120 05:00:51.171158535 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 136314880 bytes (free: 89325568, total: 25180635136).
+[large/train] 200/1500 (262.5s)
+[large/train] 208/1500 (88.1s)
+[large/train] 216/1500 (123.9s)
+[large/train] 224/1500 (93.2s)
+[large/train] 232/1500 (101.7s)
+[large/train] 240/1500 (75.8s)
+[large/train] 248/1500 (103.1s)
+[large/train] 256/1500 (88.9s)
+[large/train] 264/1500 (96.9s)
+[large/train] 272/1500 (96.2s)
+[large/train] 280/1500 (89.3s)
+[large/train] 288/1500 (75.3s)
+[large/train] 296/1500 (89.9s)
+[large/train] 304/1500 (123.3s)
+[large/train] 312/1500 (90.4s)
+[large/train] 320/1500 (82.2s)
+[large/train] 328/1500 (75.7s)
+[large/train] 336/1500 (109.9s)
+[large/train] 344/1500 (81.8s)
+[large/train] 352/1500 (88.5s)
+[large/train] 360/1500 (79.5s)
+[large/train] 368/1500 (148.2s)
+[large/train] 376/1500 (112.7s)
+[large/train] 384/1500 (116.5s)
+[large/train] 392/1500 (80.9s)
+[large/train] 400/1500 (107.8s)
+[large/train] 408/1500 (115.9s)
+[large/train] 416/1500 (125.0s)
+[large/train] 424/1500 (98.4s)
+[large/train] 432/1500 (83.8s)
+[large/train] 440/1500 (75.1s)
+[large/train] 448/1500 (84.0s)
+[large/train] 456/1500 (105.2s)
+[large/train] 464/1500 (95.5s)
+[large/train] 472/1500 (91.7s)
+[large/train] 480/1500 (87.2s)
+[large/train] 488/1500 (134.1s)
+[large/train] 496/1500 (113.1s)
+[large/train] 504/1500 (70.3s)
+[large/train] 512/1500 (194.4s)
+[large/train] 520/1500 (130.2s)
+[large/train] 528/1500 (70.3s)
+[large/train] 536/1500 (95.8s)
+[large/train] 544/1500 (90.8s)
+[large/train] 552/1500 (60.2s)
+[large/train] 560/1500 (94.3s)
+[large/train] 568/1500 (109.8s)
+[large/train] 576/1500 (83.3s)
+[large/train] 584/1500 (96.7s)
+[large/train] 592/1500 (126.0s)
+[large/train] 600/1500 (68.3s)
+[large/train] 608/1500 (81.4s)
+[large/train] 616/1500 (108.5s)
+[large/train] 624/1500 (94.0s)
+[large/train] 632/1500 (70.2s)
+[large/train] 640/1500 (82.5s)
+[large/train] 648/1500 (64.4s)
+[large/train] 656/1500 (112.2s)
+[large/train] 664/1500 (81.3s)
+[large/train] 672/1500 (78.5s)
+[large/train] 680/1500 (99.7s)
+[large/train] 688/1500 (82.8s)
+[large/train] 696/1500 (120.7s)
+[large/train] 704/1500 (107.9s)
+[large/train] 712/1500 (103.8s)
+[large/train] 720/1500 (101.7s)
+[large/train] 728/1500 (94.1s)
+[large/train] 736/1500 (86.6s)
+[large/train] 744/1500 (101.4s)
+[large/train] 752/1500 (91.1s)
+[large/train] 760/1500 (92.0s)
+[large/train] 768/1500 (74.6s)
+[large/train] 776/1500 (73.4s)
+[large/train] 784/1500 (116.8s)
+[large/train] 792/1500 (85.6s)
+[large/train] 800/1500 (99.0s)
+[large/train] 808/1500 (86.4s)
+[large/train] 816/1500 (74.5s)
+[large/train] 824/1500 (99.4s)
+[large/train] 832/1500 (91.6s)
+[large/train] 840/1500 (103.8s)
+[large/train] 848/1500 (94.4s)
+[large/train] 856/1500 (83.8s)
+[large/train] 864/1500 (86.3s)
+[large/train] 872/1500 (67.3s)
+[large/train] 880/1500 (108.3s)
+[large/train] 888/1500 (102.2s)
+[large/train] 896/1500 (74.8s)
+[large/train] 904/1500 (77.9s)
+[large/train] 912/1500 (87.1s)
+[large/train] 920/1500 (111.6s)
+[large/train] 928/1500 (96.9s)
+[large/train] 936/1500 (81.8s)
+[large/train] 944/1500 (145.6s)
+[large/train] 952/1500 (78.6s)
+[large/train] 960/1500 (79.8s)
+[large/train] 968/1500 (82.7s)
+[large/train] 976/1500 (76.2s)
+[large/train] 984/1500 (76.3s)
+[large/train] 992/1500 (96.1s)
+[large/train] 1000/1500 (112.0s)
+[large/train] 1008/1500 (86.0s)
+[large/train] 1016/1500 (101.6s)
+[large/train] 1024/1500 (82.3s)
+[large/train] 1032/1500 (101.2s)
+[large/train] 1040/1500 (98.9s)
+[large/train] 1048/1500 (83.0s)
+[large/train] 1056/1500 (168.3s)
+[large/train] 1064/1500 (72.8s)
+[large/train] 1072/1500 (117.4s)
+[large/train] 1080/1500 (98.7s)
+[large/train] 1088/1500 (94.1s)
+[large/train] 1096/1500 (128.8s)
+[large/train] 1104/1500 (71.1s)
+[large/train] 1112/1500 (80.4s)
+[large/train] 1120/1500 (112.7s)
+[large/train] 1128/1500 (73.6s)
+[large/train] 1136/1500 (85.5s)
+[large/train] 1144/1500 (118.5s)
+[large/train] 1152/1500 (107.0s)
+[large/train] 1160/1500 (82.9s)
+[large/train] 1168/1500 (81.2s)
+[large/train] 1176/1500 (107.9s)
+[large/train] 1184/1500 (99.2s)
+[large/train] 1192/1500 (114.7s)
+[large/train] 1200/1500 (79.8s)
+[large/train] 1208/1500 (88.9s)
+[large/train] 1216/1500 (70.2s)
+[large/train] 1224/1500 (99.6s)
+[large/train] 1232/1500 (93.7s)
+[large/train] 1240/1500 (91.3s)
+[large/train] 1248/1500 (160.4s)
+[large/train] 1256/1500 (127.6s)
+[large/train] 1264/1500 (87.8s)
+[large/train] 1272/1500 (87.7s)
+[large/train] 1280/1500 (89.3s)
+[large/train] 1288/1500 (101.9s)
+[large/train] 1296/1500 (106.4s)
+[large/train] 1304/1500 (94.5s)
+[large/train] 1312/1500 (79.7s)
+[large/train] 1320/1500 (169.6s)
+[large/train] 1328/1500 (78.1s)
+[large/train] 1336/1500 (87.4s)
+[large/train] 1344/1500 (119.8s)
+[large/train] 1352/1500 (95.8s)
+[large/train] 1360/1500 (79.3s)
+[large/train] 1368/1500 (88.3s)
+[large/train] 1376/1500 (83.8s)
+[large/train] 1384/1500 (99.1s)
+[large/train] 1392/1500 (156.3s)
+[large/train] 1400/1500 (94.9s)
+[large/train] 1408/1500 (78.8s)
+[large/train] 1416/1500 (86.0s)
+[large/train] 1424/1500 (76.7s)
+[large/train] 1432/1500 (115.2s)
+[large/train] 1440/1500 (80.9s)
+[large/train] 1448/1500 (85.1s)
+[large/train] 1456/1500 (114.3s)
+[large/train] 1464/1500 (170.4s)
+[large/train] 1472/1500 (79.1s)
+[large/train] 1480/1500 (102.6s)
+[large/train] 1488/1500 (74.1s)
+[large/train] 1496/1500 (89.3s)
+[large/train] 1500/1500 (83.0s)
+$ python scripts/extra_signals.py --split train
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/311 [00:00<00:21, 14.64it/s]
+Loading weights:  26%|██▋       | 82/311 [00:00<00:00, 411.90it/s]
+Loading weights:  54%|█████▍    | 169/311 [00:00<00:00, 601.86it/s]
+Loading weights:  80%|███████▉  | 248/311 [00:00<00:00, 671.19it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 608.42it/s]
+[signals/train] 25/1500
+[signals/train] 50/1500
+[signals/train] 75/1500
+[signals/train] 100/1500
+[signals/train] 125/1500
+[signals/train] 150/1500
+[signals/train] 175/1500
+[signals/train] 200/1500
+[signals/train] 225/1500
+[signals/train] 250/1500
+[signals/train] 275/1500
+[signals/train] 300/1500
+[signals/train] 325/1500
+[signals/train] 350/1500
+[signals/train] 375/1500
+[signals/train] 400/1500
+[signals/train] 425/1500
+[signals/train] 450/1500
+[signals/train] 475/1500
+[signals/train] 500/1500
+[signals/train] 525/1500
+[signals/train] 550/1500
+[signals/train] 575/1500
+[signals/train] 600/1500
+[signals/train] 625/1500
+[signals/train] 650/1500
+[signals/train] 675/1500
+[signals/train] 700/1500
+[signals/train] 725/1500
+[signals/train] 750/1500
+[signals/train] 775/1500
+[signals/train] 800/1500
+[signals/train] 825/1500
+[signals/train] 850/1500
+[signals/train] 875/1500
+[signals/train] 900/1500
+[signals/train] 925/1500
+[signals/train] 950/1500
+[signals/train] 975/1500
+[signals/train] 1000/1500
+[signals/train] 1025/1500
+[signals/train] 1050/1500
+[signals/train] 1075/1500
+[signals/train] 1100/1500
+[signals/train] 1125/1500
+[signals/train] 1150/1500
+[signals/train] 1175/1500
+[signals/train] 1200/1500
+[signals/train] 1225/1500
+[signals/train] 1250/1500
+[signals/train] 1275/1500
+[signals/train] 1300/1500
+[signals/train] 1325/1500
+[signals/train] 1350/1500
+[signals/train] 1375/1500
+[signals/train] 1400/1500
+[signals/train] 1425/1500
+[signals/train] 1450/1500
+[signals/train] 1475/1500
+[signals/train] 1500/1500
+$ python scripts/consistency.py --split train --samples 5 --batch-size 8
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/311 [00:00<00:20, 15.35it/s]
+Loading weights:  26%|██▋       | 82/311 [00:00<00:00, 422.03it/s]
+Loading weights:  53%|█████▎    | 166/311 [00:00<00:00, 598.76it/s]
+Loading weights:  79%|███████▉  | 247/311 [00:00<00:00, 674.30it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 607.09it/s]
+[consistency/train] 8/1500
+[consistency/train] 16/1500
+[consistency/train] 24/1500
+[consistency/train] 32/1500
+[consistency/train] 40/1500
+[consistency/train] 48/1500
+[consistency/train] 56/1500
+[consistency/train] 64/1500
+[consistency/train] 72/1500
+[consistency/train] 80/1500
+[consistency/train] 88/1500
+[consistency/train] 96/1500
+[consistency/train] 104/1500
+[consistency/train] 112/1500
+[consistency/train] 120/1500
+[consistency/train] 128/1500
+[consistency/train] 136/1500
+[consistency/train] 144/1500
+[consistency/train] 152/1500
+[consistency/train] 160/1500
+[consistency/train] 168/1500
+[consistency/train] 176/1500
+[consistency/train] 184/1500
+[consistency/train] 192/1500
+[consistency/train] 200/1500
+[consistency/train] 208/1500
+[consistency/train] 216/1500
+[consistency/train] 224/1500
+[consistency/train] 232/1500
+[consistency/train] 240/1500
+[consistency/train] 248/1500
+[consistency/train] 256/1500
+[consistency/train] 264/1500
+[consistency/train] 272/1500
+[consistency/train] 280/1500
+[consistency/train] 288/1500
+[consistency/train] 296/1500
+[consistency/train] 304/1500
+[consistency/train] 312/1500
+[consistency/train] 320/1500
+[consistency/train] 328/1500
+[consistency/train] 336/1500
+[consistency/train] 344/1500
+[consistency/train] 352/1500
+[consistency/train] 360/1500
+[consistency/train] 368/1500
+[consistency/train] 376/1500
+[consistency/train] 384/1500
+[consistency/train] 392/1500
+[consistency/train] 400/1500
+[consistency/train] 408/1500
+[consistency/train] 416/1500
+[consistency/train] 424/1500
+[consistency/train] 432/1500
+[consistency/train] 440/1500
+[consistency/train] 448/1500
+[consistency/train] 456/1500
+[consistency/train] 464/1500
+[consistency/train] 472/1500
+[consistency/train] 480/1500
+[consistency/train] 488/1500
+[consistency/train] 496/1500
+[consistency/train] 504/1500
+[consistency/train] 512/1500
+[consistency/train] 520/1500
+[consistency/train] 528/1500
+[consistency/train] 536/1500
+[consistency/train] 544/1500
+[consistency/train] 552/1500
+[consistency/train] 560/1500
+[consistency/train] 568/1500
+[consistency/train] 576/1500
+[consistency/train] 584/1500
+[consistency/train] 592/1500
+[consistency/train] 600/1500
+[consistency/train] 608/1500
+[consistency/train] 616/1500
+[consistency/train] 624/1500
+[consistency/train] 632/1500
+[consistency/train] 640/1500
+[consistency/train] 648/1500
+[consistency/train] 656/1500
+[consistency/train] 664/1500
+[consistency/train] 672/1500
+[consistency/train] 680/1500
+[consistency/train] 688/1500
+[consistency/train] 696/1500
+[consistency/train] 704/1500
+[consistency/train] 712/1500
+[consistency/train] 720/1500
+[consistency/train] 728/1500
+[consistency/train] 736/1500
+[consistency/train] 744/1500
+[consistency/train] 752/1500
+[consistency/train] 760/1500
+[consistency/train] 768/1500
+[consistency/train] 776/1500
+[consistency/train] 784/1500
+[consistency/train] 792/1500
+[consistency/train] 800/1500
+[consistency/train] 808/1500
+[consistency/train] 816/1500
+[consistency/train] 824/1500
+[consistency/train] 832/1500
+[consistency/train] 840/1500
+[consistency/train] 848/1500
+[consistency/train] 856/1500
+[consistency/train] 864/1500
+[consistency/train] 872/1500
+[consistency/train] 880/1500
+[consistency/train] 888/1500
+[consistency/train] 896/1500
+[consistency/train] 904/1500
+[consistency/train] 912/1500
+[consistency/train] 920/1500
+[consistency/train] 928/1500
+[consistency/train] 936/1500
+[consistency/train] 944/1500
+[consistency/train] 952/1500
+[consistency/train] 960/1500
+[consistency/train] 968/1500
+[consistency/train] 976/1500
+[consistency/train] 984/1500
+[consistency/train] 992/1500
+[consistency/train] 1000/1500
+[consistency/train] 1008/1500
+[consistency/train] 1016/1500
+[consistency/train] 1024/1500
+[consistency/train] 1032/1500
+[consistency/train] 1040/1500
+[consistency/train] 1048/1500
+[consistency/train] 1056/1500
+[consistency/train] 1064/1500
+[consistency/train] 1072/1500
+[consistency/train] 1080/1500
+[consistency/train] 1088/1500
+[consistency/train] 1096/1500
+[consistency/train] 1104/1500
+[consistency/train] 1112/1500
+[consistency/train] 1120/1500
+[consistency/train] 1128/1500
+[consistency/train] 1136/1500
+[consistency/train] 1144/1500
+[consistency/train] 1152/1500
+[consistency/train] 1160/1500
+[consistency/train] 1168/1500
+[consistency/train] 1176/1500
+[consistency/train] 1184/1500
+[consistency/train] 1192/1500
+[consistency/train] 1200/1500
+[consistency/train] 1208/1500
+[consistency/train] 1216/1500
+[consistency/train] 1224/1500
+[consistency/train] 1232/1500
+[consistency/train] 1240/1500
+[consistency/train] 1248/1500
+[consistency/train] 1256/1500
+[consistency/train] 1264/1500
+[consistency/train] 1272/1500
+[consistency/train] 1280/1500
+[consistency/train] 1288/1500
+[consistency/train] 1296/1500
+[consistency/train] 1304/1500
+[consistency/train] 1312/1500
+[consistency/train] 1320/1500
+[consistency/train] 1328/1500
+[consistency/train] 1336/1500
+[consistency/train] 1344/1500
+[consistency/train] 1352/1500
+[consistency/train] 1360/1500
+[consistency/train] 1368/1500
+[consistency/train] 1376/1500
+[consistency/train] 1384/1500
+[consistency/train] 1392/1500
+[consistency/train] 1400/1500
+[consistency/train] 1408/1500
+[consistency/train] 1416/1500
+[consistency/train] 1424/1500
+[consistency/train] 1432/1500
+[consistency/train] 1440/1500
+[consistency/train] 1448/1500
+[consistency/train] 1456/1500
+[consistency/train] 1464/1500
+[consistency/train] 1472/1500
+[consistency/train] 1480/1500
+[consistency/train] 1488/1500
+[consistency/train] 1496/1500
+[consistency/train] 1500/1500
+$ python scripts/temperature_signals.py --split train --batch-size 8
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/311 [00:00<00:21, 14.47it/s]
+Loading weights:  26%|██▌       | 81/311 [00:00<00:00, 405.46it/s]
+Loading weights:  53%|█████▎    | 164/311 [00:00<00:00, 582.28it/s]
+Loading weights:  80%|███████▉  | 248/311 [00:00<00:00, 672.50it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 603.00it/s]
+[temperature/train] 8/1500
+[temperature/train] 16/1500
+[temperature/train] 24/1500
+[temperature/train] 32/1500
+[temperature/train] 40/1500
+[temperature/train] 48/1500
+[temperature/train] 56/1500
+[temperature/train] 64/1500
+[temperature/train] 72/1500
+[temperature/train] 80/1500
+[temperature/train] 88/1500
+[temperature/train] 96/1500
+[temperature/train] 104/1500
+[temperature/train] 112/1500
+[temperature/train] 120/1500
+[temperature/train] 128/1500
+[temperature/train] 136/1500
+[temperature/train] 144/1500
+[temperature/train] 152/1500
+[temperature/train] 160/1500
+[temperature/train] 168/1500
+[temperature/train] 176/1500
+[temperature/train] 184/1500
+[temperature/train] 192/1500
+[temperature/train] 200/1500
+[temperature/train] 208/1500
+[temperature/train] 216/1500
+[temperature/train] 224/1500
+[temperature/train] 232/1500
+[temperature/train] 240/1500
+[temperature/train] 248/1500
+[temperature/train] 256/1500
+[temperature/train] 264/1500
+[temperature/train] 272/1500
+[temperature/train] 280/1500
+[temperature/train] 288/1500
+[temperature/train] 296/1500
+[temperature/train] 304/1500
+[temperature/train] 312/1500
+[temperature/train] 320/1500
+[temperature/train] 328/1500
+[temperature/train] 336/1500
+[temperature/train] 344/1500
+[temperature/train] 352/1500
+[temperature/train] 360/1500
+[temperature/train] 368/1500
+[temperature/train] 376/1500
+[temperature/train] 384/1500
+[temperature/train] 392/1500
+[temperature/train] 400/1500
+[temperature/train] 408/1500
+[temperature/train] 416/1500
+[temperature/train] 424/1500
+[temperature/train] 432/1500
+[temperature/train] 440/1500
+[temperature/train] 448/1500
+[temperature/train] 456/1500
+[temperature/train] 464/1500
+[temperature/train] 472/1500
+[temperature/train] 480/1500
+[temperature/train] 488/1500
+[temperature/train] 496/1500
+[temperature/train] 504/1500
+[temperature/train] 512/1500
+[temperature/train] 520/1500
+[temperature/train] 528/1500
+[temperature/train] 536/1500
+[temperature/train] 544/1500
+[temperature/train] 552/1500
+[temperature/train] 560/1500
+[temperature/train] 568/1500
+[temperature/train] 576/1500
+[temperature/train] 584/1500
+[temperature/train] 592/1500
+[temperature/train] 600/1500
+[temperature/train] 608/1500
+[temperature/train] 616/1500
+[temperature/train] 624/1500
+[temperature/train] 632/1500
+[temperature/train] 640/1500
+[temperature/train] 648/1500
+[temperature/train] 656/1500
+[temperature/train] 664/1500
+[temperature/train] 672/1500
+[temperature/train] 680/1500
+[temperature/train] 688/1500
+[temperature/train] 696/1500
+[temperature/train] 704/1500
+[temperature/train] 712/1500
+[temperature/train] 720/1500
+[temperature/train] 728/1500
+[temperature/train] 736/1500
+[temperature/train] 744/1500
+[temperature/train] 752/1500
+[temperature/train] 760/1500
+[temperature/train] 768/1500
+[temperature/train] 776/1500
+[temperature/train] 784/1500
+[temperature/train] 792/1500
+[temperature/train] 800/1500
+[temperature/train] 808/1500
+[temperature/train] 816/1500
+[temperature/train] 824/1500
+[temperature/train] 832/1500
+[temperature/train] 840/1500
+[temperature/train] 848/1500
+[temperature/train] 856/1500
+[temperature/train] 864/1500
+[temperature/train] 872/1500
+[temperature/train] 880/1500
+[temperature/train] 888/1500
+[temperature/train] 896/1500
+[temperature/train] 904/1500
+[temperature/train] 912/1500
+[temperature/train] 920/1500
+[temperature/train] 928/1500
+[temperature/train] 936/1500
+[temperature/train] 944/1500
+[temperature/train] 952/1500
+[temperature/train] 960/1500
+[temperature/train] 968/1500
+[temperature/train] 976/1500
+[temperature/train] 984/1500
+[temperature/train] 992/1500
+[temperature/train] 1000/1500
+[temperature/train] 1008/1500
+[temperature/train] 1016/1500
+[temperature/train] 1024/1500
+[temperature/train] 1032/1500
+[temperature/train] 1040/1500
+[temperature/train] 1048/1500
+[temperature/train] 1056/1500
+[temperature/train] 1064/1500
+[temperature/train] 1072/1500
+[temperature/train] 1080/1500
+[temperature/train] 1088/1500
+[temperature/train] 1096/1500
+[temperature/train] 1104/1500
+[temperature/train] 1112/1500
+[temperature/train] 1120/1500
+[temperature/train] 1128/1500
+[temperature/train] 1136/1500
+[temperature/train] 1144/1500
+[temperature/train] 1152/1500
+[temperature/train] 1160/1500
+[temperature/train] 1168/1500
+[temperature/train] 1176/1500
+[temperature/train] 1184/1500
+[temperature/train] 1192/1500
+[temperature/train] 1200/1500
+[temperature/train] 1208/1500
+[temperature/train] 1216/1500
+[temperature/train] 1224/1500
+[temperature/train] 1232/1500
+[temperature/train] 1240/1500
+[temperature/train] 1248/1500
+[temperature/train] 1256/1500
+[temperature/train] 1264/1500
+[temperature/train] 1272/1500
+[temperature/train] 1280/1500
+[temperature/train] 1288/1500
+[temperature/train] 1296/1500
+[temperature/train] 1304/1500
+[temperature/train] 1312/1500
+[temperature/train] 1320/1500
+[temperature/train] 1328/1500
+[temperature/train] 1336/1500
+[temperature/train] 1344/1500
+[temperature/train] 1352/1500
+[temperature/train] 1360/1500
+[temperature/train] 1368/1500
+[temperature/train] 1376/1500
+[temperature/train] 1384/1500
+[temperature/train] 1392/1500
+[temperature/train] 1400/1500
+[temperature/train] 1408/1500
+[temperature/train] 1416/1500
+[temperature/train] 1424/1500
+[temperature/train] 1432/1500
+[temperature/train] 1440/1500
+[temperature/train] 1448/1500
+[temperature/train] 1456/1500
+[temperature/train] 1464/1500
+[temperature/train] 1472/1500
+[temperature/train] 1480/1500
+[temperature/train] 1488/1500
+[temperature/train] 1496/1500
+[temperature/train] 1500/1500
+$ python scripts/generate.py --role small --split test --batch-size 8
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/311 [00:00<00:51,  5.99it/s]
+Loading weights:  25%|██▌       | 79/311 [00:00<00:00, 362.49it/s]
+Loading weights:  51%|█████▏    | 160/311 [00:00<00:00, 533.07it/s]
+Loading weights:  79%|███████▉  | 247/311 [00:00<00:00, 642.73it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 566.66it/s]
+[small/test] 8/1319 (36.8s)
+[small/test] 16/1319 (39.4s)
+[small/test] 24/1319 (58.1s)
+[small/test] 32/1319 (32.8s)
+[small/test] 40/1319 (38.8s)
+[small/test] 48/1319 (33.8s)
+[small/test] 56/1319 (27.4s)
+[small/test] 64/1319 (36.8s)
+[small/test] 72/1319 (29.9s)
+[small/test] 80/1319 (42.2s)
+[small/test] 88/1319 (62.0s)
+[small/test] 96/1319 (30.5s)
+[small/test] 104/1319 (32.3s)
+[small/test] 112/1319 (35.5s)
+[small/test] 120/1319 (52.5s)
+[small/test] 128/1319 (29.7s)
+[small/test] 136/1319 (28.5s)
+[small/test] 144/1319 (42.0s)
+[small/test] 152/1319 (33.7s)
+[small/test] 160/1319 (46.3s)
+[small/test] 168/1319 (31.3s)
+[small/test] 176/1319 (41.9s)
+[small/test] 184/1319 (42.1s)
+[small/test] 192/1319 (44.3s)
+[small/test] 200/1319 (29.2s)
+[small/test] 208/1319 (37.7s)
+[small/test] 216/1319 (94.8s)
+[small/test] 224/1319 (31.2s)
+[small/test] 232/1319 (34.4s)
+[small/test] 240/1319 (28.1s)
+[small/test] 248/1319 (28.4s)
+[small/test] 256/1319 (46.2s)
+[small/test] 264/1319 (39.9s)
+[small/test] 272/1319 (32.3s)
+[small/test] 280/1319 (33.5s)
+[small/test] 288/1319 (94.8s)
+[small/test] 296/1319 (28.5s)
+[small/test] 304/1319 (35.9s)
+[small/test] 312/1319 (35.7s)
+[small/test] 320/1319 (46.8s)
+[small/test] 328/1319 (94.1s)
+[small/test] 336/1319 (44.6s)
+[small/test] 344/1319 (42.5s)
+[small/test] 352/1319 (22.6s)
+[small/test] 360/1319 (61.6s)
+[small/test] 368/1319 (89.6s)
+[small/test] 376/1319 (48.5s)
+[small/test] 384/1319 (27.2s)
+[small/test] 392/1319 (33.4s)
+[small/test] 400/1319 (57.2s)
+[small/test] 408/1319 (60.4s)
+[small/test] 416/1319 (50.1s)
+[small/test] 424/1319 (95.3s)
+[small/test] 432/1319 (35.1s)
+[small/test] 440/1319 (50.2s)
+[small/test] 448/1319 (33.1s)
+[small/test] 456/1319 (37.5s)
+[small/test] 464/1319 (35.5s)
+[small/test] 472/1319 (30.1s)
+[small/test] 480/1319 (27.2s)
+[small/test] 488/1319 (23.7s)
+[small/test] 496/1319 (51.1s)
+[small/test] 504/1319 (49.6s)
+[small/test] 512/1319 (36.7s)
+[small/test] 520/1319 (23.8s)
+[small/test] 528/1319 (35.5s)
+[small/test] 536/1319 (87.7s)
+[small/test] 544/1319 (31.9s)
+[small/test] 552/1319 (28.9s)
+[small/test] 560/1319 (27.7s)
+[small/test] 568/1319 (25.2s)
+[small/test] 576/1319 (30.9s)
+[small/test] 584/1319 (42.2s)
+[small/test] 592/1319 (42.9s)
+[small/test] 600/1319 (31.9s)
+[small/test] 608/1319 (35.3s)
+[small/test] 616/1319 (94.3s)
+[small/test] 624/1319 (37.3s)
+[small/test] 632/1319 (32.5s)
+[small/test] 640/1319 (38.8s)
+[small/test] 648/1319 (58.2s)
+[small/test] 656/1319 (39.3s)
+[small/test] 664/1319 (36.1s)
+[small/test] 672/1319 (24.4s)
+[small/test] 680/1319 (32.6s)
+[small/test] 688/1319 (37.2s)
+[small/test] 696/1319 (30.5s)
+[small/test] 704/1319 (37.7s)
+[small/test] 712/1319 (34.6s)
+[small/test] 720/1319 (29.7s)
+[small/test] 728/1319 (44.2s)
+[small/test] 736/1319 (29.9s)
+[small/test] 744/1319 (28.0s)
+[small/test] 752/1319 (28.1s)
+[small/test] 760/1319 (50.1s)
+[small/test] 768/1319 (32.4s)
+[small/test] 776/1319 (28.9s)
+[small/test] 784/1319 (42.6s)
+[small/test] 792/1319 (28.1s)
+[small/test] 800/1319 (34.0s)
+[small/test] 808/1319 (38.4s)
+[small/test] 816/1319 (40.0s)
+[small/test] 824/1319 (40.9s)
+[small/test] 832/1319 (34.1s)
+[small/test] 840/1319 (36.0s)
+[small/test] 848/1319 (36.9s)
+[small/test] 856/1319 (35.9s)
+[small/test] 864/1319 (35.9s)
+[small/test] 872/1319 (28.1s)
+[small/test] 880/1319 (29.7s)
+[small/test] 888/1319 (61.5s)
+[small/test] 896/1319 (30.4s)
+[small/test] 904/1319 (34.6s)
+[small/test] 912/1319 (25.1s)
+[small/test] 920/1319 (37.3s)
+[small/test] 928/1319 (77.2s)
+[small/test] 936/1319 (94.6s)
+[small/test] 944/1319 (36.8s)
+[small/test] 952/1319 (38.4s)
+[small/test] 960/1319 (38.0s)
+[small/test] 968/1319 (96.1s)
+[small/test] 976/1319 (33.3s)
+[small/test] 984/1319 (55.7s)
+[small/test] 992/1319 (43.3s)
+[small/test] 1000/1319 (34.8s)
+[small/test] 1008/1319 (31.3s)
+[small/test] 1016/1319 (40.2s)
+[small/test] 1024/1319 (39.8s)
+[small/test] 1032/1319 (95.7s)
+[small/test] 1040/1319 (35.0s)
+[small/test] 1048/1319 (33.4s)
+[small/test] 1056/1319 (38.8s)
+[small/test] 1064/1319 (36.4s)
+[small/test] 1072/1319 (30.1s)
+[small/test] 1080/1319 (54.3s)
+[small/test] 1088/1319 (34.6s)
+[small/test] 1096/1319 (34.9s)
+[small/test] 1104/1319 (34.6s)
+[small/test] 1112/1319 (33.2s)
+[small/test] 1120/1319 (31.3s)
+[small/test] 1128/1319 (34.8s)
+[small/test] 1136/1319 (49.6s)
+[small/test] 1144/1319 (49.5s)
+[small/test] 1152/1319 (30.7s)
+[small/test] 1160/1319 (35.6s)
+[small/test] 1168/1319 (48.0s)
+[small/test] 1176/1319 (37.1s)
+[small/test] 1184/1319 (46.4s)
+[small/test] 1192/1319 (55.4s)
+[small/test] 1200/1319 (35.2s)
+[small/test] 1208/1319 (32.2s)
+[small/test] 1216/1319 (41.4s)
+[small/test] 1224/1319 (36.4s)
+[small/test] 1232/1319 (26.6s)
+[small/test] 1240/1319 (39.2s)
+[small/test] 1248/1319 (33.4s)
+[small/test] 1256/1319 (31.3s)
+[small/test] 1264/1319 (30.0s)
+[small/test] 1272/1319 (35.2s)
+[small/test] 1280/1319 (26.9s)
+[small/test] 1288/1319 (28.3s)
+[small/test] 1296/1319 (31.6s)
+[small/test] 1304/1319 (52.6s)
+[small/test] 1312/1319 (40.4s)
+[small/test] 1319/1319 (52.5s)
+$ python scripts/generate.py --role large --split test --batch-size 8
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/399 [00:00<00:48,  8.20it/s]
+Loading weights:   1%|          | 2/399 [00:00<00:57,  6.96it/s]
+Loading weights:   5%|▌         | 21/399 [00:00<00:05, 73.08it/s]
+Loading weights:  11%|█         | 43/399 [00:00<00:02, 122.06it/s]
+Loading weights:  16%|█▋        | 65/399 [00:00<00:02, 152.20it/s]
+Loading weights:  22%|██▏       | 87/399 [00:00<00:01, 172.21it/s]
+Loading weights:  27%|██▋       | 109/399 [00:00<00:01, 186.53it/s]
+Loading weights:  32%|███▏      | 129/399 [00:00<00:01, 189.98it/s]
+Loading weights:  37%|███▋      | 149/399 [00:01<00:01, 191.11it/s]
+Loading weights:  43%|████▎     | 171/399 [00:01<00:01, 195.11it/s]
+Loading weights:  48%|████▊     | 193/399 [00:01<00:01, 198.83it/s]
+Loading weights:  54%|█████▍    | 215/399 [00:01<00:00, 204.69it/s]
+Loading weights:  59%|█████▉    | 237/399 [00:01<00:00, 206.18it/s]
+Loading weights:  65%|██████▍   | 259/399 [00:01<00:00, 207.30it/s]
+Loading weights:  70%|███████   | 281/399 [00:01<00:00, 205.41it/s]
+Loading weights:  76%|███████▌  | 303/399 [00:01<00:00, 203.23it/s]
+Loading weights:  81%|████████▏ | 325/399 [00:01<00:00, 203.04it/s]
+Loading weights:  87%|████████▋ | 347/399 [00:01<00:00, 206.46it/s]
+Loading weights:  92%|█████████▏| 369/399 [00:02<00:00, 208.65it/s]
+Loading weights:  98%|█████████▊| 391/399 [00:02<00:00, 208.24it/s]
+Loading weights: 100%|██████████| 399/399 [00:02<00:00, 183.13it/s]
+[large/test] 8/1319 (93.1s)
+[large/test] 16/1319 (124.4s)
+[large/test] 24/1319 (108.9s)
+[large/test] 32/1319 (82.8s)
+[large/test] 40/1319 (139.6s)
+[large/test] 48/1319 (98.5s)
+[large/test] 56/1319 (78.9s)
+[large/test] 64/1319 (126.7s)
+[large/test] 72/1319 (63.5s)
+[large/test] 80/1319 (122.0s)
+[large/test] 88/1319 (104.7s)
+[large/test] 96/1319 (98.8s)
+[large/test] 104/1319 (91.1s)
+[large/test] 112/1319 (106.3s)
+[W1120 16:28:42.072512495 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 102760448 bytes (free: 72548352, total: 25180635136).
+[W1120 16:29:52.813646768 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 136314880 bytes (free: 30605312, total: 25180635136).
+[large/test] 120/1319 (242.0s)
+[large/test] 128/1319 (76.5s)
+[large/test] 136/1319 (81.6s)
+[large/test] 144/1319 (77.1s)
+[large/test] 152/1319 (111.0s)
+[large/test] 160/1319 (113.2s)
+[large/test] 168/1319 (81.6s)
+[large/test] 176/1319 (103.7s)
+[large/test] 184/1319 (105.0s)
+[large/test] 192/1319 (140.2s)
+[large/test] 200/1319 (90.1s)
+[large/test] 208/1319 (134.1s)
+[large/test] 216/1319 (128.7s)
+[large/test] 224/1319 (88.5s)
+[large/test] 232/1319 (77.8s)
+[large/test] 240/1319 (100.7s)
+[large/test] 248/1319 (89.2s)
+[large/test] 256/1319 (131.4s)
+[large/test] 264/1319 (123.3s)
+[large/test] 272/1319 (93.7s)
+[large/test] 280/1319 (103.1s)
+[large/test] 288/1319 (88.7s)
+[large/test] 296/1319 (86.4s)
+[large/test] 304/1319 (109.5s)
+[large/test] 312/1319 (107.4s)
+[large/test] 320/1319 (111.3s)
+[large/test] 328/1319 (93.3s)
+[large/test] 336/1319 (111.8s)
+[large/test] 344/1319 (79.0s)
+[large/test] 352/1319 (67.3s)
+[large/test] 360/1319 (99.0s)
+[large/test] 368/1319 (88.1s)
+[large/test] 376/1319 (94.5s)
+[large/test] 384/1319 (119.8s)
+[large/test] 392/1319 (83.4s)
+[large/test] 400/1319 (68.4s)
+[large/test] 408/1319 (96.5s)
+[large/test] 416/1319 (108.0s)
+[large/test] 424/1319 (159.5s)
+[large/test] 432/1319 (144.7s)
+[large/test] 440/1319 (84.6s)
+[large/test] 448/1319 (112.6s)
+[large/test] 456/1319 (100.7s)
+[large/test] 464/1319 (93.5s)
+[large/test] 472/1319 (81.6s)
+[large/test] 480/1319 (76.7s)
+[large/test] 488/1319 (69.3s)
+[large/test] 496/1319 (138.9s)
+[large/test] 504/1319 (81.4s)
+[large/test] 512/1319 (114.5s)
+[large/test] 520/1319 (78.2s)
+[large/test] 528/1319 (88.1s)
+[large/test] 536/1319 (97.8s)
+[large/test] 544/1319 (68.1s)
+[large/test] 552/1319 (74.4s)
+[large/test] 560/1319 (75.7s)
+[large/test] 568/1319 (92.6s)
+[large/test] 576/1319 (98.4s)
+[large/test] 584/1319 (97.9s)
+[large/test] 592/1319 (102.1s)
+[large/test] 600/1319 (92.4s)
+[large/test] 608/1319 (91.1s)
+[large/test] 616/1319 (109.5s)
+[large/test] 624/1319 (88.0s)
+[large/test] 632/1319 (83.1s)
+[large/test] 640/1319 (111.5s)
+[large/test] 648/1319 (92.3s)
+[large/test] 656/1319 (90.7s)
+[large/test] 664/1319 (115.0s)
+[large/test] 672/1319 (70.7s)
+[large/test] 680/1319 (103.9s)
+[large/test] 688/1319 (124.2s)
+[large/test] 696/1319 (94.6s)
+[large/test] 704/1319 (100.0s)
+[large/test] 712/1319 (92.8s)
+[large/test] 720/1319 (73.7s)
+[large/test] 728/1319 (118.2s)
+[large/test] 736/1319 (107.5s)
+[large/test] 744/1319 (72.8s)
+[large/test] 752/1319 (88.2s)
+[large/test] 760/1319 (141.7s)
+[large/test] 768/1319 (85.1s)
+[large/test] 776/1319 (81.1s)
+[large/test] 784/1319 (121.0s)
+[large/test] 792/1319 (73.0s)
+[large/test] 800/1319 (149.1s)
+[large/test] 808/1319 (130.6s)
+[large/test] 816/1319 (133.6s)
+[large/test] 824/1319 (76.5s)
+[large/test] 832/1319 (92.5s)
+[large/test] 840/1319 (91.5s)
+[large/test] 848/1319 (135.5s)
+[large/test] 856/1319 (111.0s)
+[large/test] 864/1319 (97.4s)
+[large/test] 872/1319 (95.4s)
+[large/test] 880/1319 (75.3s)
+[large/test] 888/1319 (107.5s)
+[large/test] 896/1319 (259.2s)
+[large/test] 904/1319 (83.4s)
+[large/test] 912/1319 (61.1s)
+[large/test] 920/1319 (98.4s)
+[large/test] 928/1319 (149.4s)
+[large/test] 936/1319 (260.5s)
+[large/test] 944/1319 (89.8s)
+[large/test] 952/1319 (132.1s)
+[large/test] 960/1319 (87.3s)
+[large/test] 968/1319 (110.8s)
+[large/test] 976/1319 (73.9s)
+[large/test] 984/1319 (104.7s)
+[large/test] 992/1319 (105.7s)
+[large/test] 1000/1319 (101.2s)
+[large/test] 1008/1319 (86.5s)
+[large/test] 1016/1319 (264.9s)
+[large/test] 1024/1319 (99.9s)
+[large/test] 1032/1319 (108.0s)
+[large/test] 1040/1319 (86.4s)
+[large/test] 1048/1319 (105.3s)
+[large/test] 1056/1319 (107.4s)
+[large/test] 1064/1319 (75.3s)
+[large/test] 1072/1319 (74.9s)
+[large/test] 1080/1319 (111.4s)
+[large/test] 1088/1319 (83.5s)
+[large/test] 1096/1319 (100.9s)
+[large/test] 1104/1319 (99.4s)
+[large/test] 1112/1319 (90.6s)
+[large/test] 1120/1319 (84.8s)
+[large/test] 1128/1319 (112.1s)
+[large/test] 1136/1319 (123.7s)
+[large/test] 1144/1319 (99.9s)
+[large/test] 1152/1319 (102.2s)
+[large/test] 1160/1319 (89.4s)
+[large/test] 1168/1319 (147.0s)
+[large/test] 1176/1319 (125.1s)
+[large/test] 1184/1319 (143.9s)
+[large/test] 1192/1319 (144.9s)
+[large/test] 1200/1319 (100.5s)
+[large/test] 1208/1319 (87.2s)
+[large/test] 1216/1319 (110.1s)
+[large/test] 1224/1319 (108.7s)
+[large/test] 1232/1319 (84.2s)
+[large/test] 1240/1319 (75.9s)
+[large/test] 1248/1319 (75.2s)
+[large/test] 1256/1319 (86.5s)
+[large/test] 1264/1319 (85.6s)
+[large/test] 1272/1319 (94.5s)
+[large/test] 1280/1319 (63.2s)
+[large/test] 1288/1319 (68.2s)
+[large/test] 1296/1319 (82.2s)
+[large/test] 1304/1319 (87.8s)
+[large/test] 1312/1319 (128.7s)
+[large/test] 1319/1319 (82.6s)
+$ python scripts/extra_signals.py --split test
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/311 [00:00<00:20, 15.12it/s]
+Loading weights:  26%|██▌       | 81/311 [00:00<00:00, 414.17it/s]
+Loading weights:  52%|█████▏    | 161/311 [00:00<00:00, 577.68it/s]
+Loading weights:  79%|███████▉  | 246/311 [00:00<00:00, 676.64it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 603.16it/s]
+[signals/test] 25/1319
+[signals/test] 50/1319
+[signals/test] 75/1319
+[signals/test] 100/1319
+[signals/test] 125/1319
+[signals/test] 150/1319
+[signals/test] 175/1319
+[signals/test] 200/1319
+[signals/test] 225/1319
+[signals/test] 250/1319
+[signals/test] 275/1319
+[signals/test] 300/1319
+[signals/test] 325/1319
+[signals/test] 350/1319
+[signals/test] 375/1319
+[signals/test] 400/1319
+[signals/test] 425/1319
+[signals/test] 450/1319
+[signals/test] 475/1319
+[signals/test] 500/1319
+[signals/test] 525/1319
+[signals/test] 550/1319
+[signals/test] 575/1319
+[signals/test] 600/1319
+[signals/test] 625/1319
+[signals/test] 650/1319
+[signals/test] 675/1319
+[signals/test] 700/1319
+[signals/test] 725/1319
+[signals/test] 750/1319
+[signals/test] 775/1319
+[signals/test] 800/1319
+[signals/test] 825/1319
+[signals/test] 850/1319
+[signals/test] 875/1319
+[signals/test] 900/1319
+[signals/test] 925/1319
+[signals/test] 950/1319
+[signals/test] 975/1319
+[signals/test] 1000/1319
+[signals/test] 1025/1319
+[signals/test] 1050/1319
+[signals/test] 1075/1319
+[signals/test] 1100/1319
+[signals/test] 1125/1319
+[signals/test] 1150/1319
+[signals/test] 1175/1319
+[signals/test] 1200/1319
+[signals/test] 1225/1319
+[signals/test] 1250/1319
+[signals/test] 1275/1319
+[signals/test] 1300/1319
+[signals/test] 1319/1319
+$ python scripts/consistency.py --split test --samples 5 --batch-size 8
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/311 [00:00<00:38,  8.02it/s]
+Loading weights:  26%|██▋       | 82/311 [00:00<00:00, 430.05it/s]
+Loading weights:  54%|█████▍    | 168/311 [00:00<00:00, 614.49it/s]
+Loading weights:  79%|███████▉  | 246/311 [00:00<00:00, 676.12it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 612.78it/s]
+[consistency/test] 8/1319
+[consistency/test] 16/1319
+[consistency/test] 24/1319
+[consistency/test] 32/1319
+[consistency/test] 40/1319
+[consistency/test] 48/1319
+[consistency/test] 56/1319
+[consistency/test] 64/1319
+[consistency/test] 72/1319
+[consistency/test] 80/1319
+[consistency/test] 88/1319
+[consistency/test] 96/1319
+[consistency/test] 104/1319
+[consistency/test] 112/1319
+[consistency/test] 120/1319
+[consistency/test] 128/1319
+[consistency/test] 136/1319
+[consistency/test] 144/1319
+[consistency/test] 152/1319
+[consistency/test] 160/1319
+[consistency/test] 168/1319
+[consistency/test] 176/1319
+[consistency/test] 184/1319
+[consistency/test] 192/1319
+[consistency/test] 200/1319
+[consistency/test] 208/1319
+[consistency/test] 216/1319
+[consistency/test] 224/1319
+[consistency/test] 232/1319
+[consistency/test] 240/1319
+[consistency/test] 248/1319
+[consistency/test] 256/1319
+[consistency/test] 264/1319
+[consistency/test] 272/1319
+[consistency/test] 280/1319
+[consistency/test] 288/1319
+[consistency/test] 296/1319
+[consistency/test] 304/1319
+[consistency/test] 312/1319
+[consistency/test] 320/1319
+[consistency/test] 328/1319
+[consistency/test] 336/1319
+[consistency/test] 344/1319
+[consistency/test] 352/1319
+[consistency/test] 360/1319
+[consistency/test] 368/1319
+[consistency/test] 376/1319
+[consistency/test] 384/1319
+[consistency/test] 392/1319
+[consistency/test] 400/1319
+[consistency/test] 408/1319
+[consistency/test] 416/1319
+[consistency/test] 424/1319
+[consistency/test] 432/1319
+[consistency/test] 440/1319
+[consistency/test] 448/1319
+[consistency/test] 456/1319
+[consistency/test] 464/1319
+[consistency/test] 472/1319
+[consistency/test] 480/1319
+[consistency/test] 488/1319
+[consistency/test] 496/1319
+[consistency/test] 504/1319
+[consistency/test] 512/1319
+[consistency/test] 520/1319
+[consistency/test] 528/1319
+[consistency/test] 536/1319
+[consistency/test] 544/1319
+[consistency/test] 552/1319
+[consistency/test] 560/1319
+[consistency/test] 568/1319
+[consistency/test] 576/1319
+[consistency/test] 584/1319
+[consistency/test] 592/1319
+[consistency/test] 600/1319
+[consistency/test] 608/1319
+[consistency/test] 616/1319
+[consistency/test] 624/1319
+[consistency/test] 632/1319
+[consistency/test] 640/1319
+[consistency/test] 648/1319
+[consistency/test] 656/1319
+[consistency/test] 664/1319
+[consistency/test] 672/1319
+[consistency/test] 680/1319
+[consistency/test] 688/1319
+[consistency/test] 696/1319
+[consistency/test] 704/1319
+[consistency/test] 712/1319
+[consistency/test] 720/1319
+[consistency/test] 728/1319
+[consistency/test] 736/1319
+[consistency/test] 744/1319
+[consistency/test] 752/1319
+[consistency/test] 760/1319
+[consistency/test] 768/1319
+[consistency/test] 776/1319
+[consistency/test] 784/1319
+[consistency/test] 792/1319
+[consistency/test] 800/1319
+[consistency/test] 808/1319
+[consistency/test] 816/1319
+[consistency/test] 824/1319
+[consistency/test] 832/1319
+[consistency/test] 840/1319
+[consistency/test] 848/1319
+[consistency/test] 856/1319
+[consistency/test] 864/1319
+[consistency/test] 872/1319
+[consistency/test] 880/1319
+[consistency/test] 888/1319
+[consistency/test] 896/1319
+[consistency/test] 904/1319
+[consistency/test] 912/1319
+[consistency/test] 920/1319
+[consistency/test] 928/1319
+[consistency/test] 936/1319
+[consistency/test] 944/1319
+[consistency/test] 952/1319
+[consistency/test] 960/1319
+[consistency/test] 968/1319
+[consistency/test] 976/1319
+[consistency/test] 984/1319
+[consistency/test] 992/1319
+[consistency/test] 1000/1319
+[consistency/test] 1008/1319
+[consistency/test] 1016/1319
+[consistency/test] 1024/1319
+[consistency/test] 1032/1319
+[consistency/test] 1040/1319
+[consistency/test] 1048/1319
+[consistency/test] 1056/1319
+[consistency/test] 1064/1319
+[consistency/test] 1072/1319
+[consistency/test] 1080/1319
+[consistency/test] 1088/1319
+[consistency/test] 1096/1319
+[consistency/test] 1104/1319
+[consistency/test] 1112/1319
+[consistency/test] 1120/1319
+[consistency/test] 1128/1319
+[consistency/test] 1136/1319
+[consistency/test] 1144/1319
+[consistency/test] 1152/1319
+[consistency/test] 1160/1319
+[consistency/test] 1168/1319
+[consistency/test] 1176/1319
+[consistency/test] 1184/1319
+[consistency/test] 1192/1319
+[consistency/test] 1200/1319
+[consistency/test] 1208/1319
+[consistency/test] 1216/1319
+[consistency/test] 1224/1319
+[consistency/test] 1232/1319
+[consistency/test] 1240/1319
+[consistency/test] 1248/1319
+[consistency/test] 1256/1319
+[consistency/test] 1264/1319
+[consistency/test] 1272/1319
+[consistency/test] 1280/1319
+[consistency/test] 1288/1319
+[consistency/test] 1296/1319
+[consistency/test] 1304/1319
+[consistency/test] 1312/1319
+[consistency/test] 1319/1319
+$ python scripts/temperature_signals.py --split test --batch-size 8
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/311 [00:00<00:19, 15.55it/s]
+Loading weights:  27%|██▋       | 83/311 [00:00<00:00, 426.24it/s]
+Loading weights:  55%|█████▍    | 171/311 [00:00<00:00, 612.42it/s]
+Loading weights:  83%|████████▎ | 258/311 [00:00<00:00, 702.04it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 629.89it/s]
+[temperature/test] 8/1319
+[temperature/test] 16/1319
+[temperature/test] 24/1319
+[temperature/test] 32/1319
+[temperature/test] 40/1319
+[temperature/test] 48/1319
+[temperature/test] 56/1319
+[temperature/test] 64/1319
+[temperature/test] 72/1319
+[temperature/test] 80/1319
+[temperature/test] 88/1319
+[temperature/test] 96/1319
+[temperature/test] 104/1319
+[temperature/test] 112/1319
+[temperature/test] 120/1319
+[temperature/test] 128/1319
+[temperature/test] 136/1319
+[temperature/test] 144/1319
+[temperature/test] 152/1319
+[temperature/test] 160/1319
+[temperature/test] 168/1319
+[temperature/test] 176/1319
+[temperature/test] 184/1319
+[temperature/test] 192/1319
+[temperature/test] 200/1319
+[temperature/test] 208/1319
+[temperature/test] 216/1319
+[temperature/test] 224/1319
+[temperature/test] 232/1319
+[temperature/test] 240/1319
+[temperature/test] 248/1319
+[temperature/test] 256/1319
+[temperature/test] 264/1319
+[temperature/test] 272/1319
+[temperature/test] 280/1319
+[temperature/test] 288/1319
+[temperature/test] 296/1319
+[temperature/test] 304/1319
+[temperature/test] 312/1319
+[temperature/test] 320/1319
+[temperature/test] 328/1319
+[temperature/test] 336/1319
+[temperature/test] 344/1319
+[temperature/test] 352/1319
+[temperature/test] 360/1319
+[temperature/test] 368/1319
+[temperature/test] 376/1319
+[temperature/test] 384/1319
+[temperature/test] 392/1319
+[temperature/test] 400/1319
+[temperature/test] 408/1319
+[temperature/test] 416/1319
+[temperature/test] 424/1319
+[temperature/test] 432/1319
+[temperature/test] 440/1319
+[temperature/test] 448/1319
+[temperature/test] 456/1319
+[temperature/test] 464/1319
+[temperature/test] 472/1319
+[temperature/test] 480/1319
+[temperature/test] 488/1319
+[temperature/test] 496/1319
+[temperature/test] 504/1319
+[temperature/test] 512/1319
+[temperature/test] 520/1319
+[temperature/test] 528/1319
+[temperature/test] 536/1319
+[temperature/test] 544/1319
+[temperature/test] 552/1319
+[temperature/test] 560/1319
+[temperature/test] 568/1319
+[temperature/test] 576/1319
+[temperature/test] 584/1319
+[temperature/test] 592/1319
+[temperature/test] 600/1319
+[temperature/test] 608/1319
+[temperature/test] 616/1319
+[temperature/test] 624/1319
+[temperature/test] 632/1319
+[temperature/test] 640/1319
+[temperature/test] 648/1319
+[temperature/test] 656/1319
+[temperature/test] 664/1319
+[temperature/test] 672/1319
+[temperature/test] 680/1319
+[temperature/test] 688/1319
+[temperature/test] 696/1319
+[temperature/test] 704/1319
+[temperature/test] 712/1319
+[temperature/test] 720/1319
+[temperature/test] 728/1319
+[temperature/test] 736/1319
+[temperature/test] 744/1319
+[temperature/test] 752/1319
+[temperature/test] 760/1319
+[temperature/test] 768/1319
+[temperature/test] 776/1319
+[temperature/test] 784/1319
+[temperature/test] 792/1319
+[temperature/test] 800/1319
+[temperature/test] 808/1319
+[temperature/test] 816/1319
+[temperature/test] 824/1319
+[temperature/test] 832/1319
+[temperature/test] 840/1319
+[temperature/test] 848/1319
+[temperature/test] 856/1319
+[temperature/test] 864/1319
+[temperature/test] 872/1319
+[temperature/test] 880/1319
+[temperature/test] 888/1319
+[temperature/test] 896/1319
+[temperature/test] 904/1319
+[temperature/test] 912/1319
+[temperature/test] 920/1319
+[temperature/test] 928/1319
+[temperature/test] 936/1319
+[temperature/test] 944/1319
+[temperature/test] 952/1319
+[temperature/test] 960/1319
+[temperature/test] 968/1319
+[temperature/test] 976/1319
+[temperature/test] 984/1319
+[temperature/test] 992/1319
+[temperature/test] 1000/1319
+[temperature/test] 1008/1319
+[temperature/test] 1016/1319
+[temperature/test] 1024/1319
+[temperature/test] 1032/1319
+[temperature/test] 1040/1319
+[temperature/test] 1048/1319
+[temperature/test] 1056/1319
+[temperature/test] 1064/1319
+[temperature/test] 1072/1319
+[temperature/test] 1080/1319
+[temperature/test] 1088/1319
+[temperature/test] 1096/1319
+[temperature/test] 1104/1319
+[temperature/test] 1112/1319
+[temperature/test] 1120/1319
+[temperature/test] 1128/1319
+[temperature/test] 1136/1319
+[temperature/test] 1144/1319
+[temperature/test] 1152/1319
+[temperature/test] 1160/1319
+[temperature/test] 1168/1319
+[temperature/test] 1176/1319
+[temperature/test] 1184/1319
+[temperature/test] 1192/1319
+[temperature/test] 1200/1319
+[temperature/test] 1208/1319
+[temperature/test] 1216/1319
+[temperature/test] 1224/1319
+[temperature/test] 1232/1319
+[temperature/test] 1240/1319
+[temperature/test] 1248/1319
+[temperature/test] 1256/1319
+[temperature/test] 1264/1319
+[temperature/test] 1272/1319
+[temperature/test] 1280/1319
+[temperature/test] 1288/1319
+[temperature/test] 1296/1319
+[temperature/test] 1304/1319
+[temperature/test] 1312/1319
+[temperature/test] 1319/1319
+== 2. Measured latency (200 test questions, one at a time)
+GPU: Quadro RTX 6000, 23 GB
+$ python scripts/generate.py --role small --split test --limit 200
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/311 [00:00<00:20, 15.17it/s]
+Loading weights:  26%|██▋       | 82/311 [00:00<00:00, 419.09it/s]
+Loading weights:  54%|█████▍    | 169/311 [00:00<00:00, 605.46it/s]
+Loading weights:  79%|███████▉  | 247/311 [00:00<00:00, 669.93it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 611.84it/s]
+[small/test] 1/200 (7.6s)
+[small/test] 2/200 (5.0s)
+[small/test] 3/200 (10.9s)
+[small/test] 4/200 (3.9s)
+[small/test] 5/200 (9.1s)
+[small/test] 6/200 (8.1s)
+[small/test] 7/200 (9.0s)
+[small/test] 8/200 (13.7s)
+[small/test] 9/200 (13.9s)
+[small/test] 10/200 (8.2s)
+[small/test] 11/200 (8.1s)
+[small/test] 12/200 (6.9s)
+[small/test] 13/200 (13.6s)
+[small/test] 14/200 (18.5s)
+[small/test] 15/200 (9.6s)
+[small/test] 16/200 (12.8s)
+[small/test] 17/200 (8.1s)
+[small/test] 18/200 (7.4s)
+[small/test] 19/200 (8.6s)
+[small/test] 20/200 (13.5s)
+[small/test] 21/200 (20.6s)
+[small/test] 22/200 (12.8s)
+[small/test] 23/200 (4.5s)
+[small/test] 24/200 (6.3s)
+[small/test] 25/200 (6.3s)
+[small/test] 26/200 (12.6s)
+[small/test] 27/200 (10.8s)
+[small/test] 28/200 (7.2s)
+[small/test] 29/200 (9.4s)
+[small/test] 30/200 (4.7s)
+[small/test] 31/200 (9.8s)
+[small/test] 32/200 (10.5s)
+[small/test] 33/200 (6.0s)
+[small/test] 34/200 (6.7s)
+[small/test] 35/200 (6.3s)
+[small/test] 36/200 (6.7s)
+[small/test] 37/200 (10.1s)
+[small/test] 38/200 (9.1s)
+[small/test] 39/200 (9.9s)
+[small/test] 40/200 (16.8s)
+[small/test] 41/200 (10.2s)
+[small/test] 42/200 (9.5s)
+[small/test] 43/200 (6.8s)
+[small/test] 44/200 (13.6s)
+[small/test] 45/200 (11.8s)
+[small/test] 46/200 (7.7s)
+[small/test] 47/200 (11.8s)
+[small/test] 48/200 (11.6s)
+[small/test] 49/200 (4.4s)
+[small/test] 50/200 (7.8s)
+[small/test] 51/200 (7.5s)
+[small/test] 52/200 (9.0s)
+[small/test] 53/200 (10.1s)
+[small/test] 54/200 (10.5s)
+[small/test] 55/200 (9.1s)
+[small/test] 56/200 (4.6s)
+[small/test] 57/200 (6.2s)
+[small/test] 58/200 (11.6s)
+[small/test] 59/200 (8.4s)
+[small/test] 60/200 (4.8s)
+[small/test] 61/200 (10.3s)
+[small/test] 62/200 (8.2s)
+[small/test] 63/200 (12.0s)
+[small/test] 64/200 (10.0s)
+[small/test] 65/200 (8.2s)
+[small/test] 66/200 (8.2s)
+[small/test] 67/200 (7.7s)
+[small/test] 68/200 (8.5s)
+[small/test] 69/200 (8.9s)
+[small/test] 70/200 (6.4s)
+[small/test] 71/200 (8.4s)
+[small/test] 72/200 (4.3s)
+[small/test] 73/200 (7.3s)
+[small/test] 74/200 (9.0s)
+[small/test] 75/200 (10.4s)
+[small/test] 76/200 (10.3s)
+[small/test] 77/200 (12.8s)
+[small/test] 78/200 (10.0s)
+[small/test] 79/200 (16.0s)
+[small/test] 80/200 (4.1s)
+[small/test] 81/200 (7.6s)
+[small/test] 82/200 (8.0s)
+[small/test] 83/200 (4.4s)
+[small/test] 84/200 (6.1s)
+[small/test] 85/200 (6.7s)
+[small/test] 86/200 (8.2s)
+[small/test] 87/200 (9.1s)
+[small/test] 88/200 (22.7s)
+[small/test] 89/200 (9.6s)
+[small/test] 90/200 (7.0s)
+[small/test] 91/200 (8.4s)
+[small/test] 92/200 (8.1s)
+[small/test] 93/200 (9.5s)
+[small/test] 94/200 (9.3s)
+[small/test] 95/200 (11.7s)
+[small/test] 96/200 (8.1s)
+[small/test] 97/200 (4.7s)
+[small/test] 98/200 (11.8s)
+[small/test] 99/200 (9.5s)
+[small/test] 100/200 (7.2s)
+[small/test] 101/200 (12.3s)
+[small/test] 102/200 (7.3s)
+[small/test] 103/200 (5.8s)
+[small/test] 104/200 (6.1s)
+[small/test] 105/200 (8.6s)
+[small/test] 106/200 (5.6s)
+[small/test] 107/200 (9.1s)
+[small/test] 108/200 (12.3s)
+[small/test] 109/200 (9.1s)
+[small/test] 110/200 (7.7s)
+[small/test] 111/200 (8.4s)
+[small/test] 112/200 (12.8s)
+[small/test] 113/200 (8.3s)
+[small/test] 114/200 (5.8s)
+[small/test] 115/200 (11.7s)
+[small/test] 116/200 (14.3s)
+[small/test] 117/200 (9.8s)
+[small/test] 118/200 (4.6s)
+[small/test] 119/200 (11.1s)
+[small/test] 120/200 (19.6s)
+[small/test] 121/200 (6.9s)
+[small/test] 122/200 (7.6s)
+[small/test] 123/200 (9.1s)
+[small/test] 124/200 (11.1s)
+[small/test] 125/200 (7.3s)
+[small/test] 126/200 (9.9s)
+[small/test] 127/200 (3.7s)
+[small/test] 128/200 (4.2s)
+[small/test] 129/200 (10.2s)
+[small/test] 130/200 (10.8s)
+[small/test] 131/200 (6.2s)
+[small/test] 132/200 (3.6s)
+[small/test] 133/200 (9.0s)
+[small/test] 134/200 (8.1s)
+[small/test] 135/200 (4.6s)
+[small/test] 136/200 (6.3s)
+[small/test] 137/200 (3.3s)
+[small/test] 138/200 (10.0s)
+[small/test] 139/200 (12.0s)
+[small/test] 140/200 (6.4s)
+[small/test] 141/200 (6.5s)
+[small/test] 142/200 (11.6s)
+[small/test] 143/200 (7.4s)
+[small/test] 144/200 (12.5s)
+[small/test] 145/200 (8.3s)
+[small/test] 146/200 (9.9s)
+[small/test] 147/200 (5.7s)
+[small/test] 148/200 (11.7s)
+[small/test] 149/200 (10.1s)
+[small/test] 150/200 (8.1s)
+[small/test] 151/200 (13.8s)
+[small/test] 152/200 (13.1s)
+[small/test] 153/200 (6.5s)
+[small/test] 154/200 (16.2s)
+[small/test] 155/200 (8.8s)
+[small/test] 156/200 (12.4s)
+[small/test] 157/200 (9.1s)
+[small/test] 158/200 (13.6s)
+[small/test] 159/200 (7.1s)
+[small/test] 160/200 (6.0s)
+[small/test] 161/200 (5.3s)
+[small/test] 162/200 (8.6s)
+[small/test] 163/200 (11.9s)
+[small/test] 164/200 (8.0s)
+[small/test] 165/200 (10.8s)
+[small/test] 166/200 (8.8s)
+[small/test] 167/200 (7.0s)
+[small/test] 168/200 (9.8s)
+[small/test] 169/200 (5.5s)
+[small/test] 170/200 (8.9s)
+[small/test] 171/200 (6.1s)
+[small/test] 172/200 (7.7s)
+[small/test] 173/200 (13.7s)
+[small/test] 174/200 (10.7s)
+[small/test] 175/200 (10.3s)
+[small/test] 176/200 (11.2s)
+[small/test] 177/200 (6.4s)
+[small/test] 178/200 (14.1s)
+[small/test] 179/200 (8.5s)
+[small/test] 180/200 (5.6s)
+[small/test] 181/200 (6.5s)
+[small/test] 182/200 (12.7s)
+[small/test] 183/200 (10.8s)
+[small/test] 184/200 (10.5s)
+[small/test] 185/200 (14.2s)
+[small/test] 186/200 (5.5s)
+[small/test] 187/200 (13.5s)
+[small/test] 188/200 (12.3s)
+[small/test] 189/200 (7.7s)
+[small/test] 190/200 (11.8s)
+[small/test] 191/200 (5.0s)
+[small/test] 192/200 (6.7s)
+[small/test] 193/200 (9.7s)
+[small/test] 194/200 (11.2s)
+[small/test] 195/200 (8.1s)
+[small/test] 196/200 (7.5s)
+[small/test] 197/200 (5.4s)
+[small/test] 198/200 (7.1s)
+[small/test] 199/200 (9.9s)
+[small/test] 200/200 (9.5s)
+$ python scripts/generate.py --role large --split test --limit 200
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/399 [00:00<00:50,  7.95it/s]
+Loading weights:   1%|          | 2/399 [00:00<00:58,  6.77it/s]
+Loading weights:   4%|▍         | 17/399 [00:00<00:06, 58.36it/s]
+Loading weights:  10%|▉         | 39/399 [00:00<00:03, 111.53it/s]
+Loading weights:  15%|█▌        | 61/399 [00:00<00:02, 144.56it/s]
+Loading weights:  21%|██        | 83/399 [00:00<00:01, 168.00it/s]
+Loading weights:  26%|██▋       | 105/399 [00:00<00:01, 180.85it/s]
+Loading weights:  32%|███▏      | 127/399 [00:00<00:01, 192.20it/s]
+Loading weights:  37%|███▋      | 149/399 [00:01<00:01, 193.42it/s]
+Loading weights:  43%|████▎     | 171/399 [00:01<00:01, 198.51it/s]
+Loading weights:  48%|████▊     | 193/399 [00:01<00:01, 199.87it/s]
+Loading weights:  54%|█████▍    | 215/399 [00:01<00:00, 201.90it/s]
+Loading weights:  59%|█████▉    | 237/399 [00:01<00:00, 202.98it/s]
+Loading weights:  65%|██████▍   | 259/399 [00:01<00:00, 205.85it/s]
+Loading weights:  70%|███████   | 281/399 [00:01<00:00, 205.25it/s]
+Loading weights:  76%|███████▌  | 303/399 [00:01<00:00, 204.26it/s]
+Loading weights:  81%|████████▏ | 325/399 [00:01<00:00, 204.48it/s]
+Loading weights:  87%|████████▋ | 347/399 [00:01<00:00, 205.53it/s]
+Loading weights:  92%|█████████▏| 369/399 [00:02<00:00, 202.19it/s]
+Loading weights:  98%|█████████▊| 391/399 [00:02<00:00, 202.38it/s]
+Loading weights: 100%|██████████| 399/399 [00:02<00:00, 180.46it/s]
+[large/test] 1/200 (9.9s)
+[large/test] 2/200 (5.4s)
+[large/test] 3/200 (15.4s)
+[large/test] 4/200 (7.3s)
+[large/test] 5/200 (13.0s)
+[large/test] 6/200 (11.3s)
+[large/test] 7/200 (10.3s)
+[large/test] 8/200 (16.0s)
+[large/test] 9/200 (21.5s)
+[large/test] 10/200 (11.6s)
+[large/test] 11/200 (10.7s)
+[large/test] 12/200 (9.9s)
+[large/test] 13/200 (14.5s)
+[large/test] 14/200 (18.4s)
+[large/test] 15/200 (13.7s)
+[large/test] 16/200 (11.6s)
+[large/test] 17/200 (7.7s)
+[large/test] 18/200 (13.4s)
+[large/test] 19/200 (7.6s)
+[large/test] 20/200 (16.4s)
+[large/test] 21/200 (14.0s)
+[large/test] 22/200 (8.4s)
+[large/test] 23/200 (7.3s)
+[large/test] 24/200 (7.3s)
+[large/test] 25/200 (6.6s)
+[large/test] 26/200 (14.3s)
+[large/test] 27/200 (9.6s)
+[large/test] 28/200 (9.4s)
+[large/test] 29/200 (10.2s)
+[large/test] 30/200 (9.1s)
+[large/test] 31/200 (11.0s)
+[large/test] 32/200 (14.5s)
+[large/test] 33/200 (8.2s)
+[large/test] 34/200 (11.1s)
+[large/test] 35/200 (12.3s)
+[large/test] 36/200 (10.6s)
+[large/test] 37/200 (9.7s)
+[large/test] 38/200 (18.1s)
+[large/test] 39/200 (10.8s)
+[large/test] 40/200 (18.1s)
+[large/test] 41/200 (10.0s)
+[large/test] 42/200 (12.1s)
+[large/test] 43/200 (8.4s)
+[large/test] 44/200 (17.1s)
+[large/test] 45/200 (13.4s)
+[large/test] 46/200 (12.2s)
+[large/test] 47/200 (13.3s)
+[large/test] 48/200 (15.3s)
+[large/test] 49/200 (7.5s)
+[large/test] 50/200 (9.7s)
+[large/test] 51/200 (10.2s)
+[large/test] 52/200 (11.9s)
+[large/test] 53/200 (12.2s)
+[large/test] 54/200 (12.8s)
+[large/test] 55/200 (10.4s)
+[large/test] 56/200 (7.7s)
+[large/test] 57/200 (6.0s)
+[large/test] 58/200 (11.2s)
+[large/test] 59/200 (10.1s)
+[large/test] 60/200 (5.7s)
+[large/test] 61/200 (15.4s)
+[large/test] 62/200 (10.1s)
+[large/test] 63/200 (23.3s)
+[large/test] 64/200 (15.6s)
+[large/test] 65/200 (10.0s)
+[large/test] 66/200 (8.5s)
+[large/test] 67/200 (9.5s)
+[large/test] 68/200 (11.3s)
+[large/test] 69/200 (10.3s)
+[large/test] 70/200 (8.4s)
+[large/test] 71/200 (10.0s)
+[large/test] 72/200 (5.8s)
+[large/test] 73/200 (7.5s)
+[large/test] 74/200 (14.3s)
+[large/test] 75/200 (9.4s)
+[large/test] 76/200 (14.2s)
+[large/test] 77/200 (15.5s)
+[large/test] 78/200 (11.9s)
+[large/test] 79/200 (20.7s)
+[large/test] 80/200 (6.0s)
+[large/test] 81/200 (11.2s)
+[large/test] 82/200 (7.4s)
+[large/test] 83/200 (5.9s)
+[large/test] 84/200 (7.8s)
+[large/test] 85/200 (10.4s)
+[large/test] 86/200 (8.1s)
+[large/test] 87/200 (9.6s)
+[large/test] 88/200 (20.0s)
+[large/test] 89/200 (7.4s)
+[large/test] 90/200 (5.7s)
+[large/test] 91/200 (9.5s)
+[large/test] 92/200 (10.6s)
+[large/test] 93/200 (13.2s)
+[large/test] 94/200 (16.5s)
+[large/test] 95/200 (13.3s)
+[large/test] 96/200 (10.6s)
+[large/test] 97/200 (5.8s)
+[large/test] 98/200 (12.0s)
+[large/test] 99/200 (15.9s)
+[large/test] 100/200 (10.0s)
+[large/test] 101/200 (15.6s)
+[large/test] 102/200 (10.1s)
+[large/test] 103/200 (10.8s)
+[large/test] 104/200 (11.1s)
+[large/test] 105/200 (8.9s)
+[large/test] 106/200 (6.6s)
+[large/test] 107/200 (11.6s)
+[large/test] 108/200 (22.9s)
+[large/test] 109/200 (12.9s)
+[large/test] 110/200 (10.3s)
+[large/test] 111/200 (12.3s)
+[large/test] 112/200 (15.4s)
+[large/test] 113/200 (8.7s)
+[large/test] 114/200 (5.7s)
+[large/test] 115/200 (17.7s)
+[large/test] 116/200 (21.0s)
+[large/test] 117/200 (13.1s)
+[large/test] 118/200 (7.5s)
+[large/test] 119/200 (11.5s)
+[large/test] 120/200 (29.1s)
+[large/test] 121/200 (7.5s)
+[large/test] 122/200 (10.7s)
+[large/test] 123/200 (9.7s)
+[large/test] 124/200 (11.9s)
+[large/test] 125/200 (11.7s)
+[large/test] 126/200 (12.6s)
+[large/test] 127/200 (6.7s)
+[large/test] 128/200 (6.9s)
+[large/test] 129/200 (14.7s)
+[large/test] 130/200 (14.4s)
+[large/test] 131/200 (9.0s)
+[large/test] 132/200 (6.5s)
+[large/test] 133/200 (10.4s)
+[large/test] 134/200 (9.6s)
+[large/test] 135/200 (7.2s)
+[large/test] 136/200 (7.7s)
+[large/test] 137/200 (6.5s)
+[large/test] 138/200 (12.2s)
+[large/test] 139/200 (12.6s)
+[large/test] 140/200 (7.8s)
+[large/test] 141/200 (8.9s)
+[large/test] 142/200 (13.7s)
+[large/test] 143/200 (6.9s)
+[large/test] 144/200 (9.7s)
+[large/test] 145/200 (10.0s)
+[large/test] 146/200 (12.0s)
+[large/test] 147/200 (7.3s)
+[large/test] 148/200 (18.5s)
+[large/test] 149/200 (9.5s)
+[large/test] 150/200 (11.4s)
+[large/test] 151/200 (17.0s)
+[large/test] 152/200 (13.5s)
+[large/test] 153/200 (8.4s)
+[large/test] 154/200 (21.1s)
+[large/test] 155/200 (14.2s)
+[large/test] 156/200 (18.4s)
+[large/test] 157/200 (7.8s)
+[large/test] 158/200 (17.9s)
+[large/test] 159/200 (10.0s)
+[large/test] 160/200 (6.5s)
+[large/test] 161/200 (9.7s)
+[large/test] 162/200 (10.7s)
+[large/test] 163/200 (11.5s)
+[large/test] 164/200 (15.1s)
+[large/test] 165/200 (12.0s)
+[large/test] 166/200 (13.2s)
+[large/test] 167/200 (7.6s)
+[large/test] 168/200 (14.2s)
+[large/test] 169/200 (4.2s)
+[large/test] 170/200 (10.0s)
+[large/test] 171/200 (9.9s)
+[large/test] 172/200 (10.6s)
+[large/test] 173/200 (15.8s)
+[large/test] 174/200 (12.6s)
+[large/test] 175/200 (11.4s)
+[large/test] 176/200 (15.2s)
+[large/test] 177/200 (9.8s)
+[large/test] 178/200 (17.6s)
+[large/test] 179/200 (10.6s)
+[large/test] 180/200 (8.6s)
+[large/test] 181/200 (8.1s)
+[large/test] 182/200 (10.9s)
+[large/test] 183/200 (16.7s)
+[large/test] 184/200 (17.1s)
+[large/test] 185/200 (23.8s)
+[large/test] 186/200 (7.2s)
+[large/test] 187/200 (16.6s)
+[large/test] 188/200 (16.2s)
+[large/test] 189/200 (11.3s)
+[large/test] 190/200 (12.7s)
+[large/test] 191/200 (6.2s)
+[large/test] 192/200 (8.0s)
+[large/test] 193/200 (13.2s)
+[large/test] 194/200 (15.2s)
+[large/test] 195/200 (6.4s)
+[large/test] 196/200 (8.6s)
+[large/test] 197/200 (6.5s)
+[large/test] 198/200 (9.5s)
+[large/test] 199/200 (13.0s)
+[large/test] 200/200 (15.7s)
+== 3. Check of each split: train val
+$ python scripts/inspect_cache.py --split train
+small n= 1500 acc=0.853 no_answer=0 cut_off=8 mean_tokens=284 mean_latency=4.98s
+large n= 1500 acc=0.953 no_answer=0 cut_off=1 mean_tokens=273 mean_latency=12.34s
+
+joined n=1500
+  escalation helps (small wrong, large right): 0.116
+  escalation hurts (small right, large wrong): 0.017
+  oracle ceiling (either right):               0.969
+
+AUROC for a wrong small answer (0.5 = no signal):
+  q_len          0.678
+  resp_len       0.735
+  mean_logprob   0.742
+  sum_logprob    0.783
+  lp_min         0.712
+  lp_q10         0.726
+  lp_q25         0.749
+  lp_q50         0.692
+  mean_entropy   0.756
+  ent_max        0.743
+  ent_q90        0.736
+  margin_mean    0.735
+  margin_min     0.556
+  margin_q10     0.722
+  ans_logprob    0.569
+  ans_margin     0.568
+  ans_found      0.514
+  tail_logprob   0.540
+  n_steps        0.606
+  q_numbers      0.569
+  resp_numbers   0.695
+  p_true         0.703
+  agree_rate     0.876
+  n_distinct     0.819
+  temp_kl_mean   0.773
+  temp_kl_max    0.756
+  temp_logratio_mean 0.760
+$ python scripts/inspect_cache.py --split val
+small n=  500 acc=0.868 no_answer=0 cut_off=1 mean_tokens=279 mean_latency=5.06s
+large n=  500 acc=0.952 no_answer=0 cut_off=4 mean_tokens=275 mean_latency=13.95s
+
+joined n=500
+  escalation helps (small wrong, large right): 0.100
+  escalation hurts (small right, large wrong): 0.016
+  oracle ceiling (either right):               0.968
+
+AUROC for a wrong small answer (0.5 = no signal):
+  q_len          0.658
+  resp_len       0.732
+  mean_logprob   0.774
+  sum_logprob    0.806
+  lp_min         0.777
+  lp_q10         0.762
+  lp_q25         0.776
+  lp_q50         0.701
+  mean_entropy   0.782
+  ent_max        0.779
+  ent_q90        0.761
+  margin_mean    0.765
+  margin_min     0.574
+  margin_q10     0.758
+  ans_logprob    0.592
+  ans_margin     0.592
+  ans_found      0.501
+  tail_logprob   0.557
+  n_steps        0.657
+  q_numbers      0.613
+  resp_numbers   0.690
+  p_true         0.708
+  agree_rate     0.884
+  n_distinct     0.842
+  temp_kl_mean   0.790
+  temp_kl_max    0.713
+  temp_logratio_mean 0.782
+== 4. Missed-error analysis on val
+$ python scripts/run_error_analysis.py --stage val --signals proposal_v1 combo_free proposal_plus_consistency proposal_plus_temperature proposal_plus_temperature_consistency --objective accuracy
+val: n=500, small wrong 13.2% (66), fixable (small wrong, large right) 10.0% (50), both wrong 3.2%
+cut-offs tuned for accuracy
+
+== proposal_v1 (4 signals): keeps the small answer when P(small correct) > 74% at 10% budget, 88% at 30% budget, 90% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 434, 'wrong, escalated (caught)': 51, 'wrong, kept (missed)': 15}; average over 20 orders: 22.5 errors missed
+   15 missed errors in missed_proposal_v1.csv (large model right on 12)
+
+== combo_free (3 signals): keeps the small answer when P(small correct) > 70% at 10% budget, 87% at 30% budget, 91% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 434, 'wrong, escalated (caught)': 46, 'wrong, kept (missed)': 20}; average over 20 orders: 25.2 errors missed
+   20 missed errors in missed_combo_free.csv (large model right on 17)
+
+== proposal_plus_consistency (6 signals): keeps the small answer when P(small correct) > 58% at 10% budget, 91% at 30% budget, 93% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 434, 'wrong, escalated (caught)': 56, 'wrong, kept (missed)': 10}; average over 20 orders: 10.0 errors missed
+   10 missed errors in missed_proposal_plus_consistency.csv (large model right on 5)
+
+== proposal_plus_temperature (7 signals): keeps the small answer when P(small correct) > 70% at 10% budget, 89% at 30% budget, 90% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 434, 'wrong, escalated (caught)': 53, 'wrong, kept (missed)': 13}; average over 20 orders: 23.7 errors missed
+   13 missed errors in missed_proposal_plus_temperature.csv (large model right on 10)
+
+== proposal_plus_temperature_consistency (9 signals): keeps the small answer when P(small correct) > 58% at 10% budget, 92% at 30% budget, 94% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 434, 'wrong, escalated (caught)': 57, 'wrong, kept (missed)': 9}; average over 20 orders: 9.2 errors missed
+   9 missed errors in missed_proposal_plus_temperature_consistency.csv (large model right on 5)
+
+Budget table:
+                           signal_set  budget  escalated_pct  kept_pct  wrong_among_kept_pct  errors_missed_pct  fixable_missed_pct  wasted_escalations_pct
+                          proposal_v1     0.1            9.6      90.4                   9.8               67.0                70.1                    54.9
+                          proposal_v1     0.3           29.7      70.3                   6.4               34.1                35.6                    70.7
+                          proposal_v1     0.5           42.5      57.5                   4.2               18.4                18.3                    74.7
+                           combo_free     0.1            8.9      91.1                   9.1               62.6                66.6                    44.3
+                           combo_free     0.3           29.1      70.9                   7.1               38.2                41.5                    71.9
+                           combo_free     0.5           48.1      51.9                   5.4               21.1                25.0                    78.4
+            proposal_plus_consistency     0.1            9.0      91.0                   6.4               44.0                40.8                    17.7
+            proposal_plus_consistency     0.3           20.0      80.0                   2.5               15.2                10.0                    44.0
+            proposal_plus_consistency     0.5           25.0      75.0                   2.4               13.6                10.0                    54.4
+            proposal_plus_temperature     0.1            8.8      91.1                   9.8               67.8                71.9                    52.0
+            proposal_plus_temperature     0.3           29.9      70.1                   6.8               35.9                36.1                    71.7
+            proposal_plus_temperature     0.5           42.5      57.5                   3.9               16.9                18.3                    74.2
+proposal_plus_temperature_consistency     0.1            9.0      91.0                   6.4               43.9                40.6                    17.4
+proposal_plus_temperature_consistency     0.3           22.5      77.5                   2.4               14.0                10.5                    49.6
+proposal_plus_temperature_consistency     0.5           27.6      72.4                   2.2               12.1                10.0                    58.0
+
+Confidence buckets (how many errors sit above a fixed confidence threshold):
+                           signal_set  p_above  questions_pct  wrong_within_pct  share_of_all_errors_pct
+                          proposal_v1     0.80           82.0               8.0                     50.0
+                          proposal_v1     0.85           73.6               6.0                     33.3
+                          proposal_v1     0.90           58.6               4.1                     18.2
+                          proposal_v1     0.95           22.2               0.9                      1.5
+                           combo_free     0.80           83.4               7.7                     48.5
+                           combo_free     0.85           73.6               6.8                     37.9
+                           combo_free     0.90           54.8               5.1                     21.2
+                           combo_free     0.95           12.0               1.7                      1.5
+            proposal_plus_consistency     0.80           84.0               3.8                     24.2
+            proposal_plus_consistency     0.85           83.2               3.6                     22.7
+            proposal_plus_consistency     0.90           80.6               2.7                     16.7
+            proposal_plus_consistency     0.95           66.2               2.1                     10.6
+            proposal_plus_temperature     0.80           82.0               7.8                     48.5
+            proposal_plus_temperature     0.85           73.8               6.0                     33.3
+            proposal_plus_temperature     0.90           58.6               3.8                     16.7
+            proposal_plus_temperature     0.95           23.8               0.8                      1.5
+proposal_plus_temperature_consistency     0.80           84.0               3.6                     22.7
+proposal_plus_temperature_consistency     0.85           83.0               3.1                     19.7
+proposal_plus_temperature_consistency     0.90           80.8               3.0                     18.2
+proposal_plus_temperature_consistency     0.95           65.2               2.1                     10.6
+
+Threshold sweep, no budget (keep the small answer when P(small correct) >= t):
+                           signal_set  keep_if_p_at_least  escalated_pct  wrong_among_kept_pct  errors_caught_pct  wasted_escalations_pct  accuracy_pct
+                          proposal_v1                0.60            6.2                 10.02              28.79                   38.71          88.4
+                          proposal_v1                0.70           10.2                  9.35              36.36                   52.94          89.2
+                          proposal_v1                0.80           18.0                  8.05              50.00                   63.33          90.0
+                          proposal_v1                0.85           26.4                  5.98              66.67                   66.67          92.0
+                          proposal_v1                0.90           41.4                  4.10              81.82                   73.91          93.6
+                          proposal_v1                0.95           77.8                  0.90              98.48                   83.29          95.0
+                           combo_free                0.60            6.6                 10.06              28.79                   42.42          89.0
+                           combo_free                0.70           10.0                  8.44              42.42                   44.00          89.8
+                           combo_free                0.80           16.6                  7.67              51.52                   59.04          90.6
+                           combo_free                0.85           26.4                  6.79              62.12                   68.94          91.4
+                           combo_free                0.90           45.2                  5.11              78.79                   76.99          92.8
+                           combo_free                0.95           88.0                  1.67              98.48                   85.23          95.0
+            proposal_plus_consistency                0.60           11.0                  4.94              66.67                   20.00          93.4
+            proposal_plus_consistency                0.70           12.8                  4.36              71.21                   26.56          93.6
+            proposal_plus_consistency                0.80           16.0                  3.81              75.76                   37.50          93.8
+            proposal_plus_consistency                0.85           16.8                  3.61              77.27                   39.29          93.8
+            proposal_plus_consistency                0.90           19.4                  2.73              83.33                   43.30          94.6
+            proposal_plus_consistency                0.95           33.8                  2.11              89.39                   65.09          94.6
+            proposal_plus_temperature                0.60            6.8                 10.09              28.79                   44.12          88.4
+            proposal_plus_temperature                0.70           10.2                  9.35              36.36                   52.94          89.2
+            proposal_plus_temperature                0.80           18.0                  7.80              51.52                   62.22          90.4
+            proposal_plus_temperature                0.85           26.2                  5.96              66.67                   66.41          92.0
+            proposal_plus_temperature                0.90           41.4                  3.75              83.33                   73.43          93.6
+            proposal_plus_temperature                0.95           76.2                  0.84              98.48                   82.94          95.2
+proposal_plus_temperature_consistency                0.60           10.8                  5.16              65.15                   20.37          93.2
+proposal_plus_temperature_consistency                0.70           12.8                  4.13              72.73                   25.00          93.8
+proposal_plus_temperature_consistency                0.80           16.0                  3.57              77.27                   36.25          93.8
+proposal_plus_temperature_consistency                0.85           17.0                  3.13              80.30                   37.65          94.2
+proposal_plus_temperature_consistency                0.90           19.2                  2.97              81.82                   43.75          94.4
+proposal_plus_temperature_consistency                0.95           34.8                  2.15              89.39                   66.09          94.6
+
+Signals that best separate wrong from right among the KEPT answers (30% budget):
+  combo_free: agree_rate 0.84, n_distinct 0.80, sum_logprob 0.78, q_numbers 0.72, resp_len 0.72
+  proposal_plus_consistency: sum_logprob 0.69, ent_max 0.68, temp_kl_mean 0.68, temp_logratio_mean 0.67, p_small_correct 0.67
+  proposal_plus_temperature: agree_rate 0.80, temp_kl_mean 0.72, n_distinct 0.71, temp_logratio_mean 0.71, lp_q25 0.71
+  proposal_plus_temperature_consistency: p_true 0.70, sum_logprob 0.69, temp_kl_mean 0.67, lp_min 0.66, ent_max 0.66
+  proposal_v1: agree_rate 0.79, n_distinct 0.71, lp_min 0.71, lp_q25 0.70, temp_kl_mean 0.70
+Validation numbers are optimistic: the cut-offs were tuned on this split.
+results written to results/errors/val_accuracy
+$ python scripts/run_error_analysis.py --stage val --signals proposal_v1 combo_free proposal_plus_consistency proposal_plus_temperature proposal_plus_temperature_consistency --objective reward
+val: n=500, small wrong 13.2% (66), fixable (small wrong, large right) 10.0% (50), both wrong 3.2%
+cut-offs tuned for reward
+
+== proposal_v1 (4 signals): keeps the small answer when P(small correct) > 52% at 10% budget, 86% at 30% budget, 88% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 434, 'wrong, escalated (caught)': 47, 'wrong, kept (missed)': 19}; average over 20 orders: 20.9 errors missed
+   19 missed errors in missed_proposal_v1.csv (large model right on 16)
+
+== combo_free (3 signals): keeps the small answer when P(small correct) > 70% at 10% budget, 79% at 30% budget, 79% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 434, 'wrong, kept (missed)': 33, 'wrong, escalated (caught)': 33}; average over 20 orders: 33.0 errors missed
+   33 missed errors in missed_combo_free.csv (large model right on 27)
+
+== proposal_plus_consistency (6 signals): keeps the small answer when P(small correct) > 58% at 10% budget, 91% at 30% budget, 91% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 434, 'wrong, escalated (caught)': 56, 'wrong, kept (missed)': 10}; average over 20 orders: 10.0 errors missed
+   10 missed errors in missed_proposal_plus_consistency.csv (large model right on 5)
+
+== proposal_plus_temperature (7 signals): keeps the small answer when P(small correct) > 50% at 10% budget, 86% at 30% budget, 89% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 434, 'wrong, escalated (caught)': 46, 'wrong, kept (missed)': 20}; average over 20 orders: 21.8 errors missed
+   20 missed errors in missed_proposal_plus_temperature.csv (large model right on 16)
+
+== proposal_plus_temperature_consistency (9 signals): keeps the small answer when P(small correct) > 58% at 10% budget, 87% at 30% budget, 87% at 50% budget
+   at 30% budget, kept in most orders: {'small right': 434, 'wrong, escalated (caught)': 54, 'wrong, kept (missed)': 12}; average over 20 orders: 12.0 errors missed
+   12 missed errors in missed_proposal_plus_temperature_consistency.csv (large model right on 6)
+
+Budget table:
+                           signal_set  budget  escalated_pct  kept_pct  wrong_among_kept_pct  errors_missed_pct  fixable_missed_pct  wasted_escalations_pct
+                          proposal_v1     0.1            5.0      95.0                  10.1               72.9                80.1                    28.1
+                          proposal_v1     0.3           26.6      73.4                   5.7               31.7                34.8                    66.1
+                          proposal_v1     0.5           35.0      65.0                   4.6               22.7                24.0                    70.9
+                           combo_free     0.1            8.9      91.1                   9.1               62.6                66.6                    44.3
+                           combo_free     0.3           15.0      85.0                   7.8               50.0                54.0                    56.0
+                           combo_free     0.5           15.0      85.0                   7.8               50.0                54.0                    56.0
+            proposal_plus_consistency     0.1            9.0      91.0                   6.4               44.0                40.8                    17.7
+            proposal_plus_consistency     0.3           20.0      80.0                   2.5               15.2                10.0                    44.0
+            proposal_plus_consistency     0.5           20.0      80.0                   2.5               15.2                10.0                    44.0
+            proposal_plus_temperature     0.1            5.0      95.0                   9.9               71.4                78.1                    24.1
+            proposal_plus_temperature     0.3           26.6      73.4                   5.9               33.0                34.7                    66.8
+            proposal_plus_temperature     0.5           37.6      62.4                   4.2               19.7                20.0                    71.8
+proposal_plus_temperature_consistency     0.1            9.0      91.0                   6.4               43.9                40.6                    17.4
+proposal_plus_temperature_consistency     0.3           17.6      82.4                   2.9               18.2                12.0                    38.6
+proposal_plus_temperature_consistency     0.5           17.6      82.4                   2.9               18.2                12.0                    38.6
+
+Confidence buckets (how many errors sit above a fixed confidence threshold):
+                           signal_set  p_above  questions_pct  wrong_within_pct  share_of_all_errors_pct
+                          proposal_v1     0.80           82.0               8.0                     50.0
+                          proposal_v1     0.85           73.6               6.0                     33.3
+                          proposal_v1     0.90           58.6               4.1                     18.2
+                          proposal_v1     0.95           22.2               0.9                      1.5
+                           combo_free     0.80           83.4               7.7                     48.5
+                           combo_free     0.85           73.6               6.8                     37.9
+                           combo_free     0.90           54.8               5.1                     21.2
+                           combo_free     0.95           12.0               1.7                      1.5
+            proposal_plus_consistency     0.80           84.0               3.8                     24.2
+            proposal_plus_consistency     0.85           83.2               3.6                     22.7
+            proposal_plus_consistency     0.90           80.6               2.7                     16.7
+            proposal_plus_consistency     0.95           66.2               2.1                     10.6
+            proposal_plus_temperature     0.80           82.0               7.8                     48.5
+            proposal_plus_temperature     0.85           73.8               6.0                     33.3
+            proposal_plus_temperature     0.90           58.6               3.8                     16.7
+            proposal_plus_temperature     0.95           23.8               0.8                      1.5
+proposal_plus_temperature_consistency     0.80           84.0               3.6                     22.7
+proposal_plus_temperature_consistency     0.85           83.0               3.1                     19.7
+proposal_plus_temperature_consistency     0.90           80.8               3.0                     18.2
+proposal_plus_temperature_consistency     0.95           65.2               2.1                     10.6
+
+Threshold sweep, no budget (keep the small answer when P(small correct) >= t):
+                           signal_set  keep_if_p_at_least  escalated_pct  wrong_among_kept_pct  errors_caught_pct  wasted_escalations_pct  accuracy_pct
+                          proposal_v1                0.60            6.2                 10.02              28.79                   38.71          88.4
+                          proposal_v1                0.70           10.2                  9.35              36.36                   52.94          89.2
+                          proposal_v1                0.80           18.0                  8.05              50.00                   63.33          90.0
+                          proposal_v1                0.85           26.4                  5.98              66.67                   66.67          92.0
+                          proposal_v1                0.90           41.4                  4.10              81.82                   73.91          93.6
+                          proposal_v1                0.95           77.8                  0.90              98.48                   83.29          95.0
+                           combo_free                0.60            6.6                 10.06              28.79                   42.42          89.0
+                           combo_free                0.70           10.0                  8.44              42.42                   44.00          89.8
+                           combo_free                0.80           16.6                  7.67              51.52                   59.04          90.6
+                           combo_free                0.85           26.4                  6.79              62.12                   68.94          91.4
+                           combo_free                0.90           45.2                  5.11              78.79                   76.99          92.8
+                           combo_free                0.95           88.0                  1.67              98.48                   85.23          95.0
+            proposal_plus_consistency                0.60           11.0                  4.94              66.67                   20.00          93.4
+            proposal_plus_consistency                0.70           12.8                  4.36              71.21                   26.56          93.6
+            proposal_plus_consistency                0.80           16.0                  3.81              75.76                   37.50          93.8
+            proposal_plus_consistency                0.85           16.8                  3.61              77.27                   39.29          93.8
+            proposal_plus_consistency                0.90           19.4                  2.73              83.33                   43.30          94.6
+            proposal_plus_consistency                0.95           33.8                  2.11              89.39                   65.09          94.6
+            proposal_plus_temperature                0.60            6.8                 10.09              28.79                   44.12          88.4
+            proposal_plus_temperature                0.70           10.2                  9.35              36.36                   52.94          89.2
+            proposal_plus_temperature                0.80           18.0                  7.80              51.52                   62.22          90.4
+            proposal_plus_temperature                0.85           26.2                  5.96              66.67                   66.41          92.0
+            proposal_plus_temperature                0.90           41.4                  3.75              83.33                   73.43          93.6
+            proposal_plus_temperature                0.95           76.2                  0.84              98.48                   82.94          95.2
+proposal_plus_temperature_consistency                0.60           10.8                  5.16              65.15                   20.37          93.2
+proposal_plus_temperature_consistency                0.70           12.8                  4.13              72.73                   25.00          93.8
+proposal_plus_temperature_consistency                0.80           16.0                  3.57              77.27                   36.25          93.8
+proposal_plus_temperature_consistency                0.85           17.0                  3.13              80.30                   37.65          94.2
+proposal_plus_temperature_consistency                0.90           19.2                  2.97              81.82                   43.75          94.4
+proposal_plus_temperature_consistency                0.95           34.8                  2.15              89.39                   66.09          94.6
+
+Signals that best separate wrong from right among the KEPT answers (30% budget):
+  combo_free: agree_rate 0.84, n_distinct 0.78, sum_logprob 0.73, q_numbers 0.70, lp_min 0.69
+  proposal_plus_consistency: sum_logprob 0.69, ent_max 0.68, temp_kl_mean 0.68, temp_logratio_mean 0.67, p_small_correct 0.67
+  proposal_plus_temperature: agree_rate 0.81, n_distinct 0.75, sum_logprob 0.70, p_small_correct 0.70, lp_min 0.70
+  proposal_plus_temperature_consistency: sum_logprob 0.72, ent_max 0.69, p_true 0.69, p_small_correct 0.69, resp_len 0.67
+  proposal_v1: agree_rate 0.80, n_distinct 0.74, lp_min 0.69, sum_logprob 0.69, temp_kl_mean 0.68
+Validation numbers are optimistic: the cut-offs were tuned on this split.
+results written to results/errors/val_reward
+== 5. The signal, routing and cost studies on val
+$ python scripts/run_signal_study.py --stage val
+signal families available: ['length', 'seq_prob', 'token_quantiles', 'entropy', 'margin', 'answer_tokens', 'structure', 'self_verification', 'consistency', 'temperature', 'query_embedding', 'response_embedding']
+
+Top signals (train AUROC):
+            signal          family  auroc_small_wrong  auroc_escalation_helps
+        agree_rate     consistency              0.876                   0.913
+        n_distinct     consistency              0.819                   0.846
+       sum_logprob        seq_prob              0.783                   0.774
+      temp_kl_mean     temperature              0.773                   0.764
+temp_logratio_mean     temperature              0.760                   0.751
+      mean_entropy         entropy              0.756                   0.748
+       temp_kl_max     temperature              0.756                   0.763
+            lp_q25 token_quantiles              0.749                   0.734
+           ent_max         entropy              0.743                   0.745
+      mean_logprob        seq_prob              0.742                   0.735
+           ent_q90         entropy              0.736                   0.728
+          resp_len          length              0.735                   0.727
+
+Forward selection, all families (train CV):
+  + consistency          -> 93.84%
+  + margin               -> 94.11%
+
+Forward selection, free families (train CV):
+  + temperature          -> 92.00%
+
+built 26 routers; evaluating...
+
+Routers on val (accuracy difference vs proposal_v1, pp, 95% CI; reward difference x100):
+                   router       group    model target  n_signals  accuracy  reward  diff_pp  ci_low_pp  ci_high_pp  reward_diff_pp                    extra_cost
+       all_logistic_helps     learned logistic  helps         59    0.9400  0.8057    2.502     1.4100      3.7100         -7.2546 1 prefill pass, k generations
+          consistency_yue  prior work logistic  small          2    0.9390  0.8143    2.410     1.1819      3.7220         -6.3917                 k generations
+           combo_selected combination logistic  small          5    0.9385  0.8116    2.356     1.2420      3.5740         -6.6665                 k generations
+proposal_plus_consistency combination logistic  small          6    0.9383  0.8108    2.336     1.2480      3.5101         -6.7455                 k generations
+        all_logistic_gain     learned logistic   gain         59    0.9382  0.8058    2.330     1.1640      3.5660         -7.2459 1 prefill pass, k generations
+              all_signals combination logistic  small         59    0.9377  0.8009    2.278     1.1680      3.4720         -7.7358 1 prefill pass, k generations
+             all_gbt_gain     learned      gbt   gain         59    0.9361  0.7993    2.114     1.0700      3.2380         -7.8930 1 prefill pass, k generations
+            all_gbt_helps     learned      gbt  helps         59    0.9348  0.7990    1.990     0.9100      3.1460         -7.9210 1 prefill pass, k generations
+            all_gbt_small     learned      gbt  small         59    0.9340  0.8013    1.910     0.9880      2.9300         -7.6876 1 prefill pass, k generations
+             all_mlp_gain     learned      mlp   gain         59    0.9234  0.7822    0.848     0.1840      1.5420         -9.6025 1 prefill pass, k generations
+            all_mlp_helps     learned      mlp  helps         59    0.9227  0.7863    0.776    -0.3840      1.9500         -9.1961 1 prefill pass, k generations
+            all_mlp_small     learned      mlp  small         59    0.9193  0.7778    0.434    -0.2980      1.1280        -10.0453 1 prefill pass, k generations
+    query_router_routellm  prior work logistic  small         16    0.9190  0.8823    0.404    -0.4880      1.2560          0.4111                1 prefill pass
+          quantiles_gupta  prior work logistic  small          5    0.9179  0.8793    0.296    -0.1980      0.8180          0.1091                          none
+    internal_state_azaria  prior work logistic  small         16    0.9175  0.8802    0.254    -0.5940      1.0980          0.2031                1 prefill pass
+proposal_plus_temperature combination logistic  small          7    0.9156  0.8791    0.064    -0.2260      0.3740          0.0861                          none
+              proposal_v1  prior work logistic  small          4    0.9149  0.8782    0.000     0.0000      0.0000          0.0000                          none
+           max_confidence  prior work logistic  small          1    0.9146  0.8807   -0.036    -0.9480      0.8420          0.2435                          none
+            free_gbt_gain     learned      gbt   gain         24    0.9141  0.8817   -0.084    -0.9880      0.7820          0.3523                          none
+           margin_ramirez  prior work logistic  small          3    0.9130  0.8822   -0.196    -1.1360      0.7360          0.4018                          none
+          entropy_malinin  prior work logistic  small          3    0.9124  0.8732   -0.250    -1.0300      0.5160         -0.4994                          none
+               combo_free combination logistic  small          3    0.9123  0.8755   -0.262    -0.9440      0.3960         -0.2718                          none
+      combo_free_mlp_gain     learned      mlp   gain          3    0.9114  0.8733   -0.356    -1.1260      0.3720         -0.4902                          none
+          p_true_kadavath  prior work logistic  small          1    0.9083  0.8782   -0.668    -2.0780      0.6480         -0.0044                1 prefill pass
+      combo_free_gbt_gain     learned      gbt   gain          3    0.9081  0.8777   -0.686    -1.6920      0.2560         -0.0523                          none
+            free_mlp_gain     learned      mlp   gain         24    0.9068  0.8735   -0.816    -1.6120     -0.0820         -0.4671                          none
+
+Oracle accuracy: 0.9639
+H1 (accuracy): combo_free vs consistency_yue: -2.67 [-4.03, -1.38] -> NOT SUPPORTED (below 0 pp)
+H1 (reward): combo_free vs consistency_yue: +6.12 [4.90, 7.27] -> SUPPORTED
+H3 (accuracy): all_logistic_helps vs combo_free: +2.76 [1.63, 4.00] -> SUPPORTED
+H3 (reward): all_logistic_helps vs combo_free: -6.98 [-8.03, -5.86] -> NOT SUPPORTED (below 0 pp)
+Validation numbers are optimistic: the cut-offs were tuned on this split.
+results written to results/signals/val
+$ python scripts/run_routing_study.py --stage val --signals proposal_v1 combo_free proposal_plus_consistency proposal_plus_temperature proposal_plus_temperature_consistency
+reward weights: accuracy 1.0, compute 0.1, budget 0.1; cut-offs tuned for accuracy
+signal set proposal_v1: 4 signals
+signal set combo_free: 3 signals
+signal set proposal_plus_consistency: 7 signals
+signal set proposal_plus_temperature: 7 signals
+signal set proposal_plus_temperature_consistency: 10 signals
+tuned threshold[proposal_v1]               kappa=0.00
+tuned threshold_pacing[proposal_v1]        kappa=0.20
+tuned gbt[proposal_v1]                     kappa=0.00
+tuned linucb[proposal_v1]                  kappa=0.10
+tuned linucb_budget_context[proposal_v1]   kappa=0.00
+tuned threshold[combo_free]                kappa=0.00
+tuned threshold_pacing[combo_free]         kappa=0.40
+tuned gbt[combo_free]                      kappa=0.00
+tuned linucb[combo_free]                   kappa=0.00
+tuned linucb_budget_context[combo_free]    kappa=0.40
+tuned threshold[proposal_plus_consistency] kappa=0.00
+tuned threshold_pacing[proposal_plus_consistency] kappa=0.10
+tuned gbt[proposal_plus_consistency]       kappa=0.00
+tuned linucb[proposal_plus_consistency]    kappa=0.00
+tuned linucb_budget_context[proposal_plus_consistency] kappa=0.00
+tuned threshold[proposal_plus_temperature] kappa=0.00
+tuned threshold_pacing[proposal_plus_temperature] kappa=0.00
+tuned gbt[proposal_plus_temperature]       kappa=0.00
+tuned linucb[proposal_plus_temperature]    kappa=0.20
+tuned linucb_budget_context[proposal_plus_temperature] kappa=0.20
+tuned threshold[proposal_plus_temperature_consistency] kappa=0.00
+tuned threshold_pacing[proposal_plus_temperature_consistency] kappa=0.05
+tuned gbt[proposal_plus_temperature_consistency] kappa=0.00
+tuned linucb[proposal_plus_temperature_consistency] kappa=0.20
+tuned linucb_budget_context[proposal_plus_temperature_consistency] kappa=0.00
+tuned linucb_length_only                   kappa=0.05
+tuned paper[yue2024_consistency]           kappa=0.00
+
+                                                              accuracy  reward  escalation_rate  tflops_per_q  quality_retention  gap_recovered  meets_95_retention
+policy                                                                                                                                                             
+oracle                                                          0.9639  0.9519           0.0959        2.0048             1.0125         1.1412                True
+threshold[proposal_plus_temperature_consistency]                0.9422  0.8130           0.2032        9.2092             0.9897         0.8831                True
+threshold_pacing[proposal_plus_temperature_consistency]         0.9421  0.8041           0.2987        9.7563             0.9896         0.8819                True
+threshold_pacing[proposal_plus_consistency]                     0.9418  0.8048           0.2898        9.6958             0.9893         0.8786                True
+linucb_budget_context[proposal_plus_temperature_consistency]    0.9415  0.8075           0.2618        9.5027             0.9890         0.8752                True
+threshold[proposal_plus_consistency]                            0.9413  0.8078           0.2483        9.4699             0.9888         0.8729                True
+linucb[proposal_plus_consistency]                               0.9402  0.8217           0.1129        8.5559             0.9876         0.8598                True
+linucb_budget_context[proposal_plus_consistency]                0.9401  0.8085           0.2466        9.3652             0.9875         0.8586                True
+linucb[proposal_plus_temperature_consistency]                   0.9399  0.8036           0.2813        9.6350             0.9873         0.8562                True
+gbt[proposal_plus_temperature_consistency]                      0.9392  0.8057           0.2335        9.4486             0.9865         0.8474                True
+gbt[proposal_plus_consistency]                                  0.9378  0.7994           0.2775        9.7069             0.9850         0.8305                True
+paper[yue2024_consistency]                                      0.9370  0.8118           0.1605        8.9492             0.9842         0.8214                True
+threshold_fixed85[proposal_plus_temperature_consistency]        0.9334  0.8108           0.1364        8.7828             0.9805         0.7790                True
+threshold_fixed85[proposal_plus_consistency]                    0.9319  0.8091           0.1364        8.7899             0.9789         0.7612                True
+paper[gupta2024_quantiles]                                      0.9171  0.8793           0.2866        3.4855             0.9634         0.5848                True
+threshold_pacing[proposal_plus_temperature]                     0.9156  0.8791           0.2700        3.3918             0.9617         0.5664                True
+threshold[proposal_plus_temperature]                            0.9156  0.8791           0.2700        3.3918             0.9617         0.5664                True
+gbt[proposal_plus_temperature]                                  0.9154  0.8772           0.2922        3.4490             0.9616         0.5648                True
+threshold_pacing[proposal_v1]                                   0.9153  0.8768           0.3016        3.5921             0.9614         0.5631                True
+threshold[proposal_v1]                                          0.9149  0.8782           0.2726        3.4127             0.9611         0.5588                True
+linucb_length_only                                              0.9136  0.8745           0.2907        3.5829             0.9597         0.5429                True
+linucb_budget_context[proposal_plus_temperature]                0.9135  0.8777           0.3016        3.4738             0.9595         0.5412                True
+linucb_budget_context[proposal_v1]                              0.9134  0.8771           0.3016        3.4626             0.9594         0.5402                True
+threshold_pacing[combo_free]                                    0.9128  0.8764           0.3016        3.4463             0.9588         0.5331                True
+linucb[proposal_v1]                                             0.9124  0.8766           0.3009        3.4516             0.9584         0.5286                True
+threshold[combo_free]                                           0.9123  0.8755           0.2898        3.3907             0.9583         0.5276                True
+paper[ramirez_mean_margin]                                      0.9123  0.8780           0.2876        3.2588             0.9583         0.5274                True
+linucb[proposal_plus_temperature]                               0.9120  0.8766           0.3016        3.4555             0.9580         0.5240                True
+gbt[proposal_v1]                                                0.9114  0.8721           0.2966        3.4444             0.9573         0.5162                True
+gbt[combo_free]                                                 0.9112  0.8738           0.2944        3.3846             0.9571         0.5138                True
+linucb[combo_free]                                              0.9110  0.8724           0.2981        3.4107             0.9569         0.5117                True
+paper[jitkrittum2023_confidence]                                0.9099  0.8751           0.2882        3.2844             0.9557         0.4983                True
+threshold_fixed85[proposal_plus_temperature]                    0.9089  0.8803           0.2052        2.9584             0.9547         0.4869                True
+threshold_fixed85[proposal_v1]                                  0.9088  0.8799           0.2071        2.9764             0.9546         0.4860                True
+linucb_budget_context[combo_free]                               0.9088  0.8722           0.3016        3.4330             0.9546         0.4855                True
+threshold_fixed85[combo_free]                                   0.9044  0.8776           0.2060        2.8466             0.9500         0.4338                True
+paper[ramirez2024_margin]                                       0.8959  0.8663           0.2809        2.9957             0.9411         0.3326               False
+first_come                                                      0.8940  0.8520           0.3016        3.1345             0.9391         0.3100               False
+random                                                          0.8926  0.8612           0.3016        3.1453             0.9376         0.2929               False
+always_small                                                    0.8680  0.8680           0.0000        1.2879             0.9118         0.0000               False
+
+Paired differences (x100: pp for accuracy, reward points for reward; 95% bootstrap CI):
+                                                      a                                                            b                            question   metric  diff_pp  ci_low_pp  ci_high_pp  p_le_0
+                                 threshold[proposal_v1]                               threshold_fixed85[proposal_v1] tuned vs fixed prior-work threshold accuracy    0.612     -0.052       1.334   0.039
+                                 threshold[proposal_v1]                               threshold_fixed85[proposal_v1] tuned vs fixed prior-work threshold   reward   -0.173     -0.816       0.520   0.698
+                                       gbt[proposal_v1]                                       threshold[proposal_v1]                   trees vs logistic accuracy   -0.358     -0.984       0.242   0.877
+                                       gbt[proposal_v1]                                       threshold[proposal_v1]                   trees vs logistic   reward   -0.610     -1.228      -0.002   0.975
+                                    linucb[proposal_v1]                                       threshold[proposal_v1]                                  H2 accuracy   -0.254     -0.950       0.420   0.762
+                                    linucb[proposal_v1]                                       threshold[proposal_v1]                                  H2   reward   -0.159     -0.805       0.487   0.681
+                                    linucb[proposal_v1]                                threshold_pacing[proposal_v1]              learning beyond pacing accuracy   -0.290     -0.926       0.338   0.817
+                                    linucb[proposal_v1]                                threshold_pacing[proposal_v1]              learning beyond pacing   reward   -0.017     -0.622       0.572   0.524
+                          threshold_pacing[proposal_v1]                                       threshold[proposal_v1]                        pacing alone accuracy    0.036     -0.274       0.346   0.402
+                          threshold_pacing[proposal_v1]                                       threshold[proposal_v1]                        pacing alone   reward   -0.142     -0.440       0.159   0.816
+                                    linucb[proposal_v1]                           linucb_budget_context[proposal_v1]                   budget as feature accuracy   -0.098     -0.424       0.242   0.722
+                                    linucb[proposal_v1]                           linucb_budget_context[proposal_v1]                   budget as feature   reward   -0.048     -0.361       0.279   0.625
+                                    linucb[proposal_v1]                                           linucb_length_only                 uncertainty signals accuracy   -0.120     -1.310       1.016   0.576
+                                    linucb[proposal_v1]                                           linucb_length_only                 uncertainty signals   reward    0.212     -0.915       1.282   0.348
+                                  threshold[combo_free]                                threshold_fixed85[combo_free] tuned vs fixed prior-work threshold accuracy    0.788      0.124       1.512   0.011
+                                  threshold[combo_free]                                threshold_fixed85[combo_free] tuned vs fixed prior-work threshold   reward   -0.208     -0.877       0.490   0.730
+                                        gbt[combo_free]                                        threshold[combo_free]                   trees vs logistic accuracy   -0.116     -0.700       0.458   0.657
+                                        gbt[combo_free]                                        threshold[combo_free]                   trees vs logistic   reward   -0.167     -0.750       0.424   0.718
+                                     linucb[combo_free]                                        threshold[combo_free]                                  H2 accuracy   -0.134     -0.444       0.174   0.806
+                                     linucb[combo_free]                                        threshold[combo_free]                                  H2   reward   -0.315     -0.615      -0.021   0.982
+                                     linucb[combo_free]                                 threshold_pacing[combo_free]              learning beyond pacing accuracy   -0.180     -0.502       0.146   0.858
+                                     linucb[combo_free]                                 threshold_pacing[combo_free]              learning beyond pacing   reward   -0.404     -0.726      -0.092   0.994
+                           threshold_pacing[combo_free]                                        threshold[combo_free]                        pacing alone accuracy    0.046     -0.220       0.308   0.365
+                           threshold_pacing[combo_free]                                        threshold[combo_free]                        pacing alone   reward    0.089     -0.189       0.364   0.261
+                                     linucb[combo_free]                            linucb_budget_context[combo_free]                   budget as feature accuracy    0.220     -0.298       0.782   0.209
+                                     linucb[combo_free]                            linucb_budget_context[combo_free]                   budget as feature   reward    0.011     -0.488       0.533   0.490
+                                     linucb[combo_free]                                           linucb_length_only                 uncertainty signals accuracy   -0.262     -1.390       0.798   0.680
+                                     linucb[combo_free]                                           linucb_length_only                 uncertainty signals   reward   -0.216     -1.273       0.791   0.656
+                   threshold[proposal_plus_consistency]                 threshold_fixed85[proposal_plus_consistency] tuned vs fixed prior-work threshold accuracy    0.938      0.384       1.546   0.000
+                   threshold[proposal_plus_consistency]                 threshold_fixed85[proposal_plus_consistency] tuned vs fixed prior-work threshold   reward   -0.137     -0.716       0.480   0.685
+                         gbt[proposal_plus_consistency]                         threshold[proposal_plus_consistency]                   trees vs logistic accuracy   -0.356     -0.784       0.064   0.951
+                         gbt[proposal_plus_consistency]                         threshold[proposal_plus_consistency]                   trees vs logistic   reward   -0.841     -1.289      -0.394   1.000
+                      linucb[proposal_plus_consistency]                         threshold[proposal_plus_consistency]                                  H2 accuracy   -0.110     -0.988       0.760   0.603
+                      linucb[proposal_plus_consistency]                         threshold[proposal_plus_consistency]                                  H2   reward    1.397      0.511       2.319   0.001
+                      linucb[proposal_plus_consistency]                  threshold_pacing[proposal_plus_consistency]              learning beyond pacing accuracy   -0.158     -0.968       0.658   0.657
+                      linucb[proposal_plus_consistency]                  threshold_pacing[proposal_plus_consistency]              learning beyond pacing   reward    1.692      0.878       2.564   0.000
+            threshold_pacing[proposal_plus_consistency]                         threshold[proposal_plus_consistency]                        pacing alone accuracy    0.048     -0.232       0.314   0.359
+            threshold_pacing[proposal_plus_consistency]                         threshold[proposal_plus_consistency]                        pacing alone   reward   -0.295     -0.576      -0.010   0.979
+                      linucb[proposal_plus_consistency]             linucb_budget_context[proposal_plus_consistency]                   budget as feature accuracy    0.010     -0.620       0.664   0.497
+                      linucb[proposal_plus_consistency]             linucb_budget_context[proposal_plus_consistency]                   budget as feature   reward    1.327      0.682       2.032   0.000
+                      linucb[proposal_plus_consistency]                                           linucb_length_only                 uncertainty signals accuracy    2.662      0.892       4.436   0.001
+                      linucb[proposal_plus_consistency]                                           linucb_length_only                 uncertainty signals   reward   -5.276     -6.969      -3.570   1.000
+                   threshold[proposal_plus_temperature]                 threshold_fixed85[proposal_plus_temperature] tuned vs fixed prior-work threshold accuracy    0.668     -0.086       1.484   0.044
+                   threshold[proposal_plus_temperature]                 threshold_fixed85[proposal_plus_temperature] tuned vs fixed prior-work threshold   reward   -0.125     -0.835       0.645   0.634
+                         gbt[proposal_plus_temperature]                         threshold[proposal_plus_temperature]                   trees vs logistic accuracy   -0.014     -0.704       0.674   0.518
+                         gbt[proposal_plus_temperature]                         threshold[proposal_plus_temperature]                   trees vs logistic   reward   -0.188     -0.862       0.499   0.714
+                      linucb[proposal_plus_temperature]                         threshold[proposal_plus_temperature]                                  H2 accuracy   -0.356     -1.060       0.296   0.848
+                      linucb[proposal_plus_temperature]                         threshold[proposal_plus_temperature]                                  H2   reward   -0.244     -0.899       0.388   0.772
+                      linucb[proposal_plus_temperature]                  threshold_pacing[proposal_plus_temperature]              learning beyond pacing accuracy   -0.356     -1.060       0.296   0.848
+                      linucb[proposal_plus_temperature]                  threshold_pacing[proposal_plus_temperature]              learning beyond pacing   reward   -0.244     -0.899       0.388   0.772
+            threshold_pacing[proposal_plus_temperature]                         threshold[proposal_plus_temperature]                        pacing alone accuracy    0.000      0.000       0.000   1.000
+            threshold_pacing[proposal_plus_temperature]                         threshold[proposal_plus_temperature]                        pacing alone   reward    0.000      0.000       0.000   1.000
+                      linucb[proposal_plus_temperature]             linucb_budget_context[proposal_plus_temperature]                   budget as feature accuracy   -0.144     -0.340       0.036   0.937
+                      linucb[proposal_plus_temperature]             linucb_budget_context[proposal_plus_temperature]                   budget as feature   reward   -0.108     -0.295       0.068   0.879
+                      linucb[proposal_plus_temperature]                                           linucb_length_only                 uncertainty signals accuracy   -0.158     -1.320       0.940   0.610
+                      linucb[proposal_plus_temperature]                                           linucb_length_only                 uncertainty signals   reward    0.212     -0.872       1.242   0.344
+       threshold[proposal_plus_temperature_consistency]     threshold_fixed85[proposal_plus_temperature_consistency] tuned vs fixed prior-work threshold accuracy    0.874      0.404       1.428   0.000
+       threshold[proposal_plus_temperature_consistency]     threshold_fixed85[proposal_plus_temperature_consistency] tuned vs fixed prior-work threshold   reward    0.222     -0.269       0.778   0.207
+             gbt[proposal_plus_temperature_consistency]             threshold[proposal_plus_temperature_consistency]                   trees vs logistic accuracy   -0.300     -0.892       0.264   0.848
+             gbt[proposal_plus_temperature_consistency]             threshold[proposal_plus_temperature_consistency]                   trees vs logistic   reward   -0.729     -1.339      -0.135   0.993
+          linucb[proposal_plus_temperature_consistency]             threshold[proposal_plus_temperature_consistency]                                  H2 accuracy   -0.226     -0.652       0.226   0.849
+          linucb[proposal_plus_temperature_consistency]             threshold[proposal_plus_temperature_consistency]                                  H2   reward   -0.941     -1.394      -0.450   1.000
+          linucb[proposal_plus_temperature_consistency]      threshold_pacing[proposal_plus_temperature_consistency]              learning beyond pacing accuracy   -0.216     -0.598       0.200   0.856
+          linucb[proposal_plus_temperature_consistency]      threshold_pacing[proposal_plus_temperature_consistency]              learning beyond pacing   reward   -0.048     -0.438       0.400   0.600
+threshold_pacing[proposal_plus_temperature_consistency]             threshold[proposal_plus_temperature_consistency]                        pacing alone accuracy   -0.010     -0.190       0.154   0.535
+threshold_pacing[proposal_plus_temperature_consistency]             threshold[proposal_plus_temperature_consistency]                        pacing alone   reward   -0.893     -1.094      -0.708   1.000
+          linucb[proposal_plus_temperature_consistency] linucb_budget_context[proposal_plus_temperature_consistency]                   budget as feature accuracy   -0.160     -0.330       0.004   0.972
+          linucb[proposal_plus_temperature_consistency] linucb_budget_context[proposal_plus_temperature_consistency]                   budget as feature   reward   -0.394     -0.576      -0.222   1.000
+          linucb[proposal_plus_temperature_consistency]                                           linucb_length_only                 uncertainty signals accuracy    2.632      1.250       4.110   0.000
+          linucb[proposal_plus_temperature_consistency]                                           linucb_length_only                 uncertainty signals   reward   -7.094     -8.410      -5.677   1.000
+                                 threshold[proposal_v1]                             paper[jitkrittum2023_confidence]                  ours vs paper rule accuracy    0.508     -0.326       1.402   0.120
+                                 threshold[proposal_v1]                             paper[jitkrittum2023_confidence]                  ours vs paper rule   reward    0.310     -0.505       1.162   0.236
+                                  threshold[combo_free]                             paper[jitkrittum2023_confidence]                  ours vs paper rule accuracy    0.246     -0.352       0.860   0.217
+                                  threshold[combo_free]                             paper[jitkrittum2023_confidence]                  ours vs paper rule   reward    0.039     -0.553       0.654   0.461
+                   threshold[proposal_plus_consistency]                             paper[jitkrittum2023_confidence]                  ours vs paper rule accuracy    3.146      1.810       4.590   0.000
+                   threshold[proposal_plus_consistency]                             paper[jitkrittum2023_confidence]                  ours vs paper rule   reward   -6.734     -7.961      -5.450   1.000
+                   threshold[proposal_plus_temperature]                             paper[jitkrittum2023_confidence]                  ours vs paper rule accuracy    0.572     -0.246       1.454   0.092
+                   threshold[proposal_plus_temperature]                             paper[jitkrittum2023_confidence]                  ours vs paper rule   reward    0.397     -0.386       1.233   0.167
+       threshold[proposal_plus_temperature_consistency]                             paper[jitkrittum2023_confidence]                  ours vs paper rule accuracy    3.232      1.852       4.724   0.000
+       threshold[proposal_plus_temperature_consistency]                             paper[jitkrittum2023_confidence]                  ours vs paper rule   reward   -6.212     -7.498      -4.865   1.000
+                                 threshold[proposal_v1]                                   paper[gupta2024_quantiles]                  ours vs paper rule accuracy   -0.218     -0.736       0.282   0.807
+                                 threshold[proposal_v1]                                   paper[gupta2024_quantiles]                  ours vs paper rule   reward   -0.110     -0.618       0.369   0.666
+                                  threshold[combo_free]                                   paper[gupta2024_quantiles]                  ours vs paper rule accuracy   -0.480     -1.220       0.208   0.910
+                                  threshold[combo_free]                                   paper[gupta2024_quantiles]                  ours vs paper rule   reward   -0.382     -1.076       0.280   0.868
+                   threshold[proposal_plus_consistency]                                   paper[gupta2024_quantiles]                  ours vs paper rule accuracy    2.420      1.154       3.784   0.000
+                   threshold[proposal_plus_consistency]                                   paper[gupta2024_quantiles]                  ours vs paper rule   reward   -7.154     -8.326      -5.900   1.000
+                   threshold[proposal_plus_temperature]                                   paper[gupta2024_quantiles]                  ours vs paper rule accuracy   -0.154     -0.616       0.304   0.745
+                   threshold[proposal_plus_temperature]                                   paper[gupta2024_quantiles]                  ours vs paper rule   reward   -0.024     -0.465       0.407   0.540
+       threshold[proposal_plus_temperature_consistency]                                   paper[gupta2024_quantiles]                  ours vs paper rule accuracy    2.506      1.182       3.930   0.000
+       threshold[proposal_plus_temperature_consistency]                                   paper[gupta2024_quantiles]                  ours vs paper rule   reward   -6.632     -7.855      -5.326   1.000
+                                 threshold[proposal_v1]                                    paper[ramirez2024_margin]                  ours vs paper rule accuracy    1.900      0.418       3.456   0.005
+                                 threshold[proposal_v1]                                    paper[ramirez2024_margin]                  ours vs paper rule   reward    1.189     -0.339       2.718   0.066
+                                  threshold[combo_free]                                    paper[ramirez2024_margin]                  ours vs paper rule accuracy    1.638      0.128       3.212   0.017
+                                  threshold[combo_free]                                    paper[ramirez2024_margin]                  ours vs paper rule   reward    0.917     -0.611       2.457   0.124
+                   threshold[proposal_plus_consistency]                                    paper[ramirez2024_margin]                  ours vs paper rule accuracy    4.538      2.678       6.506   0.000
+                   threshold[proposal_plus_consistency]                                    paper[ramirez2024_margin]                  ours vs paper rule   reward   -5.855     -7.682      -4.024   1.000
+                   threshold[proposal_plus_temperature]                                    paper[ramirez2024_margin]                  ours vs paper rule accuracy    1.964      0.494       3.516   0.004
+                   threshold[proposal_plus_temperature]                                    paper[ramirez2024_margin]                  ours vs paper rule   reward    1.275     -0.245       2.804   0.051
+       threshold[proposal_plus_temperature_consistency]                                    paper[ramirez2024_margin]                  ours vs paper rule accuracy    4.624      2.786       6.572   0.000
+       threshold[proposal_plus_temperature_consistency]                                    paper[ramirez2024_margin]                  ours vs paper rule   reward   -5.333     -7.151      -3.496   1.000
+                                 threshold[proposal_v1]                                   paper[ramirez_mean_margin]                  ours vs paper rule accuracy    0.264     -0.600       1.168   0.284
+                                 threshold[proposal_v1]                                   paper[ramirez_mean_margin]                  ours vs paper rule   reward    0.023     -0.850       0.900   0.480
+                                  threshold[combo_free]                                   paper[ramirez_mean_margin]                  ours vs paper rule accuracy    0.002     -0.652       0.640   0.498
+                                  threshold[combo_free]                                   paper[ramirez_mean_margin]                  ours vs paper rule   reward   -0.249     -0.932       0.403   0.774
+                   threshold[proposal_plus_consistency]                                   paper[ramirez_mean_margin]                  ours vs paper rule accuracy    2.902      1.580       4.348   0.000
+                   threshold[proposal_plus_consistency]                                   paper[ramirez_mean_margin]                  ours vs paper rule   reward   -7.021     -8.265      -5.696   1.000
+                   threshold[proposal_plus_temperature]                                   paper[ramirez_mean_margin]                  ours vs paper rule accuracy    0.328     -0.522       1.234   0.239
+                   threshold[proposal_plus_temperature]                                   paper[ramirez_mean_margin]                  ours vs paper rule   reward    0.109     -0.746       0.980   0.406
+       threshold[proposal_plus_temperature_consistency]                                   paper[ramirez_mean_margin]                  ours vs paper rule accuracy    2.988      1.610       4.484   0.000
+       threshold[proposal_plus_temperature_consistency]                                   paper[ramirez_mean_margin]                  ours vs paper rule   reward   -6.500     -7.805      -5.133   1.000
+                                 threshold[proposal_v1]                                   paper[yue2024_consistency]                  ours vs paper rule accuracy   -2.206     -3.562      -0.932   1.000
+                                 threshold[proposal_v1]                                   paper[yue2024_consistency]                  ours vs paper rule   reward    6.640      5.334       7.857   0.000
+                                  threshold[combo_free]                                   paper[yue2024_consistency]                  ours vs paper rule accuracy   -2.468     -3.910      -1.150   1.000
+                                  threshold[combo_free]                                   paper[yue2024_consistency]                  ours vs paper rule   reward    6.368      5.046       7.607   0.000
+                   threshold[proposal_plus_consistency]                                   paper[yue2024_consistency]                  ours vs paper rule accuracy    0.432      0.058       0.840   0.010
+                   threshold[proposal_plus_consistency]                                   paper[yue2024_consistency]                  ours vs paper rule   reward   -0.404     -0.828       0.037   0.964
+                   threshold[proposal_plus_temperature]                                   paper[yue2024_consistency]                  ours vs paper rule accuracy   -2.142     -3.520      -0.834   1.000
+                   threshold[proposal_plus_temperature]                                   paper[yue2024_consistency]                  ours vs paper rule   reward    6.726      5.409       7.981   0.000
+       threshold[proposal_plus_temperature_consistency]                                   paper[yue2024_consistency]                  ours vs paper rule accuracy    0.518      0.226       0.882   0.000
+       threshold[proposal_plus_temperature_consistency]                                   paper[yue2024_consistency]                  ours vs paper rule   reward    0.117     -0.220       0.502   0.279
+                                     linucb[combo_free]                                          linucb[proposal_v1]             better signals (LinUCB) accuracy   -0.142     -0.520       0.234   0.774
+                                     linucb[combo_free]                                          linucb[proposal_v1]             better signals (LinUCB)   reward   -0.428     -0.793      -0.072   0.991
+                                  threshold[combo_free]                                       threshold[proposal_v1]          better signals (threshold) accuracy   -0.262     -0.944       0.396   0.776
+                                  threshold[combo_free]                                       threshold[proposal_v1]          better signals (threshold)   reward   -0.272     -0.911       0.351   0.802
+                      linucb[proposal_plus_consistency]                                          linucb[proposal_v1]             better signals (LinUCB) accuracy    2.782      1.164       4.478   0.000
+                      linucb[proposal_plus_consistency]                                          linucb[proposal_v1]             better signals (LinUCB)   reward   -5.488     -7.059      -3.855   1.000
+                   threshold[proposal_plus_consistency]                                       threshold[proposal_v1]          better signals (threshold) accuracy    2.638      1.414       3.954   0.000
+                   threshold[proposal_plus_consistency]                                       threshold[proposal_v1]          better signals (threshold)   reward   -7.044     -8.189      -5.811   1.000
+                      linucb[proposal_plus_temperature]                                          linucb[proposal_v1]             better signals (LinUCB) accuracy   -0.038     -0.396       0.314   0.588
+                      linucb[proposal_plus_temperature]                                          linucb[proposal_v1]             better signals (LinUCB)   reward    0.001     -0.344       0.338   0.498
+                   threshold[proposal_plus_temperature]                                       threshold[proposal_v1]          better signals (threshold) accuracy    0.064     -0.226       0.374   0.344
+                   threshold[proposal_plus_temperature]                                       threshold[proposal_v1]          better signals (threshold)   reward    0.086     -0.205       0.403   0.294
+          linucb[proposal_plus_temperature_consistency]                                          linucb[proposal_v1]             better signals (LinUCB) accuracy    2.752      1.480       4.132   0.000
+          linucb[proposal_plus_temperature_consistency]                                          linucb[proposal_v1]             better signals (LinUCB)   reward   -7.305     -8.497      -6.031   1.000
+       threshold[proposal_plus_temperature_consistency]                                       threshold[proposal_v1]          better signals (threshold) accuracy    2.724      1.482       4.096   0.000
+       threshold[proposal_plus_temperature_consistency]                                       threshold[proposal_v1]          better signals (threshold)   reward   -6.523     -7.697      -5.261   1.000
+
+H2 with proposal_v1: -0.25 pp [-0.95, 0.42] -> NOT SUPPORTED (below 2 pp); any improvement -> INCONCLUSIVE (CI contains 0 pp); reward -0.16 [-0.81, 0.49] -> INCONCLUSIVE (CI contains 0 pp)
+H2 with combo_free: -0.13 pp [-0.44, 0.17] -> NOT SUPPORTED (below 2 pp); any improvement -> INCONCLUSIVE (CI contains 0 pp); reward -0.31 [-0.61, -0.02] -> NOT SUPPORTED (below 0 pp)
+H2 with proposal_plus_consistency: -0.11 pp [-0.99, 0.76] -> NOT SUPPORTED (below 2 pp); any improvement -> INCONCLUSIVE (CI contains 0 pp); reward +1.40 [0.51, 2.32] -> SUPPORTED
+H2 with proposal_plus_temperature: -0.36 pp [-1.06, 0.30] -> NOT SUPPORTED (below 2 pp); any improvement -> INCONCLUSIVE (CI contains 0 pp); reward -0.24 [-0.90, 0.39] -> INCONCLUSIVE (CI contains 0 pp)
+H2 with proposal_plus_temperature_consistency: -0.23 pp [-0.65, 0.23] -> NOT SUPPORTED (below 2 pp); any improvement -> INCONCLUSIVE (CI contains 0 pp); reward -0.94 [-1.39, -0.45] -> NOT SUPPORTED (below 0 pp)
+
+Our threshold router vs each paper's own rule (accuracy, pp):
+  threshold[proposal_v1] vs paper[jitkrittum2023_confidence]: +0.51 [-0.33, 1.40] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[combo_free] vs paper[jitkrittum2023_confidence]: +0.25 [-0.35, 0.86] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[proposal_plus_consistency] vs paper[jitkrittum2023_confidence]: +3.15 [1.81, 4.59] -> SUPPORTED
+  threshold[proposal_plus_temperature] vs paper[jitkrittum2023_confidence]: +0.57 [-0.25, 1.45] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[proposal_plus_temperature_consistency] vs paper[jitkrittum2023_confidence]: +3.23 [1.85, 4.72] -> SUPPORTED
+  threshold[proposal_v1] vs paper[gupta2024_quantiles]: -0.22 [-0.74, 0.28] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[combo_free] vs paper[gupta2024_quantiles]: -0.48 [-1.22, 0.21] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[proposal_plus_consistency] vs paper[gupta2024_quantiles]: +2.42 [1.15, 3.78] -> SUPPORTED
+  threshold[proposal_plus_temperature] vs paper[gupta2024_quantiles]: -0.15 [-0.62, 0.30] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[proposal_plus_temperature_consistency] vs paper[gupta2024_quantiles]: +2.51 [1.18, 3.93] -> SUPPORTED
+  threshold[proposal_v1] vs paper[ramirez2024_margin]: +1.90 [0.42, 3.46] -> SUPPORTED
+  threshold[combo_free] vs paper[ramirez2024_margin]: +1.64 [0.13, 3.21] -> SUPPORTED
+  threshold[proposal_plus_consistency] vs paper[ramirez2024_margin]: +4.54 [2.68, 6.51] -> SUPPORTED
+  threshold[proposal_plus_temperature] vs paper[ramirez2024_margin]: +1.96 [0.49, 3.52] -> SUPPORTED
+  threshold[proposal_plus_temperature_consistency] vs paper[ramirez2024_margin]: +4.62 [2.79, 6.57] -> SUPPORTED
+  threshold[proposal_v1] vs paper[ramirez_mean_margin]: +0.26 [-0.60, 1.17] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[combo_free] vs paper[ramirez_mean_margin]: +0.00 [-0.65, 0.64] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[proposal_plus_consistency] vs paper[ramirez_mean_margin]: +2.90 [1.58, 4.35] -> SUPPORTED
+  threshold[proposal_plus_temperature] vs paper[ramirez_mean_margin]: +0.33 [-0.52, 1.23] -> INCONCLUSIVE (CI contains 0 pp)
+  threshold[proposal_plus_temperature_consistency] vs paper[ramirez_mean_margin]: +2.99 [1.61, 4.48] -> SUPPORTED
+  threshold[proposal_v1] vs paper[yue2024_consistency]: -2.21 [-3.56, -0.93] -> NOT SUPPORTED (below 0 pp)
+  threshold[combo_free] vs paper[yue2024_consistency]: -2.47 [-3.91, -1.15] -> NOT SUPPORTED (below 0 pp)
+  threshold[proposal_plus_consistency] vs paper[yue2024_consistency]: +0.43 [0.06, 0.84] -> SUPPORTED
+  threshold[proposal_plus_temperature] vs paper[yue2024_consistency]: -2.14 [-3.52, -0.83] -> NOT SUPPORTED (below 0 pp)
+  threshold[proposal_plus_temperature_consistency] vs paper[yue2024_consistency]: +0.52 [0.23, 0.88] -> SUPPORTED
+Validation numbers are optimistic: the cut-offs were tuned on this split.
+results written to results/routing/val
+$ python scripts/run_cost_study.py --stage val
+
+Signal strength by number of samples:
+ k  auroc_agree  auroc_vote  majority_accuracy  sample_tflops
+ 1        0.744       0.500              0.870          1.279
+ 2        0.865       0.745              0.870          2.559
+ 3        0.871       0.797              0.880          3.838
+ 4        0.870       0.819              0.890          5.117
+ 5        0.884       0.848              0.894          6.397
+
+                      accuracy  reward  escalation_rate  samples_per_q  tflops_per_q  acc@10%  acc@30%  acc@50%
+policy                                                                                                         
+oracle                  0.9639  0.9519           0.0959          0.000        2.0048   0.9567   0.9671   0.9689
+two_stage_temp_k5_75    0.9422  0.8328           0.2045          3.670        7.9928   0.9349   0.9458   0.9475
+two_stage_k5_75         0.9415  0.8333           0.1775          3.750        7.9200   0.9330   0.9455   0.9475
+threshold_vote_k5       0.9413  0.8078           0.2483          5.000        9.4699   0.9330   0.9455   0.9467
+threshold_vote_k4       0.9400  0.8247           0.2657          4.000        8.3210   0.9293   0.9443   0.9485
+two_stage_temp_k4_75    0.9397  0.8451           0.2236          2.936        7.0878   0.9298   0.9443   0.9475
+two_stage_temp_k3_75    0.9394  0.8560           0.2653          2.202        6.3698   0.9230   0.9455   0.9515
+threshold_vote_k3       0.9393  0.8438           0.2643          3.000        7.1037   0.9234   0.9461   0.9508
+two_stage_k4_75         0.9391  0.8468           0.1871          3.000        6.9405   0.9297   0.9447   0.9454
+two_stage_k3_75         0.9390  0.8602           0.2140          2.250        6.1084   0.9234   0.9461   0.9497
+threshold_k5            0.9383  0.8108           0.1788          5.000        9.1112   0.9231   0.9461   0.9475
+two_stage_k2_75         0.9377  0.8766           0.2111          1.500        5.0155   0.9210   0.9447   0.9497
+two_stage_temp_k2_75    0.9376  0.8756           0.2258          1.468        5.0697   0.9213   0.9443   0.9497
+yue_k5                  0.9370  0.8118           0.1605          5.000        8.9492   0.9232   0.9443   0.9457
+threshold_vote_k2       0.9369  0.8674           0.2208          2.000        5.5301   0.9190   0.9447   0.9497
+threshold_k4            0.9367  0.8263           0.2107          4.000        8.0419   0.9209   0.9447   0.9473
+yue_k4                  0.9362  0.8339           0.1467          4.000        7.5570   0.9283   0.9416   0.9414
+threshold_k3            0.9354  0.8449           0.2183          3.000        6.8182   0.9165   0.9447   0.9473
+threshold_k2            0.9353  0.8626           0.2460          2.000        5.6979   0.9142   0.9447   0.9491
+two_stage_k5_50         0.9337  0.8432           0.2851          2.190        6.6959   0.9231   0.9329   0.9457
+two_stage_temp_k5_50    0.9333  0.8420           0.2790          2.260        6.7390   0.9206   0.9305   0.9486
+yue_k3                  0.9327  0.8522           0.1362          3.000        6.1946   0.9182   0.9416   0.9414
+two_stage_k4_50         0.9306  0.8516           0.2824          1.752        6.0392   0.9186   0.9321   0.9424
+two_stage_temp_k4_50    0.9304  0.8479           0.2917          1.808        6.1553   0.9184   0.9292   0.9443
+two_stage_temp_k3_50    0.9297  0.8653           0.2433          1.356        5.1926   0.9146   0.9306   0.9450
+two_stage_temp_k1_75    0.9294  0.8833           0.2250          0.734        4.0877   0.9133   0.9342   0.9418
+two_stage_temp_k2_50    0.9286  0.8740           0.2522          0.904        4.5527   0.9134   0.9287   0.9445
+two_stage_k3_50         0.9284  0.8575           0.2938          1.314        5.4643   0.9124   0.9309   0.9434
+two_stage_k2_50         0.9282  0.8768           0.2309          0.876        4.4080   0.9133   0.9306   0.9416
+threshold_vote_k1       0.9280  0.8713           0.2804          1.000        4.6818   0.9119   0.9306   0.9422
+two_stage_k1_75         0.9278  0.8766           0.2650          0.750        4.3730   0.9121   0.9306   0.9412
+threshold_k1            0.9277  0.8702           0.2841          1.000        4.7128   0.9084   0.9308   0.9440
+two_stage_temp_k5_25    0.9275  0.8586           0.2749          1.200        5.3527   0.9112   0.9310   0.9410
+yue_k2                  0.9264  0.8695           0.1123          2.000        4.7555   0.9189   0.9308   0.9316
+two_stage_k5_25         0.9260  0.8584           0.2856          1.110        5.3078   0.9073   0.9305   0.9405
+two_stage_temp_k4_25    0.9256  0.8632           0.2750          0.960        4.9567   0.9090   0.9299   0.9388
+two_stage_temp_k3_25    0.9251  0.8665           0.2925          0.720        4.6504   0.9072   0.9309   0.9382
+two_stage_temp_k2_25    0.9240  0.8714           0.2934          0.480        4.2473   0.9060   0.9289   0.9375
+two_stage_k2_25         0.9239  0.8747           0.2871          0.444        4.2010   0.9029   0.9317   0.9378
+two_stage_k4_25         0.9238  0.8614           0.2888          0.888        4.9419   0.9026   0.9303   0.9396
+two_stage_temp_k1_25    0.9236  0.8846           0.2475          0.240        3.6340   0.9045   0.9302   0.9368
+two_stage_k3_25         0.9235  0.8677           0.2902          0.666        4.5626   0.9027   0.9298   0.9394
+two_stage_temp_k1_50    0.9222  0.8744           0.2758          0.452        4.0646   0.9055   0.9263   0.9353
+two_stage_k1_25         0.9220  0.8790           0.2802          0.222        3.8082   0.9021   0.9283   0.9374
+two_stage_k1_50         0.9219  0.8730           0.2903          0.438        4.1577   0.9067   0.9216   0.9377
+threshold_free_temp     0.9156  0.8791           0.2700          0.000        3.3918   0.8905   0.9190   0.9368
+threshold_free          0.9149  0.8782           0.2726          0.000        3.4127   0.8891   0.9185   0.9369
+yue_k1                  0.8947  0.8319           0.3016          1.000        4.4138   0.8789   0.8915   0.9136
+
+Large model on every question, no budget: accuracy 0.9520, 6.15 TFLOPs
+
+Two-stage routers against Yue's rule at the same or higher compute (accuracy, pp):
+  two_stage_k1_25 (3.81) vs yue_k1 (4.41): +2.73 [1.19, 4.30] -> SUPPORTED
+  two_stage_k1_25 (3.81) vs yue_k2 (4.76): -0.43 [-2.02, 1.12] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k1_25 (3.81) vs yue_k3 (6.19): -1.07 [-2.44, 0.24] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k1_25 (3.81) vs yue_k4 (7.56): -1.41 [-2.83, -0.06] -> NOT SUPPORTED (below 0 pp)
+  two_stage_k1_25 (3.81) vs yue_k5 (8.95): -1.50 [-2.81, -0.27] -> NOT SUPPORTED (below 0 pp)
+  two_stage_k1_50 (4.16) vs yue_k1 (4.41): +2.72 [1.28, 4.21] -> SUPPORTED
+  two_stage_k1_50 (4.16) vs yue_k2 (4.76): -0.45 [-1.89, 0.99] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k1_50 (4.16) vs yue_k3 (6.19): -1.08 [-2.28, 0.07] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k1_50 (4.16) vs yue_k4 (7.56): -1.43 [-2.65, -0.22] -> NOT SUPPORTED (below 0 pp)
+  two_stage_k1_50 (4.16) vs yue_k5 (8.95): -1.51 [-2.66, -0.43] -> NOT SUPPORTED (below 0 pp)
+  two_stage_k1_75 (4.37) vs yue_k1 (4.41): +3.31 [2.06, 4.65] -> SUPPORTED
+  two_stage_k1_75 (4.37) vs yue_k2 (4.76): +0.14 [-1.13, 1.45] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k1_75 (4.37) vs yue_k3 (6.19): -0.49 [-1.54, 0.56] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k1_75 (4.37) vs yue_k4 (7.56): -0.84 [-1.93, 0.25] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k1_75 (4.37) vs yue_k5 (8.95): -0.92 [-1.95, 0.05] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k2_25 (4.20) vs yue_k1 (4.41): +2.92 [1.36, 4.52] -> SUPPORTED
+  two_stage_k2_25 (4.20) vs yue_k2 (4.76): -0.24 [-1.66, 1.17] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k2_25 (4.20) vs yue_k3 (6.19): -0.88 [-2.08, 0.31] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k2_25 (4.20) vs yue_k4 (7.56): -1.22 [-2.46, 0.00] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k2_25 (4.20) vs yue_k5 (8.95): -1.31 [-2.43, -0.26] -> NOT SUPPORTED (below 0 pp)
+  two_stage_k2_50 (4.41) vs yue_k1 (4.41): +3.35 [1.81, 4.95] -> SUPPORTED
+  two_stage_k2_50 (4.41) vs yue_k2 (4.76): +0.18 [-1.08, 1.46] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k2_50 (4.41) vs yue_k3 (6.19): -0.45 [-1.51, 0.53] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k2_50 (4.41) vs yue_k4 (7.56): -0.80 [-1.89, 0.24] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k2_50 (4.41) vs yue_k5 (8.95): -0.88 [-1.90, 0.04] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k2_75 (5.02) vs yue_k3 (6.19): +0.50 [0.08, 1.00] -> SUPPORTED
+  two_stage_k2_75 (5.02) vs yue_k4 (7.56): +0.15 [-0.36, 0.73] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k2_75 (5.02) vs yue_k5 (8.95): +0.07 [-0.34, 0.52] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k3_25 (4.56) vs yue_k2 (4.76): -0.29 [-1.62, 1.04] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k3_25 (4.56) vs yue_k3 (6.19): -0.92 [-2.03, 0.13] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k3_25 (4.56) vs yue_k4 (7.56): -1.27 [-2.42, -0.17] -> NOT SUPPORTED (below 0 pp)
+  two_stage_k3_25 (4.56) vs yue_k5 (8.95): -1.35 [-2.38, -0.41] -> NOT SUPPORTED (below 0 pp)
+  two_stage_k3_50 (5.46) vs yue_k3 (6.19): -0.43 [-1.30, 0.36] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k3_50 (5.46) vs yue_k4 (7.56): -0.77 [-1.68, 0.06] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k3_50 (5.46) vs yue_k5 (8.95): -0.86 [-1.70, -0.11] -> NOT SUPPORTED (below 0 pp)
+  two_stage_k3_75 (6.11) vs yue_k3 (6.19): +0.63 [0.11, 1.21] -> SUPPORTED
+  two_stage_k3_75 (6.11) vs yue_k4 (7.56): +0.28 [-0.24, 0.86] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k3_75 (6.11) vs yue_k5 (8.95): +0.20 [-0.26, 0.66] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k4_25 (4.94) vs yue_k3 (6.19): -0.89 [-2.03, 0.19] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k4_25 (4.94) vs yue_k4 (7.56): -1.24 [-2.43, -0.11] -> NOT SUPPORTED (below 0 pp)
+  two_stage_k4_25 (4.94) vs yue_k5 (8.95): -1.32 [-2.38, -0.35] -> NOT SUPPORTED (below 0 pp)
+  two_stage_k4_50 (6.04) vs yue_k3 (6.19): -0.21 [-1.06, 0.54] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k4_50 (6.04) vs yue_k4 (7.56): -0.55 [-1.37, 0.16] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k4_50 (6.04) vs yue_k5 (8.95): -0.64 [-1.45, 0.07] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k4_75 (6.94) vs yue_k4 (7.56): +0.29 [0.03, 0.67] -> SUPPORTED
+  two_stage_k4_75 (6.94) vs yue_k5 (8.95): +0.21 [-0.20, 0.60] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k5_25 (5.31) vs yue_k3 (6.19): -0.67 [-1.84, 0.48] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k5_25 (5.31) vs yue_k4 (7.56): -1.02 [-2.22, 0.13] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k5_25 (5.31) vs yue_k5 (8.95): -1.10 [-2.15, -0.14] -> NOT SUPPORTED (below 0 pp)
+  two_stage_k5_50 (6.70) vs yue_k4 (7.56): -0.24 [-1.00, 0.48] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k5_50 (6.70) vs yue_k5 (8.95): -0.33 [-1.01, 0.30] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_k5_75 (7.92) vs yue_k5 (8.95): +0.45 [0.14, 0.82] -> SUPPORTED
+  two_stage_temp_k1_25 (3.63) vs yue_k1 (4.41): +2.89 [1.31, 4.50] -> SUPPORTED
+  two_stage_temp_k1_25 (3.63) vs yue_k2 (4.76): -0.28 [-1.88, 1.27] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k1_25 (3.63) vs yue_k3 (6.19): -0.91 [-2.31, 0.43] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k1_25 (3.63) vs yue_k4 (7.56): -1.26 [-2.66, 0.10] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k1_25 (3.63) vs yue_k5 (8.95): -1.34 [-2.69, -0.04] -> NOT SUPPORTED (below 0 pp)
+  two_stage_temp_k1_50 (4.06) vs yue_k1 (4.41): +2.74 [1.32, 4.22] -> SUPPORTED
+  two_stage_temp_k1_50 (4.06) vs yue_k2 (4.76): -0.42 [-1.84, 1.00] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k1_50 (4.06) vs yue_k3 (6.19): -1.05 [-2.26, 0.11] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k1_50 (4.06) vs yue_k4 (7.56): -1.40 [-2.64, -0.19] -> NOT SUPPORTED (below 0 pp)
+  two_stage_temp_k1_50 (4.06) vs yue_k5 (8.95): -1.48 [-2.65, -0.39] -> NOT SUPPORTED (below 0 pp)
+  two_stage_temp_k1_75 (4.09) vs yue_k1 (4.41): +3.46 [2.21, 4.80] -> SUPPORTED
+  two_stage_temp_k1_75 (4.09) vs yue_k2 (4.76): +0.30 [-1.02, 1.64] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k1_75 (4.09) vs yue_k3 (6.19): -0.33 [-1.44, 0.74] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k1_75 (4.09) vs yue_k4 (7.56): -0.68 [-1.80, 0.43] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k1_75 (4.09) vs yue_k5 (8.95): -0.76 [-1.82, 0.23] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k2_25 (4.25) vs yue_k1 (4.41): +2.93 [1.48, 4.40] -> SUPPORTED
+  two_stage_temp_k2_25 (4.25) vs yue_k2 (4.76): -0.24 [-1.53, 1.04] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k2_25 (4.25) vs yue_k3 (6.19): -0.87 [-1.94, 0.17] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k2_25 (4.25) vs yue_k4 (7.56): -1.22 [-2.34, -0.14] -> NOT SUPPORTED (below 0 pp)
+  two_stage_temp_k2_25 (4.25) vs yue_k5 (8.95): -1.30 [-2.33, -0.33] -> NOT SUPPORTED (below 0 pp)
+  two_stage_temp_k2_50 (4.55) vs yue_k2 (4.76): +0.23 [-0.97, 1.46] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k2_50 (4.55) vs yue_k3 (6.19): -0.41 [-1.39, 0.52] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k2_50 (4.55) vs yue_k4 (7.56): -0.75 [-1.77, 0.24] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k2_50 (4.55) vs yue_k5 (8.95): -0.84 [-1.80, 0.03] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k2_75 (5.07) vs yue_k3 (6.19): +0.49 [0.08, 0.99] -> SUPPORTED
+  two_stage_temp_k2_75 (5.07) vs yue_k4 (7.56): +0.15 [-0.36, 0.71] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k2_75 (5.07) vs yue_k5 (8.95): +0.06 [-0.30, 0.46] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k3_25 (4.65) vs yue_k2 (4.76): -0.12 [-1.45, 1.20] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k3_25 (4.65) vs yue_k3 (6.19): -0.76 [-1.83, 0.27] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k3_25 (4.65) vs yue_k4 (7.56): -1.10 [-2.20, -0.05] -> NOT SUPPORTED (below 0 pp)
+  two_stage_temp_k3_25 (4.65) vs yue_k5 (8.95): -1.19 [-2.21, -0.24] -> NOT SUPPORTED (below 0 pp)
+  two_stage_temp_k3_50 (5.19) vs yue_k3 (6.19): -0.30 [-1.24, 0.55] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k3_50 (5.19) vs yue_k4 (7.56): -0.65 [-1.57, 0.22] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k3_50 (5.19) vs yue_k5 (8.95): -0.73 [-1.65, 0.09] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k3_75 (6.37) vs yue_k4 (7.56): +0.32 [-0.23, 0.91] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k3_75 (6.37) vs yue_k5 (8.95): +0.24 [-0.24, 0.71] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k4_25 (4.96) vs yue_k3 (6.19): -0.71 [-1.77, 0.26] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k4_25 (4.96) vs yue_k4 (7.56): -1.05 [-2.11, -0.08] -> NOT SUPPORTED (below 0 pp)
+  two_stage_temp_k4_25 (4.96) vs yue_k5 (8.95): -1.14 [-2.17, -0.19] -> NOT SUPPORTED (below 0 pp)
+  two_stage_temp_k4_50 (6.16) vs yue_k3 (6.19): -0.23 [-1.01, 0.51] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k4_50 (6.16) vs yue_k4 (7.56): -0.57 [-1.34, 0.16] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k4_50 (6.16) vs yue_k5 (8.95): -0.66 [-1.39, 0.02] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k4_75 (7.09) vs yue_k4 (7.56): +0.36 [0.04, 0.78] -> SUPPORTED
+  two_stage_temp_k4_75 (7.09) vs yue_k5 (8.95): +0.27 [-0.02, 0.63] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k5_25 (5.35) vs yue_k3 (6.19): -0.52 [-1.61, 0.50] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k5_25 (5.35) vs yue_k4 (7.56): -0.86 [-1.96, 0.15] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k5_25 (5.35) vs yue_k5 (8.95): -0.95 [-1.98, -0.01] -> NOT SUPPORTED (below 0 pp)
+  two_stage_temp_k5_50 (6.74) vs yue_k4 (7.56): -0.29 [-1.07, 0.48] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k5_50 (6.74) vs yue_k5 (8.95): -0.37 [-1.07, 0.31] -> INCONCLUSIVE (CI contains 0 pp)
+  two_stage_temp_k5_75 (7.99) vs yue_k5 (8.95): +0.52 [0.23, 0.88] -> SUPPORTED
+
+H4: two_stage_k2_75 (5.02 TFLOPs) vs yue_k5 (8.95 TFLOPs): +0.07 pp [-0.34, 0.52] -> SUPPORTED (no detectable loss, lower compute)
+
+beats threshold by 2 pp: two_stage_k2_75 (5.02 TFLOPs) vs threshold_free (3.41 TFLOPs): +2.28 pp [1.03, 3.62] -> INCONCLUSIVE (CI contains 2 pp)
+
+matches large model: two_stage_k2_75 (5.02 TFLOPs) vs large_everything (6.15 TFLOPs): -1.43 pp [-2.52, -0.41] -> NOT SUPPORTED (less accurate)
+
+temperature in the first stage: two_stage_temp_k2_75 (5.07 TFLOPs) vs two_stage_k2_75 (5.02 TFLOPs): -0.01 pp [-0.16, 0.13] -> INCONCLUSIVE (CI contains 0 pp)
+Validation numbers are optimistic: the cut-offs were tuned on this split.
+results written to results/cost/val
+== 6. Record the settings and package versions
+== Finished. Results in results/, log in logs/run_2026-11-19_2145.log
